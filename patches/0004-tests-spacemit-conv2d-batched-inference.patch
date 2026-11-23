@@ -1,0 +1,63 @@
+--- a/tests/test_conv2d.py
++++ b/tests/test_conv2d.py
+@@ -128,6 +128,60 @@
+         utils.gems_assert_close(res_bias_grad, ref_bias_grad, dtype)
+ 
+ 
++@pytest.mark.conv2d
++@pytest.mark.skipif(
++    vendor_name != "spacemit",
++    reason="regression for the SpacemiT conv2d inference kernel",
++)
++@pytest.mark.parametrize("bias", [False, True])
++def test_conv2d_batched_inference_spacemit(bias, caplog):
++    """Every sample of a batch must reach the inference kernel.
++
++    With grad disabled, SpacemiT dispatches conv2d to its own kernel instead of
++    the generic autograd path used by the tests above.  A two-sample batch whose
++    samples differ exposes kernels that only compute the first sample: the rest
++    of the output stays zero, or holds just the bias when one is given.  This is
++    the smallest input that reproduced the failure.
++    """
++    inp_gen = torch.Generator(device="cpu").manual_seed(20261123)
++    weight_gen = torch.Generator(device="cpu").manual_seed(20261124)
++    bias_gen = torch.Generator(device="cpu").manual_seed(20261125)
++
++    inp = torch.randn((2, 3, 9, 7), generator=inp_gen, dtype=torch.float32).to(
++        flag_gems.device
++    )
++    weight = torch.randn((4, 3, 3, 3), generator=weight_gen, dtype=torch.float32).to(
++        flag_gems.device
++    )
++    if bias:
++        bias = torch.randn((4,), generator=bias_gen, dtype=torch.float32).to(
++            flag_gems.device
++        )
++    else:
++        bias = None
++    # SpacemiT reports fp64 as disabled, so to_reference() alone would stay in
++    # fp32; the CPU reference convolution can still be computed in fp64.
++    ref_inp = utils.to_reference(inp, True).double()
++    ref_weight = utils.to_reference(weight, True).double()
++    ref_bias = utils.to_reference(bias, True)
++    if ref_bias is not None:
++        ref_bias = ref_bias.double()
++    ref_out = torch.nn.functional.conv2d(
++        ref_inp, ref_weight, bias=ref_bias, stride=2, padding=1
++    )
++
++    # Pin the vendor implementation: the generic one logs "GEMS CONV2D", which
++    # must not satisfy the log check below.
++    log_prefix = utils.gems_log_prefix(flag_gems.conv2d)
++    log_logger = utils.gems_log_logger(flag_gems.conv2d)
++    assert log_prefix == f"GEMS_{vendor_name.upper()}"
++    with torch.no_grad(), caplog.at_level("DEBUG", logger=log_logger):
++        res_out = flag_gems.conv2d(inp, weight, bias=bias, stride=2, padding=1)
++    assert f"{log_prefix} CONV2D" in caplog.text
++
++    utils.gems_assert_close(res_out, ref_out, torch.float32)
++
++
+ @pytest.mark.conv2d_padding
+ @pytest.mark.skipif(vendor_name == "hygon", reason="Issue #2802: operator doesn't work")
+ @pytest.mark.parametrize("shape, kernel,groups", SHAPE_CONV2D)
