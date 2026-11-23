@@ -1,0 +1,334 @@
+{
+ "kind": "k1_bmm_stage_batch_probe",
+ "installed_module": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/runtime/backend/_spacemit/ops/conv2d.py",
+ "source_len": 13861,
+ "patch": {
+  "old": "shape=(1, GEMM_M, GEMM_K),",
+  "new": "shape=(NBATCH, GEMM_M, GEMM_K),",
+  "old_occurrences": 1,
+  "patched_file": "/home/bianbu/k1work/bmmstage/conv2d_batchfix.py",
+  "patched_sha256": "fc767d61ee359177ff1f756239dc3900b5045ad8ad88ce06d61c13b62626e74a"
+ },
+ "seed": 20261123,
+ "torch": "2.8.0+spacemit.0",
+ "torch_num_threads": 8,
+ "affinity": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "cases": {
+  "n2_s2p1_nobias": {
+   "input": [
+    2,
+    3,
+    9,
+    7
+   ],
+   "weight": [
+    4,
+    3,
+    3,
+    3
+   ],
+   "stride": 2,
+   "padding": 1,
+   "bias": false,
+   "batches_differ_max_abs": 4.548120498657227,
+   "arms": {
+    "installed": {
+     "finite": true,
+     "launches": {
+      "im2col_kernel": 1,
+      "bmm_kernel": 1
+     },
+     "shape": [
+      2,
+      4,
+      5,
+      4
+     ],
+     "per_batch": [
+      {
+       "batch": 0,
+       "max_abs_vs_fp64": 1.9912708317804118e-06,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 13.033699035644531
+      },
+      {
+       "batch": 1,
+       "max_abs_vs_fp64": 17.55074410288662,
+       "allclose_1e-3": false,
+       "zero_frac": 1.0,
+       "max_abs_after_bias_only_removed": 0.0
+      }
+     ]
+    },
+    "rel_axis0": {
+     "finite": true,
+     "launches": {
+      "im2col_kernel": 1,
+      "bmm_kernel": 1
+     },
+     "shape": [
+      2,
+      4,
+      5,
+      4
+     ],
+     "per_batch": [
+      {
+       "batch": 0,
+       "max_abs_vs_fp64": 1.9912708317804118e-06,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 13.033699035644531
+      },
+      {
+       "batch": 1,
+       "max_abs_vs_fp64": 2.805664889748982e-06,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 17.550745010375977
+      }
+     ],
+     "max_abs_vs_installed": 17.550745010375977,
+     "batch0_bit_identical": true
+    }
+   }
+  },
+  "n2_s2p1_bias": {
+   "input": [
+    2,
+    3,
+    9,
+    7
+   ],
+   "weight": [
+    4,
+    3,
+    3,
+    3
+   ],
+   "stride": 2,
+   "padding": 1,
+   "bias": true,
+   "batches_differ_max_abs": 4.548120498657227,
+   "arms": {
+    "installed": {
+     "finite": true,
+     "launches": {
+      "im2col_kernel": 1,
+      "bmm_kernel": 1
+     },
+     "shape": [
+      2,
+      4,
+      5,
+      4
+     ],
+     "per_batch": [
+      {
+       "batch": 0,
+       "max_abs_vs_fp64": 2.3488987004327555e-06,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 13.03369951248169
+      },
+      {
+       "batch": 1,
+       "max_abs_vs_fp64": 17.55074410288662,
+       "allclose_1e-3": false,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 0.0
+      }
+     ]
+    },
+    "rel_axis0": {
+     "finite": true,
+     "launches": {
+      "im2col_kernel": 1,
+      "bmm_kernel": 1
+     },
+     "shape": [
+      2,
+      4,
+      5,
+      4
+     ],
+     "per_batch": [
+      {
+       "batch": 0,
+       "max_abs_vs_fp64": 2.3488987004327555e-06,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 13.03369951248169
+      },
+      {
+       "batch": 1,
+       "max_abs_vs_fp64": 3.282502047952107e-06,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 17.550745487213135
+      }
+     ],
+     "max_abs_vs_installed": 17.550745010375977,
+     "batch0_bit_identical": true
+    }
+   }
+  },
+  "n2_s1p1": {
+   "input": [
+    2,
+    16,
+    16,
+    16
+   ],
+   "weight": [
+    8,
+    16,
+    3,
+    3
+   ],
+   "stride": 1,
+   "padding": 1,
+   "bias": false,
+   "batches_differ_max_abs": 6.7312235832214355,
+   "arms": {
+    "installed": {
+     "finite": true,
+     "launches": {
+      "im2col_kernel": 1,
+      "bmm_kernel": 1
+     },
+     "shape": [
+      2,
+      8,
+      16,
+      16
+     ],
+     "per_batch": [
+      {
+       "batch": 0,
+       "max_abs_vs_fp64": 1.6657028965028076e-05,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 43.26241683959961
+      },
+      {
+       "batch": 1,
+       "max_abs_vs_fp64": 50.737732976657355,
+       "allclose_1e-3": false,
+       "zero_frac": 1.0,
+       "max_abs_after_bias_only_removed": 0.0
+      }
+     ]
+    },
+    "rel_axis0": {
+     "finite": true,
+     "launches": {
+      "im2col_kernel": 1,
+      "bmm_kernel": 1
+     },
+     "shape": [
+      2,
+      8,
+      16,
+      16
+     ],
+     "per_batch": [
+      {
+       "batch": 0,
+       "max_abs_vs_fp64": 1.6657028965028076e-05,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 43.26241683959961
+      },
+      {
+       "batch": 1,
+       "max_abs_vs_fp64": 1.9874659344054635e-05,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 50.73774337768555
+      }
+     ],
+     "max_abs_vs_installed": 50.73774337768555,
+     "batch0_bit_identical": true
+    }
+   }
+  },
+  "n1_hotspot": {
+   "input": [
+    1,
+    256,
+    16,
+    16
+   ],
+   "weight": [
+    256,
+    256,
+    3,
+    3
+   ],
+   "stride": 1,
+   "padding": 1,
+   "bias": false,
+   "batches_differ_max_abs": null,
+   "arms": {
+    "installed": {
+     "finite": true,
+     "launches": {
+      "im2col_kernel": 1,
+      "bmm_kernel": 1
+     },
+     "shape": [
+      1,
+      256,
+      16,
+      16
+     ],
+     "per_batch": [
+      {
+       "batch": 0,
+       "max_abs_vs_fp64": 0.00035737976315886044,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 220.23513793945312
+      }
+     ]
+    },
+    "rel_axis0": {
+     "finite": true,
+     "launches": {
+      "im2col_kernel": 1,
+      "bmm_kernel": 1
+     },
+     "shape": [
+      1,
+      256,
+      16,
+      16
+     ],
+     "per_batch": [
+      {
+       "batch": 0,
+       "max_abs_vs_fp64": 0.00035737976315886044,
+       "allclose_1e-3": true,
+       "zero_frac": 0.0,
+       "max_abs_after_bias_only_removed": 220.23513793945312
+      }
+     ],
+     "max_abs_vs_installed": 0.0,
+     "batch0_bit_identical": true
+    }
+   }
+  }
+ },
+ "errors": {}
+}

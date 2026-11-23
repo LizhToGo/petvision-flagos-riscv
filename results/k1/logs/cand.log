@@ -1,0 +1,71 @@
+/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:46: UserWarning: [device_info] Failed to get device properties for device_id=0, fallback to None.
+  warnings.warn(
+/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:65: UserWarning: [device_info] Failed to get device capability for device_id=0 using torch_device_fn, fallback to (0, 0).
+  warnings.warn(
+_nested_view_from_buffer: unable to acquire the raw native CUDA kernel; calls will raise NotImplementedError.
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+SUMMARY_BEGIN
+{
+ "numerics": {
+  "installed_max_abs_vs_fp64": 0.0004407178337686446,
+  "candidate_max_abs_vs_fp64": 0.0004407178337686446,
+  "installed_allclose_1e-3": true,
+  "candidate_allclose_1e-3": true,
+  "candidate_vs_installed_max_abs": 0.0,
+  "candidate_vs_installed_bit_identical": true,
+  "finite": true
+ },
+ "arms": {
+  "installed": {
+   "op_samples_ms": [
+    94.148,
+    73.564,
+    72.998,
+    73.908,
+    71.384,
+    50.03,
+    51.947,
+    77.834
+   ],
+   "op_median_ms": 73.281,
+   "im2col_median_ms": 5.553,
+   "bmm_median_ms": 62.999,
+   "non_kernel_median_ms": 2.176
+  },
+  "candidate": {
+   "op_samples_ms": [
+    85.43,
+    84.279,
+    88.177,
+    76.135,
+    73.644,
+    74.507,
+    62.445,
+    68.727
+   ],
+   "op_median_ms": 75.321,
+   "im2col_median_ms": 26.959,
+   "bmm_median_ms": 47.49,
+   "non_kernel_median_ms": 1.997,
+   "delta_vs_installed_pct": -2.78,
+   "rounds_faster_than_installed": 2
+  }
+ },
+ "first_call_ms": {
+  "installed": 53092.6,
+  "candidate": 32774.0
+ },
+ "errors": {}
+}
+SUMMARY_END

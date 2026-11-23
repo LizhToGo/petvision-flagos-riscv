@@ -1,0 +1,85 @@
+/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:46: UserWarning: [device_info] Failed to get device properties for device_id=0, fallback to None.
+  warnings.warn(
+/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:65: UserWarning: [device_info] Failed to get device capability for device_id=0 using torch_device_fn, fallback to (0, 0).
+  warnings.warn(
+_nested_view_from_buffer: unable to acquire the raw native CUDA kernel; calls will raise NotImplementedError.
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+[case] n2_s2p1_nobias: installed: b0=1.9912708317804118e-06 b1=17.55074410288662; rel_axis0: b0=1.9912708317804118e-06 b1=2.805664889748982e-06
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+[case] n2_s2p1_bias: installed: b0=2.3488987004327555e-06 b1=17.55074410288662; rel_axis0: b0=2.3488987004327555e-06 b1=3.282502047952107e-06
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+[case] n2_s1p1: installed: b0=1.6657028965028076e-05 b1=50.737732976657355; rel_axis0: b0=1.6657028965028076e-05 b1=1.9874659344054635e-05
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+[case] n1_hotspot: installed: b0=0.00035737976315886044 b1=0.00035737976315886044; rel_axis0: b0=0.00035737976315886044 b1=0.00035737976315886044
+{
+ "json": "/home/bianbu/k1work/bmmstage/bmm_stage_batch.json",
+ "cases": {
+  "n2_s2p1_nobias": {
+   "installed": [
+    1.9912708317804118e-06,
+    17.55074410288662
+   ],
+   "rel_axis0": [
+    1.9912708317804118e-06,
+    2.805664889748982e-06
+   ]
+  },
+  "n2_s2p1_bias": {
+   "installed": [
+    2.3488987004327555e-06,
+    17.55074410288662
+   ],
+   "rel_axis0": [
+    2.3488987004327555e-06,
+    3.282502047952107e-06
+   ]
+  },
+  "n2_s1p1": {
+   "installed": [
+    1.6657028965028076e-05,
+    50.737732976657355
+   ],
+   "rel_axis0": [
+    1.6657028965028076e-05,
+    1.9874659344054635e-05
+   ]
+  },
+  "n1_hotspot": {
+   "installed": [
+    0.00035737976315886044
+   ],
+   "rel_axis0": [
+    0.00035737976315886044
+   ]
+  }
+ }
+}

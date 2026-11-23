@@ -1,0 +1,9 @@
+SNAPSHOT=github:spacemit-com/spine-FlagGems@093841066b595183b959be7664de788cd450ad21
+SNAPSHOT_DOWNLOAD=HTTP 200; 15190433 bytes
+IMPORT_PATCH=patches/0001-triton-libdevice-hypot-compat.patch
+PATCH_DRY_RUN_EXIT=0
+PATCH_APPLY_EXIT=0
+UNMODIFIED_PROBE_EXIT=3 (`hypot` missing at import)
+PATCHED_PROBE_EXIT=0 (public vendor Conv2d reached)
+PUBLIC_API_RECORD=bmm_stage_public_api.py with launch counters enabled;
+  the earlier inline probe on the same input agreed on both batch errors.

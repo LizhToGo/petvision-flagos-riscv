@@ -1,0 +1,163 @@
+{
+ "kind": "k1_env_wheel_source_topology",
+ "python": {
+  "version": "3.12.3",
+  "version_full": "3.12.3 (main, Nov  6 2024, 18:32:19) [GCC 13.2.0]",
+  "executable": "/home/bianbu/petvision-k1/venv/bin/python3",
+  "platform": "Linux-6.6.63-cloud-riscv64-with-glibc2.39",
+  "machine": "riscv64"
+ },
+ "torch": {
+  "version": "2.8.0+spacemit.0",
+  "file": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/torch/__init__.py",
+  "num_threads": 8,
+  "interop_threads": 8,
+  "backends_cpu_capability": "NO AVX"
+ },
+ "triton": {
+  "version": "3.6.0",
+  "file": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/triton/__init__.py",
+  "dist_version": "3.6.0+spacemit.b1",
+  "distributions": [
+   {
+    "name": "triton",
+    "version": "3.6.0+spacemit.b1",
+    "path": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/triton-3.6.0+spacemit.b1.dist-info",
+    "installer": "pip",
+    "direct_url": null,
+    "summary": "A language and compiler for custom Deep Learning operations"
+   }
+  ],
+  "backend": null,
+  "target": "<RuntimeError('0 active drivers ([]). There should only be one.')>"
+ },
+ "cpuinfo": {
+  "processor_lines": 8,
+  "isa": [
+   "rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt",
+   "rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime"
+  ],
+  "uarch": [
+   "spacemit,x60"
+  ],
+  "model_name": [
+   "Spacemit(R) X60"
+  ],
+  "mvendorid": [
+   "0x710"
+  ],
+  "marchid": [
+   "0x8000000058000001"
+  ],
+  "raw_head": "processor\t: 0\nhart\t\t: 0\nmodel name\t: Spacemit(R) X60\nisa\t\t: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime\nmmu\t\t: sv39\nuarch\t\t: spacemit,x60\nmvendorid\t: 0x710\nmarchid\t\t: 0x8000000058000001\nmimpid\t\t: 0x1000000049772200\n\nprocessor\t: 1\nhart\t\t: 1\nmodel name\t: Spacemit(R) X60\nisa\t\t: rv64imafdcv_zicbom_zicboz_zicntr_zicond_zicsr_zifencei_zihintpause_zihpm_zfh_zfhmin_zca_zcd_zba_zbb_zbc_zbs_zkt_zve32f_zve32x_zve64d_zve64f_zve64x_zvfh_zvfhmin_zvkt_sscofpmf_sstc_svinval_svnapot_svpbmt_ime"
+ },
+ "sysfs": {
+  "possible": "0-7",
+  "present": "0-7",
+  "online": "0-7",
+  "kernel_max": "7",
+  "cpu_count": 8,
+  "affinity": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "topology": {
+   "0": {
+    "core_id": "0",
+    "physical_package_id": "0",
+    "core_cpus_list": "0",
+    "thread_siblings_list": "0",
+    "cluster_id": "0"
+   },
+   "1": {
+    "core_id": "1",
+    "physical_package_id": "0",
+    "core_cpus_list": "1",
+    "thread_siblings_list": "1",
+    "cluster_id": "0"
+   },
+   "2": {
+    "core_id": "2",
+    "physical_package_id": "0",
+    "core_cpus_list": "2",
+    "thread_siblings_list": "2",
+    "cluster_id": "0"
+   },
+   "3": {
+    "core_id": "3",
+    "physical_package_id": "0",
+    "core_cpus_list": "3",
+    "thread_siblings_list": "3",
+    "cluster_id": "0"
+   },
+   "4": {
+    "core_id": "0",
+    "physical_package_id": "0",
+    "core_cpus_list": "4",
+    "thread_siblings_list": "4",
+    "cluster_id": "1"
+   },
+   "5": {
+    "core_id": "1",
+    "physical_package_id": "0",
+    "core_cpus_list": "5",
+    "thread_siblings_list": "5",
+    "cluster_id": "1"
+   },
+   "6": {
+    "core_id": "2",
+    "physical_package_id": "0",
+    "core_cpus_list": "6",
+    "thread_siblings_list": "6",
+    "cluster_id": "1"
+   },
+   "7": {
+    "core_id": "3",
+    "physical_package_id": "0",
+    "core_cpus_list": "7",
+    "thread_siblings_list": "7",
+    "cluster_id": "1"
+   }
+  },
+  "l2_clusters": "0-3",
+  "l2_size": "512K",
+  "device_tree_model": "spacemit k1-x som board",
+  "device_tree_compatible": "spacemit,k1-x"
+ },
+ "tools": {
+  "nproc": {
+   "rc": 0,
+   "out": "8",
+   "err": ""
+  },
+  "lscpu": {
+   "rc": 0,
+   "out": "\u67b6\u6784\uff1a              riscv64\n\u5b57\u8282\u5e8f\uff1a            Little Endian\nCPU:                8\n\u5728\u7ebf CPU \u5217\u8868\uff1a     0-7\n\u578b\u53f7\u540d\u79f0\uff1a          Spacemit(R) X60\n\u6bcf\u4e2a\u6838\u7684\u7ebf\u7a0b\u6570\uff1a    1\n\u6bcf\u4e2a\u5ea7\u7684\u6838\u6570\uff1a      8\n\u5ea7\uff1a                1\nCPU(s) scaling MHz: 100%\nCPU \u6700\u5927 MHz\uff1a      1600.0000\nCPU \u6700\u5c0f MHz\uff1a      614.4000\nL1d \u7f13\u5b58\uff1a          256 KiB (8 instances)\nL1i \u7f13\u5b58\uff1a          256 KiB (8 instances)\nL2 \u7f13\u5b58\uff1a           1 MiB (2 instances)",
+   "err": ""
+  },
+  "uname": {
+   "rc": 0,
+   "out": "Linux k1 6.6.63-cloud #2.2.7.2+20250925145529 SMP PREEMPT Thu Sep 25 10:01:36 UTC 2025 riscv64 riscv64 riscv64 GNU/Linux",
+   "err": ""
+  },
+  "loadavg": "2.73 2.82 2.75 1/435 2417040",
+  "top_cpu": {
+   "rc": 0,
+   "out": "PID %CPU COMMAND\n2417043  400 ps\n2416934  116 python3\n   1379  0.4 lxqt-panel\n    953  0.2 labwc\n   1175  0.2 lwrespawn",
+   "err": ""
+  }
+ },
+ "env": {
+  "GEMS_VENDOR": "spacemit",
+  "TRITON_CACHE_DIR": "/home/bianbu/petvision-k1/triton-cache",
+  "LD_LIBRARY_PATH": "/home/bianbu/petvision-k1/libs/root/usr/lib/riscv64-linux-gnu:/home/bianbu/petvision-k1/libs/root/usr/lib/riscv64-linux-gnu:/home/bianbu/petvision-k1/libs/root/usr/lib/riscv64-linux-gnu:/home/bianbu/petvision-k1/libs/root/usr/lib/riscv64-linux-gnu:/home/bianbu/petvision-k1/libs/root/usr/lib/riscv64-linux-gnu",
+  "PYTHONPATH": "/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app",
+  "GEMS_DEBUG": null
+ }
+}

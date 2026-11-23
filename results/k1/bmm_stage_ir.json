@@ -1,0 +1,164 @@
+{
+ "kind": "k1_bmm_stage_ir",
+ "env": {
+  "torch": "2.8.0+spacemit.0",
+  "triton": "3.6.0",
+  "triton_target": "AICPUTarget(backend='cpu', arch='spacemit-a60', warp_size=0, core=4, ai_core=2, arch_id='0xA03C', num_threads=2, force_vector_interleave=2)",
+  "cache": "/home/bianbu/k1work/bmmstage/cache_ir",
+  "conv2d_py": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/runtime/backend/_spacemit/ops/conv2d.py",
+  "conv2d_py_sha256_16": "68d12f0aca512348",
+  "smt_clock_names": [],
+  "smt_names_sample": [
+   "alloc",
+   "alloc_copies",
+   "barrier_arrive",
+   "barrier_set_expect",
+   "barrier_wait",
+   "compile_hint",
+   "core",
+   "descriptor_load",
+   "dot",
+   "get_num_of_thread",
+   "global_mbarrier",
+   "mbarrier",
+   "mbarrier_copies",
+   "parallel",
+   "semantic",
+   "types",
+   "view",
+   "vmt4d"
+  ],
+  "tl_clock": false
+ },
+ "files": [
+  {
+   "path": "2EWDC2G7PTSHJGTDZHOI74AAXE/__spine_triton_kernel_launcher.so",
+   "size": 29672,
+   "sha256_16": "7bbfbe380fd3ee11"
+  },
+  {
+   "path": "2EWDC2G7PTSHJGTDZHOI74AAXE/main.cxx",
+   "size": 6538,
+   "sha256_16": "422b92085c67f511"
+  },
+  {
+   "path": "DISLI2CA4QP27TJ46WYJL3XYDI/__spine_triton_kernel_launcher.so",
+   "size": 29680,
+   "sha256_16": "809fcbe152488a39"
+  },
+  {
+   "path": "DISLI2CA4QP27TJ46WYJL3XYDI/main.cxx",
+   "size": 6901,
+   "sha256_16": "8411b0a165f692cf"
+  },
+  {
+   "path": "FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/__grp__im2col_kernel.json",
+   "size": 837,
+   "sha256_16": "3a9b68215052c2fb"
+  },
+  {
+   "path": "FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/im2col_kernel.json",
+   "size": 609,
+   "sha256_16": "6c3f21c7204b2e43"
+  },
+  {
+   "path": "FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/im2col_kernel.linalgdir",
+   "size": 5694,
+   "sha256_16": "bb5a2988165652ad"
+  },
+  {
+   "path": "FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/im2col_kernel.llir",
+   "size": 6792,
+   "sha256_16": "078190b4857acce3"
+  },
+  {
+   "path": "FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/im2col_kernel.so",
+   "size": 8624,
+   "sha256_16": "1ec51da27e78f17b"
+  },
+  {
+   "path": "FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/im2col_kernel.source",
+   "size": 30988,
+   "sha256_16": "18578ad56589b210"
+  },
+  {
+   "path": "FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/im2col_kernel.ttir",
+   "size": 12868,
+   "sha256_16": "42296e12c4602f2c"
+  },
+  {
+   "path": "LRSF5H3JARL6JEII52GGLPAO5BU3KXHY3COGT33BG45IDOEPDHTA/cpu_utils.cpython-312-riscv64-linux-gnu.so",
+   "size": 14336,
+   "sha256_16": "ba53b97c495b5995"
+  },
+  {
+   "path": "ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/__grp__bmm_kernel.json",
+   "size": 801,
+   "sha256_16": "bf48876378ef3135"
+  },
+  {
+   "path": "ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/bmm_kernel.json",
+   "size": 606,
+   "sha256_16": "16b2a9ec3cb66054"
+  },
+  {
+   "path": "ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/bmm_kernel.linalgdir",
+   "size": 7730,
+   "sha256_16": "19b789f8d9e6b05b"
+  },
+  {
+   "path": "ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/bmm_kernel.llir",
+   "size": 214261,
+   "sha256_16": "f5ee7b2c476d0180"
+  },
+  {
+   "path": "ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/bmm_kernel.so",
+   "size": 16936,
+   "sha256_16": "5f547aa116f62db0"
+  },
+  {
+   "path": "ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/bmm_kernel.source",
+   "size": 19664,
+   "sha256_16": "8fcfc74b2db5704f"
+  },
+  {
+   "path": "ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/bmm_kernel.ttir",
+   "size": 11213,
+   "sha256_16": "d28ca571f76633c5"
+  }
+ ],
+ "artifacts": {
+  "FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/im2col_kernel.llir": {
+   "size": 6792,
+   "symbols": {}
+  },
+  "ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/bmm_kernel.llir": {
+   "size": 214261,
+   "symbols": {
+    "bmm_kernel": {
+     "lines": 3428,
+     "counts": {
+      "fp32_fma": 128,
+      "widening_or_half": 0,
+      "int_dot_or_ime": 0,
+      "vec_mem": 8,
+      "scalar_fp": 0,
+      "shuffle_pack": 0,
+      "llvm_ir_matmul": 128
+     }
+    }
+   }
+  }
+ },
+ "totals": {
+  "fp32_fma": 128,
+  "widening_or_half": 0,
+  "int_dot_or_ime": 0,
+  "vec_mem": 8,
+  "scalar_fp": 0,
+  "shuffle_pack": 0,
+  "llvm_ir_matmul": 128
+ },
+ "errors": {},
+ "first_call_s_including_compile": 53.36
+}

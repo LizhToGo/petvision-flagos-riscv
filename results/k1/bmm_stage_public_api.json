@@ -1,0 +1,48 @@
+{
+ "kind": "k1_bmm_stage_public_api",
+ "public_fn_module": "_spacemit.ops.conv2d",
+ "public_fn_name": "conv2d",
+ "public_fn_is_installed_vendor_fn": true,
+ "vendor_conv2d_module": "_spacemit.ops.conv2d",
+ "launches": {
+  "im2col_kernel": 1,
+  "bmm_kernel": 1
+ },
+ "shape": {
+  "input": [
+   2,
+   3,
+   9,
+   7
+  ],
+  "weight": [
+   4,
+   3,
+   3,
+   3
+  ],
+  "stride": 2,
+  "padding": 1,
+  "bias": false,
+  "dtype": "float32"
+ },
+ "seed": 20261123,
+ "batches_differ_max_abs": 4.548120498657227,
+ "per_batch": [
+  {
+   "batch": 0,
+   "max_abs_vs_fp64": 1.9912708317804118e-06,
+   "allclose_1e-3": true,
+   "zero_frac": 0.0
+  },
+  {
+   "batch": 1,
+   "max_abs_vs_fp64": 17.55074410288662,
+   "allclose_1e-3": false,
+   "zero_frac": 1.0
+  }
+ ],
+ "finite": true,
+ "torch": "2.8.0+spacemit.0",
+ "flag_gems_version": "0.0.0"
+}

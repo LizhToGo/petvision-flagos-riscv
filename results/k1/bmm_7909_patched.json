@@ -1,0 +1,145 @@
+{
+ "kind": "k1_7909_snapshot_probe",
+ "argv": [
+  "../k1_7909_snapshot_probe.py"
+ ],
+ "cwd": "/home/bianbu/k1work/bmmstage/run_patched",
+ "python": "3.12.3",
+ "torch": "2.8.0+spacemit.0",
+ "env": {
+  "PYTHONPATH": "/home/bianbu/k1work/bmmstage/snap/patched/src:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app:/home/bianbu/petvision-k1/app",
+  "GEMS_VENDOR": "spacemit",
+  "TRITON_CACHE_DIR": "/home/bianbu/k1work/bmmstage/cache_7909_patched"
+ },
+ "sys_path_head": [
+  "/home/bianbu/k1work/bmmstage",
+  "/home/bianbu/k1work/bmmstage/snap/patched/src",
+  "/home/bianbu/petvision-k1/app",
+  "/usr/lib/python312.zip",
+  "/usr/lib/python3.12",
+  "/usr/lib/python3.12/lib-dynload"
+ ],
+ "stages": {
+  "n2_small": {
+   "shape": {
+    "x": [
+     2,
+     3,
+     9,
+     7
+    ],
+    "w": [
+     4,
+     3,
+     3,
+     3
+    ],
+    "stride": 2,
+    "padding": 1,
+    "dilation": 1,
+    "groups": 1,
+    "bias": null,
+    "dtype": "float32"
+   },
+   "out_shape": [
+    2,
+    4,
+    5,
+    4
+   ],
+   "out_dtype": "torch.float32",
+   "finite": true,
+   "device": "cpu",
+   "per_batch_max_abs_vs_fp64": [
+    9.88565913573325e-07,
+    7.807305024698508e-07
+   ],
+   "overall_max_abs_vs_fp64": 9.88565913573325e-07,
+   "allclose_1e-3": true,
+   "zero_fraction": 0.0
+  },
+  "hotspot_3x3": {
+   "shape": {
+    "x": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "w": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "stride": 1,
+    "padding": 1,
+    "dilation": 1,
+    "groups": 1,
+    "bias": null,
+    "dtype": "float32"
+   },
+   "out_shape": [
+    1,
+    256,
+    16,
+    16
+   ],
+   "out_dtype": "torch.float32",
+   "finite": true,
+   "device": "cpu",
+   "per_batch_max_abs_vs_fp64": [
+    9.880885912139092e-05
+   ],
+   "overall_max_abs_vs_fp64": 9.880885912139092e-05,
+   "allclose_1e-3": true,
+   "zero_fraction": 0.0
+  }
+ },
+ "errors": {},
+ "flag_gems": {
+  "file": "/home/bianbu/k1work/bmmstage/snap/patched/src/flag_gems/__init__.py",
+  "version": "0.0.0",
+  "vendor_name": "spacemit",
+  "has_public_conv2d": true,
+  "conv_like_names": [
+   "_conv_depthwise2d",
+   "_convert_indices_from_coo_to_csr",
+   "_convert_indices_from_coo_to_csr_out",
+   "_convert_indices_from_csr_to_coo",
+   "_convert_indices_from_csr_to_coo_out",
+   "_convert_weight_to_int4pack",
+   "_convolution_double_backward",
+   "_convolution_mode",
+   "_slow_conv2d_backward",
+   "_slow_conv2d_forward",
+   "conv1d",
+   "conv2d",
+   "conv3d",
+   "conv_depthwise3d",
+   "conv_tbc",
+   "conv_tbc_backward",
+   "conv_tbc_out",
+   "conv_transpose1d",
+   "conv_transpose2d",
+   "conv_transpose3d",
+   "convolution",
+   "convolution_backward",
+   "convolution_backward_out",
+   "convolution_backward_overrideable",
+   "convolution_backward_overrideable_out",
+   "convolution_overrideable",
+   "convolution_overrideable_out",
+   "cudnn_convolution",
+   "cudnn_convolution_transpose",
+   "slow_conv_transpose2d",
+   "slow_conv_transpose3d"
+  ],
+  "public_conv2d_module": "_spacemit.ops.conv2d",
+  "public_conv2d_qualname": "conv2d"
+ },
+ "triton": {
+  "version": "3.6.0",
+  "file": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/triton/__init__.py"
+ }
+}

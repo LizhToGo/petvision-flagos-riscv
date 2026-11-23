@@ -1,0 +1,16 @@
+/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:46: UserWarning: [device_info] Failed to get device properties for device_id=0, fallback to None.
+  warnings.warn(
+/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:65: UserWarning: [device_info] Failed to get device capability for device_id=0 using torch_device_fn, fallback to (0, 0).
+  warnings.warn(
+_nested_view_from_buffer: unable to acquire the raw native CUDA kernel; calls will raise NotImplementedError.
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+FILES 19
+ART FSPPEWXL4EUE7NXJFCGN2LAH33KKSUXR4KJ7AXNZX3HUCTYWYJKA/im2col_kernel.llir symbols []
+ART ZF63HRZJFTJYHWYRYRAAIOZSUL2T3OXS6CEFWBAYRKZ2O4CUKO3Q/bmm_kernel.llir symbols ['bmm_kernel']
+TOTALS {"fp32_fma": 128, "widening_or_half": 0, "int_dot_or_ime": 0, "vec_mem": 8, "scalar_fp": 0, "shuffle_pack": 0, "llvm_ir_matmul": 128}
+SHA 68d12f0aca512348 TRITON 3.6.0

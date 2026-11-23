@@ -16,11 +16,11 @@
 | `aten._softmax` 厂商 kernel | ✅ 数值 `5.96e-08`，真实 kernel launch 1 次 | `results/k1/ops_softmax.json` |
 | 真图 → 37 类概率（仅厂商 softmax） | ✅ 1 次 `softmax_kernel_spacemit`，概率差 `1.42e-14`，Top-1 一致 | `results/k1/flag_gems_softmax_image.json` |
 | 厂商 `mean.dim`（ResNet 全局池化） | K1 真机修复通过，两项回归测试通过 | [实测数据](results/k1/mean_dim_pr_9773.json) · [FlagGems PR #9773](https://github.com/flagos-ai/FlagGems/pull/9773) |
-| 厂商 `conv2d` kernel | ✅ K1 真机修复；53/53 次卷积走两阶段厂商 kernel | [实测数据](results/k1/conv2d_pr_9823.json) · [FlagGems PR #9823](https://github.com/flagos-ai/FlagGems/pull/9823) |
+| 厂商 `conv2d` kernel | PetVision FP32 单图的 53 次卷积均走厂商 kernel；候选版多批次推理会错算 | [实测数据](results/k1/conv2d_pr_9823.json) · [FlagGems PR #9823](https://github.com/flagos-ai/FlagGems/pull/9823) |
 | 通用 FlagGems `conv2d` | ✅ 数值 `9.54e-07`（旧基线，非最终路径） | `results/k1/conv2d_vendor_failure.json` |
 
 旧版固定环境的真图结果启用厂商 `aten._softmax` 后处理；`mean.dim` 修复见 PR #9773。
-Conv2d 修复版使用同一权重、同一真图在 K1 上完成 53/53 次厂商卷积验证；性能结果不声称加速。
+Conv2d 候选版使用同一权重和真图验证了单样本前向；日常推理在 K1 上仍建议用原生 PyTorch。
 
 ## 2. 环境（K1 真机实测）
 
@@ -31,7 +31,7 @@ Conv2d 修复版使用同一权重、同一真图在 K1 上完成 53/53 次厂�
 | venv | `$HOME/petvision-k1/venv`（`--without-pip` + 官方 `get-pip.py`） |
 | PyTorch | `2.8.0+spacemit.0`（cp312/linux_riscv64） |
 | torchvision | `0.23.0`（cp312/linux_riscv64） |
-| Triton | `3.6.0+spacemit.a5`；`triton.__version__` 报 `3.6.0` |
+| Triton | 初次部署记录：`3.6.0+spacemit.a5`；本轮热点复测：`3.6.0+spacemit.b1`。两者的 `triton.__version__` 均报 `3.6.0` |
 | Triton 驱动 | `CPUDriver`，target `AICPUTarget(arch='spacemit-a60', core=4, ai_core=2, num_threads=2)` |
 | FlagGems | 基线 commit `43c9cab402f7e286de9cbfc6238ea3e7bfe354cb`；Conv2d 修复 commit `5481b6a3e84d1a5a5bb4087cf9a9f28ae88d1335`（均为源码安装） |
 | vendor | `GEMS_VENDOR=spacemit`，`flag_gems.device == "cpu"` |
@@ -45,7 +45,8 @@ Conv2d 修复版使用同一权重、同一真图在 K1 上完成 53/53 次厂�
 | `libomp.so.5` | `libomp5-18 1:18.1.8-11bb4` |
 | `libnuma.so.1` | `libnuma1 2.0.18-1build1` |
 
-在 K1 上从本仓库根目录执行。共享库依赖 Bianbu 软件源提供的对应版本。
+在 K1 上从本仓库根目录执行。共享库依赖 Bianbu 软件源提供的对应版本。此处保留
+首次验证用的 a5 安装命令；复测本轮卷积结果使用 b1，不在原验收 venv 中换版本。
 
 ```bash
 export PETVISION_K1="$HOME/petvision-k1"
@@ -150,7 +151,7 @@ CPU 亲和 0–7。seed 0 预热 3 次、测量 10 次。
 
 ## 5. 失败与未解决问题（不掩盖）
 
-### 5.1 厂商 `conv2d`：拆分 barrier 后在 K1 通过
+### 5.1 厂商 `conv2d`：绕开编译故障，单图前向通过
 
 固定版原实现把 im2col 和 GEMM 融合在一个 kernel 中，并调用
 `smt.global_mbarrier`。K1 的 Triton semantic 层直接报：
@@ -165,15 +166,15 @@ implemented in the lowering.
 重建 FlagTree 编译器。此外，原融合 kernel 的 im2col 列布局与
 `weight.reshape(OC, -1)` 不一致，不能只取消 `raise`。
 
-上游修复改为两个顺序 kernel：
+[#9823](https://github.com/flagos-ai/FlagGems/pull/9823) 候选版改为两个顺序 kernel：
 
 1. `im2col_kernel` 按 `[channel][kernel_h][kernel_w]` 写入临时 buffer；
 2. `bmm_kernel` 使用 K 分块和 `smt.dot` 累加，再一次性加 bias。
 
 两个 kernel 都限制为最多 512 个程序并用 grid-stride loop，覆盖 K1 的 stem 大网格；
-尾部列和 bias 使用掩码。当前显式支持 FP32、`groups=1`、整数或二元组
+尾部列和 bias 使用掩码。该候选版仅接受 FP32、`groups=1`、整数或二元组
 stride/padding/dilation；训练调用保留通用 FlagGems autograd 路径，其他推理参数
-显式抛出 `NotImplementedError`。
+显式抛出 `NotImplementedError`。这不是完整的 Conv2d 公共接口支持。
 
 K1 直接调用与 `use_gems(include=["conv2d"])` 注册调用均通过；4 个算子用例和
 256×256 ResNet stem 全部 finite、`allclose(1e-3)`，stem 对 FP64 的最大绝对误差
@@ -188,6 +189,17 @@ K1 直接调用与 `use_gems(include=["conv2d"])` 注册调用均通过；4 个�
 
 [上游 PR #9823 与复现命令](https://github.com/flagos-ai/FlagGems/pull/9823)；
 修复前的原始失败仍保留在 `results/k1/conv2d_vendor_failure.json`。
+
+K1 复测发现该候选版在 FP32、无梯度的 `N=2` 输入上静默错算：BMM 的 im2col
+输入块指针将 batch 维大小写成 `1`，却用 `pid_b` 索引并检查该维边界。第二张图的
+卷积贡献被屏蔽，无 bias 时结果全零，有 bias 时只剩 bias。隔离对照仅将
+`shape=(1, GEMM_M, GEMM_K)` 改为 `shape=(NBATCH, GEMM_M, GEMM_K)`，第二张图
+恢复与 FP64 参考一致；已验证的单图热点输出逐位不变。尚未替换验收环境中的候选版。
+公共 `flag_gems.conv2d` 确实分派到厂商函数：`x=(2,3,9,7)`、`w=(4,3,3,3)`、
+stride 2、padding 1、无 bias 时，第二张图对 FP64 参考的最大绝对误差为 `17.55`。
+隔离修复后误差为 `2.8e-6`，修复前后两个 kernel 都各启动一次。
+见 [公共入口复现](results/k1/bmm_stage_public_api.json) 和
+[修复前后对照](results/k1/bmm_stage_batch.json)。
 
 ### 5.2 厂商 `mean.dim` 的固定版故障与上游修复
 
@@ -209,21 +221,95 @@ re-assigned to fp64 in loop! Please make sure that the type stays consistent.')
 均值内核。修复版单算子中位时间为 3.186 ms，同机 PyTorch 为 0.867 ms。
 [上游 PR 与复现命令](https://github.com/flagos-ai/FlagGems/pull/9773)
 
-### 5.3 其它
+### 5.3 卷积为什么慢
+
+同机 8 轮交替 A/B，PetVision 单图前向中位数为原生 `2072.8 ms`、#9823
+`4089.0 ms`。另一次带探针的运行中，BMM 占前向约 `68.4%`，高于 im2col 的
+`10.7%`；见 [上一轮剖析](results/k1/conv2d_analysis.json)。这是包括启动器的
+墙钟耗时，不能当作内核内部的时间拆分。
+
+与原生耗时差最大的形状为输入 `(1,256,16,16)`、权重 `(256,256,3,3)`、stride 1、padding 1，
+在每次前向调用 5 次。BMM 只启动 32 个程序，不触及 512 的网格上限；生成的
+LLVM IR 在 FP32 乘加归约中已调用 `llvm.riscv.vfmacc`，不是全标量路径。
+预先把输入转为 K-major 的 BMM 候选，8 轮中位数从 `43.003 ms` 降至
+`32.380 ms`，输出逐位一致；实测单次额外转置花 `15.619 ms`，不能把裸 BMM
+的下降当成算子加速。该微基准使用 b1，不能直接与上一轮整模型的耗时相减。
+
+随后让 im2col 直接写 K-major，再用相同数学的 BMM，避免额外转置。以下是同一进程
+内 8 轮交替中位数，含张量准备、分配和两次 launch，单位 ms：
+
+| 阶段 | #9823 原版 | im2col 直写 K-major |
+| --- | ---: | ---: |
+| 整个 Conv2d | 73.281 | 75.321 |
+| im2col | 5.553 | 26.959 |
+| BMM | 62.999 | 47.490 |
+
+当前 im2col 按输出位置处理，在通道维上写。直写 K-major 后，相邻通道的写入间距
+从 `9` 个 FP32 元素扩大到 `2304` 个；这与写入成本盖过 BMM 收益的实测一致。
+候选只在 2/8 轮更快，未达到整算子中位下降至少 10%、且至少 7/8 轮更快的门槛；
+没有替换 PetVision 路径或重测完整模型。
+见 [分块与裸 BMM 对照](results/k1/bmm_stage_hotspot.json)、
+[直写算子对照](results/k1/bmm_stage_candidate.json) 和 [LLVM IR 摘要](results/k1/bmm_stage_ir.json)。
+
+### 5.4 其它
 
 * 分割分支（U-Net / `ConvTranspose2d`）未移植、未运行；本报告只覆盖最终
   ResNet-50 分类路径。
-* 未做 RVV/SMT 优化；没有可靠热点收益证据。
 
+## 6. 上游贡献与验收
+
+| 改动 | 状态 | 证据或限制 |
+| --- | --- | --- |
 | `tests/test_softmax.py` | ✅ 可提交 | `patches/0002-tests-softmax-37-class-logits.patch`，确定性 FP32 `(1,37)` 前向用例。|
-| SpacemiT `conv2d` | ✅ 可提交 | 两阶段 im2col+BMM 修复及回归测试，K1 真机和 PetVision 通过；[FlagGems PR #9823](https://github.com/flagos-ai/FlagGems/pull/9823)。|
-| `patches/0001-triton-libdevice-hypot-compat.patch` | ⚠️ 环境兼容 | 仅为固定版在 SpacemiT Triton 上可导入；未证明其他后端需要 |
+| SpacemiT `conv2d` | #9823 待修 | 单图验证通过；多批次错算和公共推理接口覆盖需要补齐。 |
+| `patches/0001-triton-libdevice-hypot-compat.patch` | ⚠️ 环境兼容 | K1 上的固定版和 #7909 均依赖这项导入兼容处理；未证明其他后端需要。 |
 | `patches/0003-EXPERIMENTAL-spacemit-mean-dim-k1-does-not-fix.patch` | ❌ 不可提交 | 能过编译但结果 NaN，保留为失败复现 |
 
 固定版的失败记录在 `results/k1/ops_mean_k1_failure.json` 和
 `results/k1/conv2d_vendor_failure.json`。修复版的 mean.dim 回归用例位于
 PR #9773，Conv2d 回归用例位于 PR #9823；PetVision 对照数据分别见
 `results/k1/mean_dim_pr_9773.json` 和 `results/k1/conv2d_pr_9823.json`。
+
+SpacemiT 的 [#7909](https://github.com/flagos-ai/FlagGems/pull/7909) 也改了这两项算子。
+其隐式 GEMM 卷积主要在 K3 验证；本轮在 K1 上另取固定 head `093841066b595183b959be7664de788cd450ad21`。
+原样导入因 CPU `libdevice` 没有 `hypot` 而失败；只给隔离副本打现有
+[导入兼容补丁](patches/0001-triton-libdevice-hypot-compat.patch) 后，公共厂商入口
+通过 `N=2` 及 PetVision `3×3` 热点的 FP64 对照，最大误差分别为 `9.89e-7` 和
+`9.88e-5`。证据：[原样快照](results/k1/bmm_7909.json) ·
+[仅修导入的快照](results/k1/bmm_7909_patched.json)。
+
+优先给 #7909 补 K1 回归覆盖，再由维护者决定是否保留 #9823 的两阶段路径。
+#7909 在 K1 的整模正确性和性能还未对照；本轮没有发布重叠 PR。
+
+按 [FlagGems 贡献指南](https://github.com/flagos-ai/FlagGems/blob/master/docs/content/zh-cn/contribution/overview.md)
+验收：回归测试调用公共 `flag_gems.conv2d`，以 `caplog` 校验厂商日志、以
+`gems_assert_close` 校验整批输出；性能改动另外加 `benchmark/` 用例和同机基线。
+再按 [PR 模板](https://github.com/flagos-ai/FlagGems/blob/master/.github/PULL_REQUEST_TEMPLATE.md)
+如实附复现、测试和性能证据，通过规则检查及社区审查后再合并。
+
+### 在 K1 复测本轮用例
+
+从本仓库的 K1 副本根目录执行。以下命令沿用已部署的 #9823
+与 Triton `3.6.0+spacemit.b1`，但临时输出、隔离修复和编译缓存不会写入验收部署。
+
+```bash
+probes="$PWD/results/k1"
+work=$(mktemp -d)
+cd "$work"
+. "$HOME/petvision-k1/app/scripts/k1_env.sh"
+export TRITON_CACHE_DIR="$work/triton-cache" PYTHONDONTWRITEBYTECODE=1
+python "$probes/k1_env_record.py"
+python "$probes/bmm_stage_public_api.py"
+python "$probes/bmm_stage_batch_probe.py"
+TRITON_CACHE_DIR="$work/ir-cache" python "$probes/bmm_stage_ir.py"
+python "$probes/bmm_stage_split.py"
+python "$probes/bmm_stage_candidate.py"
+```
+
+复现 #7909 时，从其 [固定快照](https://github.com/spacemit-com/spine-FlagGems/archive/093841066b595183b959be7664de788cd450ad21.tar.gz)
+解出源码，在新目录中运行 `PYTHONPATH="$snapshot/src:$PYTHONPATH" python "$probes/k1_7909_snapshot_probe.py"`，
+其中 `snapshot` 是解压的源码目录。仅将 `patches/0001-triton-libdevice-hypot-compat.patch`
+应用到另一份副本，再换一个工作目录重复同一命令，以分别保留原样和兼容版的结果。
 
 ## 7. K1 部署（保留，供验收）
 

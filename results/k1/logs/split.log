@@ -1,0 +1,263 @@
+/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:46: UserWarning: [device_info] Failed to get device properties for device_id=0, fallback to None.
+  warnings.warn(
+/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:65: UserWarning: [device_info] Failed to get device capability for device_id=0 using torch_device_fn, fallback to (0, 0).
+  warnings.warn(
+_nested_view_from_buffer: unable to acquire the raw native CUDA kernel; calls will raise NotImplementedError.
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+SUMMARY_BEGIN
+{
+ "numerics": {
+  "A_vs_B_max_abs": 0.0,
+  "A_vs_B_bit_identical": true,
+  "A_vs_fp64_max_abs": 0.00037846038244992997,
+  "A_allclose_1e-3": true,
+  "A_finite": true,
+  "C_is_different_schedule": 383.6199035644531
+ },
+ "grid_scaling": {
+  "1": {
+   "median_ms": 97.466,
+   "samples_ms": [
+    179.795,
+    97.466,
+    92.295
+   ],
+   "speedup_vs_1": 1.0
+  },
+  "2": {
+   "median_ms": 61.185,
+   "samples_ms": [
+    61.185,
+    61.147,
+    61.637
+   ],
+   "speedup_vs_1": 1.593
+  },
+  "4": {
+   "median_ms": 45.873,
+   "samples_ms": [
+    45.681,
+    46.412,
+    45.873
+   ],
+   "speedup_vs_1": 2.125
+  },
+  "8": {
+   "median_ms": 47.067,
+   "samples_ms": [
+    43.848,
+    50.693,
+    47.067
+   ],
+   "speedup_vs_1": 2.071
+  },
+  "16": {
+   "median_ms": 44.407,
+   "samples_ms": [
+    46.495,
+    44.407,
+    43.074
+   ],
+   "speedup_vs_1": 2.195
+  },
+  "32": {
+   "median_ms": 42.834,
+   "samples_ms": [
+    42.759,
+    42.834,
+    42.937
+   ],
+   "speedup_vs_1": 2.275
+  }
+ },
+ "arms": {
+  "A_installed": {
+   "samples_ms": [
+    42.995,
+    42.947,
+    43.0,
+    43.006,
+    46.722,
+    43.543,
+    46.199,
+    42.956
+   ],
+   "median_ms": 43.003,
+   "min_ms": 42.947,
+   "max_ms": 46.722
+  },
+  "B_km": {
+   "samples_ms": [
+    31.978,
+    32.285,
+    32.128,
+    32.568,
+    32.154,
+    32.475,
+    35.492,
+    34.988
+   ],
+   "median_ms": 32.38,
+   "min_ms": 31.978,
+   "max_ms": 35.492,
+   "delta_vs_A_pct": 24.7,
+   "rounds_faster_than_A": 8
+  },
+  "C_nomma": {
+   "samples_ms": [
+    67.763,
+    62.721,
+    64.857,
+    68.621,
+    65.586,
+    67.072,
+    66.321,
+    64.994
+   ],
+   "median_ms": 65.953,
+   "min_ms": 62.721,
+   "max_ms": 68.621,
+   "delta_vs_A_pct": -53.37,
+   "rounds_faster_than_A": 0
+  },
+  "B_cold_start_ms": 47.999
+ },
+ "threads": {
+  "A_installed": {
+   "wall_s": 0.8762,
+   "threads_seen": 19,
+   "threads_with_cpu": 5,
+   "total_cpu_s": 4.3,
+   "mean_parallel_width": 4.907,
+   "top": [
+    {
+     "tid": 2408825,
+     "comm": "python3",
+     "cpu_s": 0.88,
+     "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tid": 2408931,
+     "comm": "python3",
+     "cpu_s": 0.86,
+     "affinity": [
+      1
+     ]
+    },
+    {
+     "tid": 2408932,
+     "comm": "python3",
+     "cpu_s": 0.86,
+     "affinity": [
+      2
+     ]
+    },
+    {
+     "tid": 2408930,
+     "comm": "python3",
+     "cpu_s": 0.85,
+     "affinity": [
+      0
+     ]
+    },
+    {
+     "tid": 2408933,
+     "comm": "python3",
+     "cpu_s": 0.85,
+     "affinity": [
+      3
+     ]
+    }
+   ],
+   "calls": 20,
+   "per_call_ms": 43.812
+  },
+  "C_nomma": {
+   "wall_s": 1.3428,
+   "threads_seen": 19,
+   "threads_with_cpu": 5,
+   "total_cpu_s": 6.49,
+   "mean_parallel_width": 4.833,
+   "top": [
+    {
+     "tid": 2408825,
+     "comm": "python3",
+     "cpu_s": 1.35,
+     "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "tid": 2408932,
+     "comm": "python3",
+     "cpu_s": 1.29,
+     "affinity": [
+      2
+     ]
+    },
+    {
+     "tid": 2408933,
+     "comm": "python3",
+     "cpu_s": 1.29,
+     "affinity": [
+      3
+     ]
+    },
+    {
+     "tid": 2408930,
+     "comm": "python3",
+     "cpu_s": 1.28,
+     "affinity": [
+      0
+     ]
+    },
+    {
+     "tid": 2408931,
+     "comm": "python3",
+     "cpu_s": 1.28,
+     "affinity": [
+      1
+     ]
+    }
+   ],
+   "calls": 20,
+   "per_call_ms": 67.138
+  }
+ },
+ "operator": {
+  "conv2d_samples_ms": [
+   81.631,
+   81.886,
+   89.976,
+   83.778,
+   87.62
+  ],
+  "conv2d_median_ms": 83.778,
+  "max_abs_vs_fp64": 0.0004407178337686446,
+  "allclose_1e-3": true,
+  "finite": true
+ },
+ "external_transpose_ms": 15.619
+}
+SUMMARY_END
