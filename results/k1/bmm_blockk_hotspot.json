@@ -1,0 +1,367 @@
+{
+ "kind": "k1_bmm_blockk_hotspot",
+ "shape": {
+  "input": [
+   1,
+   256,
+   16,
+   16
+  ],
+  "weight": [
+   256,
+   256,
+   3,
+   3
+  ],
+  "stride": 1,
+  "padding": 1,
+  "bias": null,
+  "dtype": "float32"
+ },
+ "seed": 20261123,
+ "kernel": {
+  "module": "_spacemit.ops.conv2d",
+  "class": "LibEntry",
+  "TILE_M": 32,
+  "TILE_N": 64,
+  "MICRO_M": 8,
+  "MICRO_K": 8,
+  "MICRO_N": 16,
+  "NUM_TILES_M": 8,
+  "NUM_TILES_N": 4,
+  "total_programs": 32,
+  "MAX_PROGRAMS": 512,
+  "M": 256,
+  "OC": 256,
+  "K": 2304,
+  "num_k_per_arm": {
+   "256": 9,
+   "128": 18,
+   "512": 5
+  },
+  "wrapper": "instance-level bmm_kernel.run override of kwargs['BLOCK_K']"
+ },
+ "env": {
+  "torch": "2.8.0+spacemit.0",
+  "torch_num_threads": 8,
+  "affinity": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "triton_target": "AICPUTarget(backend='cpu', arch='spacemit-a60', warp_size=0, core=4, ai_core=2, arch_id='0xA03C', num_threads=2, force_vector_interleave=2)",
+  "tuned_bmm_config": [
+   "TILE_M: 128, TILE_N: 256, EVEN_K: 1, MICRO_M: 8, MICRO_N: 32, MICRO_K: 32, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None"
+  ]
+ },
+ "warmup": {
+  "256": {
+   "first_call_ms_including_compile": 19826.513,
+   "second_call_ms": 86.075
+  },
+  "128": {
+   "first_call_ms_including_compile": 8917.703,
+   "second_call_ms": 92.049
+  },
+  "512": {
+   "first_call_ms_including_compile": 8863.795,
+   "second_call_ms": 82.794
+  }
+ },
+ "arms": {
+  "256": {
+   "finite_warm": true,
+   "finite": true,
+   "max_abs_vs_fp64": 0.0004407178337686446,
+   "allclose_fp64_1e-3": true,
+   "bmm_runs": 1,
+   "im2col_runs": 1,
+   "op_samples_ms": [
+    87.1653,
+    78.4607,
+    94.8165,
+    102.1348,
+    82.3597,
+    86.2756
+   ],
+   "bmm_samples_ms": [
+    82.5457,
+    70.2828,
+    83.527,
+    90.1693,
+    74.9797,
+    75.8546
+   ],
+   "im2col_samples_ms": [
+    2.8013,
+    6.1899,
+    8.6236,
+    9.6196,
+    5.3413,
+    8.3492
+   ],
+   "op_median_ms": 86.7204,
+   "bmm_median_ms": 79.2002,
+   "im2col_median_ms": 7.2695,
+   "non_bmm_median_ms": 9.2995
+  },
+  "128": {
+   "finite_warm": true,
+   "finite": true,
+   "max_abs_vs_fp64": 0.0004407178337686446,
+   "allclose_fp64_1e-3": true,
+   "bmm_runs": 1,
+   "im2col_runs": 1,
+   "op_samples_ms": [
+    81.8396,
+    89.9836,
+    84.4225,
+    122.183,
+    80.9006,
+    73.6318
+   ],
+   "bmm_samples_ms": [
+    75.541,
+    78.0255,
+    75.9317,
+    104.5948,
+    71.1242,
+    66.5448
+   ],
+   "im2col_samples_ms": [
+    3.995,
+    9.6539,
+    6.5706,
+    15.4205,
+    7.4935,
+    5.1675
+   ],
+   "op_median_ms": 83.1311,
+   "bmm_median_ms": 75.7364,
+   "im2col_median_ms": 7.032,
+   "non_bmm_median_ms": 9.1336,
+   "median_op_gain_vs_256": 0.0414
+  },
+  "512": {
+   "finite_warm": true,
+   "finite": true,
+   "max_abs_vs_fp64": 0.0004407178337686446,
+   "allclose_fp64_1e-3": true,
+   "bmm_runs": 1,
+   "im2col_runs": 1,
+   "op_samples_ms": [
+    91.3439,
+    93.5862,
+    86.0878,
+    93.4414,
+    85.3538,
+    81.5905
+   ],
+   "bmm_samples_ms": [
+    80.1854,
+    83.617,
+    74.4167,
+    82.2658,
+    76.575,
+    76.3907
+   ],
+   "im2col_samples_ms": [
+    9.1784,
+    7.6339,
+    9.3553,
+    8.6156,
+    6.806,
+    3.2917
+   ],
+   "op_median_ms": 88.7159,
+   "bmm_median_ms": 78.3802,
+   "im2col_median_ms": 8.1248,
+   "non_bmm_median_ms": 10.5639,
+   "median_op_gain_vs_256": -0.023
+  }
+ },
+ "errors": {},
+ "only_block_k_changed": true,
+ "bias": null,
+ "loadavg_start": "2.60 2.84 3.56 1/441 2388594",
+ "rounds": [
+  {
+   "round": 0,
+   "order": [
+    "256",
+    "128",
+    "512"
+   ],
+   "samples": {
+    "256": {
+     "op_ms": 87.1653,
+     "bmm_ms": 82.5457,
+     "im2col_ms": 2.8013
+    },
+    "128": {
+     "op_ms": 81.8396,
+     "bmm_ms": 75.541,
+     "im2col_ms": 3.995
+    },
+    "512": {
+     "op_ms": 91.3439,
+     "bmm_ms": 80.1854,
+     "im2col_ms": 9.1784
+    }
+   }
+  },
+  {
+   "round": 1,
+   "order": [
+    "128",
+    "512",
+    "256"
+   ],
+   "samples": {
+    "128": {
+     "op_ms": 89.9836,
+     "bmm_ms": 78.0255,
+     "im2col_ms": 9.6539
+    },
+    "512": {
+     "op_ms": 93.5862,
+     "bmm_ms": 83.617,
+     "im2col_ms": 7.6339
+    },
+    "256": {
+     "op_ms": 78.4607,
+     "bmm_ms": 70.2828,
+     "im2col_ms": 6.1899
+    }
+   }
+  },
+  {
+   "round": 2,
+   "order": [
+    "512",
+    "256",
+    "128"
+   ],
+   "samples": {
+    "512": {
+     "op_ms": 86.0878,
+     "bmm_ms": 74.4167,
+     "im2col_ms": 9.3553
+    },
+    "256": {
+     "op_ms": 94.8165,
+     "bmm_ms": 83.527,
+     "im2col_ms": 8.6236
+    },
+    "128": {
+     "op_ms": 84.4225,
+     "bmm_ms": 75.9317,
+     "im2col_ms": 6.5706
+    }
+   }
+  },
+  {
+   "round": 3,
+   "order": [
+    "256",
+    "128",
+    "512"
+   ],
+   "samples": {
+    "256": {
+     "op_ms": 102.1348,
+     "bmm_ms": 90.1693,
+     "im2col_ms": 9.6196
+    },
+    "128": {
+     "op_ms": 122.183,
+     "bmm_ms": 104.5948,
+     "im2col_ms": 15.4205
+    },
+    "512": {
+     "op_ms": 93.4414,
+     "bmm_ms": 82.2658,
+     "im2col_ms": 8.6156
+    }
+   }
+  },
+  {
+   "round": 4,
+   "order": [
+    "128",
+    "512",
+    "256"
+   ],
+   "samples": {
+    "128": {
+     "op_ms": 80.9006,
+     "bmm_ms": 71.1242,
+     "im2col_ms": 7.4935
+    },
+    "512": {
+     "op_ms": 85.3538,
+     "bmm_ms": 76.575,
+     "im2col_ms": 6.806
+    },
+    "256": {
+     "op_ms": 82.3597,
+     "bmm_ms": 74.9797,
+     "im2col_ms": 5.3413
+    }
+   }
+  },
+  {
+   "round": 5,
+   "order": [
+    "512",
+    "256",
+    "128"
+   ],
+   "samples": {
+    "512": {
+     "op_ms": 81.5905,
+     "bmm_ms": 76.3907,
+     "im2col_ms": 3.2917
+    },
+    "256": {
+     "op_ms": 86.2756,
+     "bmm_ms": 75.8546,
+     "im2col_ms": 8.3492
+    },
+    "128": {
+     "op_ms": 73.6318,
+     "bmm_ms": 66.5448,
+     "im2col_ms": 5.1675
+    }
+   }
+  }
+ ],
+ "stability": {
+  "256": {
+   "rounds_op_faster_than_256": 0,
+   "rounds_bmm_faster_than_256": 0,
+   "rounds_total": 6
+  },
+  "128": {
+   "rounds_op_faster_than_256": 4,
+   "rounds_bmm_faster_than_256": 4,
+   "rounds_total": 6
+  },
+  "512": {
+   "rounds_op_faster_than_256": 3,
+   "rounds_bmm_faster_than_256": 3,
+   "rounds_total": 6
+  }
+ },
+ "max_abs_arm_vs_256": {
+  "256": 0.0,
+  "128": 0.0,
+  "512": 0.0
+ },
+ "loadavg_end": "3.66 3.11 3.62 8/447 2389002"
+}

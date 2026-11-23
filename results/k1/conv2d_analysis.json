@@ -1,0 +1,337 @@
+{
+ "kind": "k1_conv2d_perf_analysis",
+ "note": "Wall-clock timings on the K1 PetVision run. The end-to-end A/B and the three instrumented forwards are separate experiments; the stage timers include the launcher's cost.",
+ "raw_files": ["conv2d_ab.json", "conv2d_profile.json", "bmm_descriptor_control.json", "bmm_blockk_hotspot.json"],
+ "harness": "k1_conv2d_perf.py",
+ "baseline": {"flaggems_pr": 9823, "commit": "5481b6a3e84d1a5a5bb4087cf9a9f28ae88d1335", "dtype": "float32", "batch": 1, "image_size": 256},
+ "reproduction": {
+  "setup": "Copy the three harness scripts to a separate working directory on the K1 deployment with the installed #9823 Conv2d and the existing libdevice.hypot import compatibility patch. Run the commands there. The weights, image and reference logits are only read.",
+  "commands": [
+   "source \"$HOME/petvision-k1/app/scripts/k1_env.sh\"",
+   "export TRITON_CACHE_DIR=\"$PWD/triton-cache\"",
+   "python -u k1_conv2d_perf.py --weights \"$PETVISION_K1/private/best_slim.pt\" --image \"$PETVISION_K1/private/Abyssinian_201.jpg\" --x86-logits \"$PETVISION_K1/private/x86_image_logits.json\" --threads 8 --pairs 8 --profile-reps 3 --op-pairs 8 --out-profile conv2d_profile.json --out-ab conv2d_ab.json",
+   "python -u k1_bmm_descriptor_control.py",
+   "python -u k1_bmm_blockk_hotspot.py"
+  ]
+ },
+ "model_ab_medians_ms": {
+  "native_ms": 2072.832946665585,
+  "vendor_ms": 4088.9721314888448,
+  "max_logits_diff": 3.814697265625e-06
+ },
+ "ab_samples_ms": {
+  "native": [
+   2107.897,
+   1949.6383,
+   2087.0824,
+   2123.6017,
+   2069.5338,
+   1968.5549,
+   2076.1321,
+   1968.8122
+  ],
+  "vendor": [
+   4113.0713,
+   4330.8428,
+   4184.7961,
+   4026.5747,
+   3696.3628,
+   4064.8729,
+   3884.5341,
+   4115.6211
+  ]
+ },
+ "conditions": {
+  "torch_threads": 8,
+  "affinity": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "triton_target": "AICPUTarget(backend='cpu', arch='spacemit-a60', warp_size=0, core=4, ai_core=2, arch_id='0xA03C', num_threads=2, force_vector_interleave=2)",
+  "triton_target_num_threads": 2,
+  "thread_note": "Triton target metadata does not establish the runtime's active worker count; /proc/stat busy time includes the benchmark.",
+  "cpu_busy_frac_during_ab": 0.9408,
+  "loadavg_before": "5.75 5.74 4.43 9/448 2379532",
+  "loadavg_after": "9.39 6.76 4.85 8/447 2379953"
+ },
+ "groups": {
+  "downsample": {
+   "n": 7,
+   "vendor_ms": 688.1873,
+   "native_ms": 336.9594,
+   "ratio": 2.042,
+   "im2col_ms": 64.7135,
+   "bmm_ms": 507.3487,
+   "residual_ms": 118.9421
+  },
+  "1x1_s1": {
+   "n": 33,
+   "vendor_ms": 1894.7544,
+   "native_ms": 1162.2128,
+   "ratio": 1.63,
+   "im2col_ms": 193.5568,
+   "bmm_ms": 1252.6019,
+   "residual_ms": 390.3732
+  },
+  "3x3_s1": {
+   "n": 13,
+   "vendor_ms": 1210.2082,
+   "native_ms": 399.7903,
+   "ratio": 3.027,
+   "im2col_ms": 146.8902,
+   "bmm_ms": 1017.6098,
+   "residual_ms": 54.1027
+  }
+ },
+ "totals": {
+  "vendor_total_median": 4022.7285,
+  "native_total_median": 2083.8963,
+  "vendor_sum_layer_median": 3801.4572,
+  "vendor_im2col_median": 429.2998,
+  "vendor_bmm_median": 2751.9459,
+  "ratio": 1.93,
+  "bmm_share_of_total_pct": 68.41,
+  "im2col_share_pct": 10.67,
+  "layer_minus_kernels_median": 585.9415,
+  "bmm_over_native_total_pct": 132.06
+ },
+ "layout_microbench": {
+  "note": "Three stand-alone samples per shape on synthetic tensors, not a breakdown of the instrumented forwards.",
+  "all_layout_copy_ms": 357.5745,
+  "all_im2col_allocation_ms": 7.7926,
+  "stride1_1x1_layout_copy_ms": 225.5047,
+  "stride1_1x1_im2col_allocation_ms": 4.9166
+ },
+ "im2col_bytes": {
+  "all_buffer_MiB": 108.6875,
+  "stride1_1x1_buffer_MiB": 35.875,
+  "note": "Sum of logical tensor sizes across layers, not measured DRAM traffic or peak live allocation."
+ },
+ "largest_shape_gap": {
+  "input_shape": [1, 256, 16, 16],
+  "weight_shape": [256, 256, 3, 3],
+  "stride": 1,
+  "padding": 1,
+  "matrix_M_OC_K": [256, 256, 2304],
+  "calls_per_forward": 5,
+  "native_conv_total_median_ms": 96.5513,
+  "vendor_conv_total_median_ms": 443.4914,
+  "vendor_bmm_total_median_ms": 397.6876
+ },
+ "stem": {
+  "meta": {
+   "input": [
+    1,
+    3,
+    256,
+    256
+   ],
+   "weight": [
+    64,
+    3,
+    7,
+    7
+   ],
+   "output": [
+    1,
+    64,
+    128,
+    128
+   ],
+   "stride": [
+    2,
+    2
+   ],
+   "padding": [
+    3,
+    3
+   ],
+   "dilation": [
+    1,
+    1
+   ],
+   "groups": 1,
+   "bias": false,
+   "category": "downsample",
+   "name": "backbone.conv1",
+   "index": 0
+  },
+  "vendor_per_rep": [
+   {
+    "rep": 0,
+    "ms": 135.7148,
+    "im2col": 40.4498,
+    "bmm": 93.7493
+   },
+   {
+    "rep": 1,
+    "ms": 102.5986,
+    "im2col": 36.1139,
+    "bmm": 64.9323
+   },
+   {
+    "rep": 2,
+    "ms": 131.3879,
+    "im2col": 35.7885,
+    "bmm": 94.173
+   }
+  ],
+  "native_per_rep": [
+   {
+    "rep": 0,
+    "ms": 127.5841
+   },
+   {
+    "rep": 1,
+    "ms": 146.6103
+   },
+   {
+    "rep": 2,
+    "ms": 77.2745
+   }
+  ]
+ },
+ "timer_method": {
+  "bmm_and_im2col": "Measures the synchronous host call to LibEntry.run, with launcher/runtime work included. It does not separate arithmetic, loads, packing, and worker scheduling.",
+  "official_launcher": "https://github.com/spacemit-com/spine-triton/blob/main/backend/driver.py#L177-L195",
+  "installed_launcher": "Triton 3.6.0+spacemit.a5, triton/backends/spine_triton/driver.py:193-197: stream.launch followed by fut.sync().",
+  "native_read_check_context": "conv2d_ab.json:sync_check is the native F.conv2d stem, not evidence of the installed Triton launcher's synchronization."
+ },
+ "launch_counts": {
+  "im2col": [
+   53,
+   53,
+   53
+  ],
+  "bmm": [
+   53,
+   53,
+   53
+  ],
+  "conv2d_calls": 53
+ },
+ "operator_1x1_deep": [
+  {
+   "name": "backbone.layer4.0.conv3",
+   "capture_key": [
+    512,
+    8,
+    8
+   ],
+   "M": 64,
+   "K": 512,
+   "OC": 2048,
+   "medians_ms": {
+    "native": 25.3044,
+    "vendor": 30.2809,
+    "fast_direct": 33.8843,
+    "fast_nhwc": 35.2105
+   },
+   "ratio_best_vs_vendor": 1.119,
+   "kernels": {
+    "vendor": {
+     "im2col": 1,
+     "bmm": 1
+    },
+    "fast_direct": {
+     "im2col": 0,
+     "bmm": 1
+    },
+    "fast_nhwc": {
+     "im2col": 0,
+     "bmm": 1
+    }
+   },
+   "max_abs_vs_vendor": {
+    "native": 4.291534423828125e-06,
+    "vendor": 0.0,
+    "fast_direct": 0.0,
+    "fast_nhwc": 0.0
+   }
+  },
+  {
+   "name": "backbone.layer4.1.conv1",
+   "capture_key": [
+    2048,
+    8,
+    8
+   ],
+   "M": 64,
+   "K": 2048,
+   "OC": 512,
+   "medians_ms": {
+    "native": 23.7378,
+    "vendor": 43.7555,
+    "fast_direct": 40.6166,
+    "fast_nhwc": 40.6884
+   },
+   "ratio_best_vs_vendor": 0.9283,
+   "kernels": {
+    "vendor": {
+     "im2col": 1,
+     "bmm": 1
+    },
+    "fast_direct": {
+     "im2col": 0,
+     "bmm": 1
+    },
+    "fast_nhwc": {
+     "im2col": 0,
+     "bmm": 1
+    }
+   },
+   "max_abs_vs_vendor": {
+    "native": 1.71661376953125e-05,
+    "vendor": 0.0,
+    "fast_direct": 0.0,
+    "fast_nhwc": 0.0
+   }
+  }
+ ],
+ "descriptor_control": {
+  "harness": "k1_bmm_descriptor_control.py",
+  "matrix_M_OC_K": [256, 1024, 256],
+  "rounds": 6,
+  "medians_ms": {"conv2d_bmm": 17.2084, "spacemit_bmm": 51.5003, "spacemit_mm": 47.2358, "aten_mm": 183.3908},
+  "max_abs_error_vs_fp64": 0.000054150262585039854,
+  "note": "Same FP32 values, matrices prepared outside the timers. Whole implementations differ in layout and tile configuration. This rules out reusing the existing wrappers as a speedup for this shape; it does not isolate descriptor_load."
+ },
+ "block_k_control": {
+  "harness": "k1_bmm_blockk_hotspot.py",
+  "matrix_M_OC_K": [256, 256, 2304],
+  "logical_programs": 32,
+  "rounds": 6,
+  "conv_medians_ms": {"128": 83.1311, "256": 86.7204, "512": 88.7159},
+  "bmm_medians_ms": {"128": 75.7364, "256": 79.2002, "512": 78.3802},
+  "rounds_faster_than_256": {"128": 4, "512": 3},
+  "note": "Only BLOCK_K varies; all arms match the baseline bit-for-bit. There is no stable speedup. The 512-program grid cap is inactive in this shape."
+ },
+ "recommendation": {
+  "deployment": "Keep native PyTorch for latency; keep #9823 for FlagGems correctness and compatibility validation.",
+  "optimization_target": "Profile the 32-program 3x3 BMM first. Separate tile loads and packing/transposes from smt.dot and check actual runtime worker utilization. If packing dominates, compare layout/weight reuse at fixed math and tile sizes; if compute dominates, inspect generated FP32 instructions before choosing an RVV microkernel.",
+  "acceptance": "Match the FP64 operator reference and unchanged PetVision logits; use repeated paired runs on K1 and show both the operator and full-model win before enabling a new path."
+ },
+ "patch": {
+  "triggered": false,
+  "best_variant": "fast_direct",
+  "median_ratio_vs_vendor": 1.0236,
+  "reason": "The aggregate of the two operator medians did not cross the harness threshold; the whole-model candidate was not timed.",
+  "scope": "Two deep 1x1 shapes only. Both candidates matched the vendor output exactly; latency varied by shape and order."
+ },
+ "numerics": {
+  "warmup_vendor_vs_native_max_abs": 3.814697265625e-06
+ },
+ "numerics_allclose": {
+  "vendor_vs_native": true,
+  "native_vs_x86": true,
+  "vendor_vs_x86": true,
+  "vendor_vs_native_top1": true,
+  "top1_class": "Abyssinian"
+ }
+}

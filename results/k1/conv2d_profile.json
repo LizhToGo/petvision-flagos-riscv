@@ -1,0 +1,4525 @@
+{
+ "schema": 1,
+ "kind": "k1_conv2d_layer_profile",
+ "generated_at": "2026-11-23T14:17:02+08:00",
+ "env": {
+  "python": "3.12.3",
+  "machine": "riscv64",
+  "torch": "2.8.0+spacemit.0",
+  "triton": "3.6.0",
+  "triton_target": "AICPUTarget(backend='cpu', arch='spacemit-a60', warp_size=0, core=4, ai_core=2, arch_id='0xA03C', num_threads=2, force_vector_interleave=2)",
+  "triton_target_num_threads": 2,
+  "flag_gems": "0.0.0",
+  "vendor": "spacemit",
+  "conv2d_module": "_spacemit.ops.conv2d",
+  "torch_num_threads": 8,
+  "cpu_count": 8,
+  "affinity": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "env": {
+   "GEMS_VENDOR": "spacemit",
+   "TRITON_CACHE_DIR": "/home/bianbu/petvision-k1/triton-cache"
+  },
+  "cpu_driver_synchronize_source": null,
+  "loadavg": "4.51 5.58 4.33 8/448 2379246"
+ },
+ "input": {
+  "kind": "image",
+  "name": "Abyssinian_201.jpg",
+  "sha256": "af5e24d564321c9233c06c02497c08bf164a9a72acf8e8e287ac1bfc6f9cd321",
+  "resize": [
+   256,
+   256
+  ],
+  "resample": "BILINEAR",
+  "color": "RGB",
+  "normalize": "imagenet"
+ },
+ "model": {
+  "conv2d_layers": 53,
+  "names": [
+   "backbone.conv1",
+   "backbone.layer1.0.conv1",
+   "backbone.layer1.0.conv2",
+   "backbone.layer1.0.conv3",
+   "backbone.layer1.0.downsample.0",
+   "backbone.layer1.1.conv1",
+   "backbone.layer1.1.conv2",
+   "backbone.layer1.1.conv3",
+   "backbone.layer1.2.conv1",
+   "backbone.layer1.2.conv2",
+   "backbone.layer1.2.conv3",
+   "backbone.layer2.0.conv1",
+   "backbone.layer2.0.conv2",
+   "backbone.layer2.0.conv3",
+   "backbone.layer2.0.downsample.0",
+   "backbone.layer2.1.conv1",
+   "backbone.layer2.1.conv2",
+   "backbone.layer2.1.conv3",
+   "backbone.layer2.2.conv1",
+   "backbone.layer2.2.conv2",
+   "backbone.layer2.2.conv3",
+   "backbone.layer2.3.conv1",
+   "backbone.layer2.3.conv2",
+   "backbone.layer2.3.conv3",
+   "backbone.layer3.0.conv1",
+   "backbone.layer3.0.conv2",
+   "backbone.layer3.0.conv3",
+   "backbone.layer3.0.downsample.0",
+   "backbone.layer3.1.conv1",
+   "backbone.layer3.1.conv2",
+   "backbone.layer3.1.conv3",
+   "backbone.layer3.2.conv1",
+   "backbone.layer3.2.conv2",
+   "backbone.layer3.2.conv3",
+   "backbone.layer3.3.conv1",
+   "backbone.layer3.3.conv2",
+   "backbone.layer3.3.conv3",
+   "backbone.layer3.4.conv1",
+   "backbone.layer3.4.conv2",
+   "backbone.layer3.4.conv3",
+   "backbone.layer3.5.conv1",
+   "backbone.layer3.5.conv2",
+   "backbone.layer3.5.conv3",
+   "backbone.layer4.0.conv1",
+   "backbone.layer4.0.conv2",
+   "backbone.layer4.0.conv3",
+   "backbone.layer4.0.downsample.0",
+   "backbone.layer4.1.conv1",
+   "backbone.layer4.1.conv2",
+   "backbone.layer4.1.conv3",
+   "backbone.layer4.2.conv1",
+   "backbone.layer4.2.conv2",
+   "backbone.layer4.2.conv3"
+  ],
+  "branch": {
+   "ORIG_CONV": "_spacemit.ops.conv2d.conv2d",
+   "flag_gems_conv_is_spacemit_module_fn": true,
+   "im2col_kernel": "LibEntry",
+   "bmm_kernel": "LibEntry",
+   "max_programs": 512
+  }
+ },
+ "profile": {
+  "layers": [
+   {
+    "input": [
+     1,
+     3,
+     256,
+     256
+    ],
+    "weight": [
+     64,
+     3,
+     7,
+     7
+    ],
+    "output": [
+     1,
+     64,
+     128,
+     128
+    ],
+    "stride": [
+     2,
+     2
+    ],
+    "padding": [
+     3,
+     3
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "downsample",
+    "name": "backbone.conv1",
+    "index": 0
+   },
+   {
+    "input": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "weight": [
+     64,
+     64,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer1.0.conv1",
+    "index": 1
+   },
+   {
+    "input": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "weight": [
+     64,
+     64,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer1.0.conv2",
+    "index": 2
+   },
+   {
+    "input": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "weight": [
+     256,
+     64,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer1.0.conv3",
+    "index": 3
+   },
+   {
+    "input": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "weight": [
+     256,
+     64,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer1.0.downsample.0",
+    "index": 4
+   },
+   {
+    "input": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "weight": [
+     64,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer1.1.conv1",
+    "index": 5
+   },
+   {
+    "input": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "weight": [
+     64,
+     64,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer1.1.conv2",
+    "index": 6
+   },
+   {
+    "input": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "weight": [
+     256,
+     64,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer1.1.conv3",
+    "index": 7
+   },
+   {
+    "input": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "weight": [
+     64,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer1.2.conv1",
+    "index": 8
+   },
+   {
+    "input": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "weight": [
+     64,
+     64,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer1.2.conv2",
+    "index": 9
+   },
+   {
+    "input": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "weight": [
+     256,
+     64,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer1.2.conv3",
+    "index": 10
+   },
+   {
+    "input": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "weight": [
+     128,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     128,
+     64,
+     64
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer2.0.conv1",
+    "index": 11
+   },
+   {
+    "input": [
+     1,
+     128,
+     64,
+     64
+    ],
+    "weight": [
+     128,
+     128,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "stride": [
+     2,
+     2
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "downsample",
+    "name": "backbone.layer2.0.conv2",
+    "index": 12
+   },
+   {
+    "input": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "weight": [
+     512,
+     128,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer2.0.conv3",
+    "index": 13
+   },
+   {
+    "input": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "weight": [
+     512,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "stride": [
+     2,
+     2
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "downsample",
+    "name": "backbone.layer2.0.downsample.0",
+    "index": 14
+   },
+   {
+    "input": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "weight": [
+     128,
+     512,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer2.1.conv1",
+    "index": 15
+   },
+   {
+    "input": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "weight": [
+     128,
+     128,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer2.1.conv2",
+    "index": 16
+   },
+   {
+    "input": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "weight": [
+     512,
+     128,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer2.1.conv3",
+    "index": 17
+   },
+   {
+    "input": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "weight": [
+     128,
+     512,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer2.2.conv1",
+    "index": 18
+   },
+   {
+    "input": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "weight": [
+     128,
+     128,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer2.2.conv2",
+    "index": 19
+   },
+   {
+    "input": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "weight": [
+     512,
+     128,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer2.2.conv3",
+    "index": 20
+   },
+   {
+    "input": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "weight": [
+     128,
+     512,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer2.3.conv1",
+    "index": 21
+   },
+   {
+    "input": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "weight": [
+     128,
+     128,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer2.3.conv2",
+    "index": 22
+   },
+   {
+    "input": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "weight": [
+     512,
+     128,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer2.3.conv3",
+    "index": 23
+   },
+   {
+    "input": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "weight": [
+     256,
+     512,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     32,
+     32
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.0.conv1",
+    "index": 24
+   },
+   {
+    "input": [
+     1,
+     256,
+     32,
+     32
+    ],
+    "weight": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     2,
+     2
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "downsample",
+    "name": "backbone.layer3.0.conv2",
+    "index": 25
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     1024,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.0.conv3",
+    "index": 26
+   },
+   {
+    "input": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "weight": [
+     1024,
+     512,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "stride": [
+     2,
+     2
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "downsample",
+    "name": "backbone.layer3.0.downsample.0",
+    "index": 27
+   },
+   {
+    "input": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     1024,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.1.conv1",
+    "index": 28
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer3.1.conv2",
+    "index": 29
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     1024,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.1.conv3",
+    "index": 30
+   },
+   {
+    "input": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     1024,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.2.conv1",
+    "index": 31
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer3.2.conv2",
+    "index": 32
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     1024,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.2.conv3",
+    "index": 33
+   },
+   {
+    "input": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     1024,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.3.conv1",
+    "index": 34
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer3.3.conv2",
+    "index": 35
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     1024,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.3.conv3",
+    "index": 36
+   },
+   {
+    "input": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     1024,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.4.conv1",
+    "index": 37
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer3.4.conv2",
+    "index": 38
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     1024,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.4.conv3",
+    "index": 39
+   },
+   {
+    "input": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     1024,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.5.conv1",
+    "index": 40
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer3.5.conv2",
+    "index": 41
+   },
+   {
+    "input": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "weight": [
+     1024,
+     256,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer3.5.conv3",
+    "index": 42
+   },
+   {
+    "input": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "weight": [
+     512,
+     1024,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     512,
+     16,
+     16
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer4.0.conv1",
+    "index": 43
+   },
+   {
+    "input": [
+     1,
+     512,
+     16,
+     16
+    ],
+    "weight": [
+     512,
+     512,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "stride": [
+     2,
+     2
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "downsample",
+    "name": "backbone.layer4.0.conv2",
+    "index": 44
+   },
+   {
+    "input": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "weight": [
+     2048,
+     512,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer4.0.conv3",
+    "index": 45
+   },
+   {
+    "input": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "weight": [
+     2048,
+     1024,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "stride": [
+     2,
+     2
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "downsample",
+    "name": "backbone.layer4.0.downsample.0",
+    "index": 46
+   },
+   {
+    "input": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "weight": [
+     512,
+     2048,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer4.1.conv1",
+    "index": 47
+   },
+   {
+    "input": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "weight": [
+     512,
+     512,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer4.1.conv2",
+    "index": 48
+   },
+   {
+    "input": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "weight": [
+     2048,
+     512,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer4.1.conv3",
+    "index": 49
+   },
+   {
+    "input": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "weight": [
+     512,
+     2048,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer4.2.conv1",
+    "index": 50
+   },
+   {
+    "input": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "weight": [
+     512,
+     512,
+     3,
+     3
+    ],
+    "output": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     1,
+     1
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "3x3_s1",
+    "name": "backbone.layer4.2.conv2",
+    "index": 51
+   },
+   {
+    "input": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "weight": [
+     2048,
+     512,
+     1,
+     1
+    ],
+    "output": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "stride": [
+     1,
+     1
+    ],
+    "padding": [
+     0,
+     0
+    ],
+    "dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "bias": false,
+    "category": "1x1_s1",
+    "name": "backbone.layer4.2.conv3",
+    "index": 52
+   }
+  ],
+  "native": {
+   "runs": [
+    {
+     "rep": 0,
+     "total_ms": 1959.6118,
+     "sum_layer_ms": 1810.1572,
+     "sum_im2col_ms": null,
+     "sum_bmm_ms": null,
+     "layers": [
+      [
+       0,
+       127.5841,
+       null,
+       null
+      ],
+      [
+       1,
+       18.7495,
+       null,
+       null
+      ],
+      [
+       2,
+       45.184,
+       null,
+       null
+      ],
+      [
+       3,
+       67.3203,
+       null,
+       null
+      ],
+      [
+       4,
+       68.3366,
+       null,
+       null
+      ],
+      [
+       5,
+       27.8772,
+       null,
+       null
+      ],
+      [
+       6,
+       44.4751,
+       null,
+       null
+      ],
+      [
+       7,
+       67.6355,
+       null,
+       null
+      ],
+      [
+       8,
+       32.4278,
+       null,
+       null
+      ],
+      [
+       9,
+       45.3002,
+       null,
+       null
+      ],
+      [
+       10,
+       66.9663,
+       null,
+       null
+      ],
+      [
+       11,
+       54.3474,
+       null,
+       null
+      ],
+      [
+       12,
+       28.8988,
+       null,
+       null
+      ],
+      [
+       13,
+       37.0645,
+       null,
+       null
+      ],
+      [
+       14,
+       70.4486,
+       null,
+       null
+      ],
+      [
+       15,
+       63.8921,
+       null,
+       null
+      ],
+      [
+       16,
+       70.2387,
+       null,
+       null
+      ],
+      [
+       17,
+       46.0486,
+       null,
+       null
+      ],
+      [
+       18,
+       22.3714,
+       null,
+       null
+      ],
+      [
+       19,
+       26.2575,
+       null,
+       null
+      ],
+      [
+       20,
+       38.657,
+       null,
+       null
+      ],
+      [
+       21,
+       20.9052,
+       null,
+       null
+      ],
+      [
+       22,
+       26.1803,
+       null,
+       null
+      ],
+      [
+       23,
+       37.4957,
+       null,
+       null
+      ],
+      [
+       24,
+       43.2965,
+       null,
+       null
+      ],
+      [
+       25,
+       18.6488,
+       null,
+       null
+      ],
+      [
+       26,
+       21.0364,
+       null,
+       null
+      ],
+      [
+       27,
+       37.2014,
+       null,
+       null
+      ],
+      [
+       28,
+       21.74,
+       null,
+       null
+      ],
+      [
+       29,
+       18.9589,
+       null,
+       null
+      ],
+      [
+       30,
+       21.648,
+       null,
+       null
+      ],
+      [
+       31,
+       20.0486,
+       null,
+       null
+      ],
+      [
+       32,
+       17.9936,
+       null,
+       null
+      ],
+      [
+       33,
+       21.2183,
+       null,
+       null
+      ],
+      [
+       34,
+       19.9486,
+       null,
+       null
+      ],
+      [
+       35,
+       19.1277,
+       null,
+       null
+      ],
+      [
+       36,
+       20.8937,
+       null,
+       null
+      ],
+      [
+       37,
+       19.5134,
+       null,
+       null
+      ],
+      [
+       38,
+       18.5794,
+       null,
+       null
+      ],
+      [
+       39,
+       21.4153,
+       null,
+       null
+      ],
+      [
+       40,
+       21.123,
+       null,
+       null
+      ],
+      [
+       41,
+       18.8514,
+       null,
+       null
+      ],
+      [
+       42,
+       21.0351,
+       null,
+       null
+      ],
+      [
+       43,
+       46.8582,
+       null,
+       null
+      ],
+      [
+       44,
+       20.2066,
+       null,
+       null
+      ],
+      [
+       45,
+       15.338,
+       null,
+       null
+      ],
+      [
+       46,
+       33.9711,
+       null,
+       null
+      ],
+      [
+       47,
+       17.909,
+       null,
+       null
+      ],
+      [
+       48,
+       26.8764,
+       null,
+       null
+      ],
+      [
+       49,
+       15.3178,
+       null,
+       null
+      ],
+      [
+       50,
+       18.6606,
+       null,
+       null
+      ],
+      [
+       51,
+       21.7671,
+       null,
+       null
+      ],
+      [
+       52,
+       16.3119,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "rep": 1,
+     "total_ms": 2083.8963,
+     "sum_layer_ms": 1937.6991,
+     "sum_im2col_ms": null,
+     "sum_bmm_ms": null,
+     "layers": [
+      [
+       0,
+       146.6103,
+       null,
+       null
+      ],
+      [
+       1,
+       34.4645,
+       null,
+       null
+      ],
+      [
+       2,
+       78.7684,
+       null,
+       null
+      ],
+      [
+       3,
+       132.2278,
+       null,
+       null
+      ],
+      [
+       4,
+       68.2001,
+       null,
+       null
+      ],
+      [
+       5,
+       28.1686,
+       null,
+       null
+      ],
+      [
+       6,
+       44.6471,
+       null,
+       null
+      ],
+      [
+       7,
+       67.7589,
+       null,
+       null
+      ],
+      [
+       8,
+       28.2039,
+       null,
+       null
+      ],
+      [
+       9,
+       45.0753,
+       null,
+       null
+      ],
+      [
+       10,
+       70.5724,
+       null,
+       null
+      ],
+      [
+       11,
+       53.5247,
+       null,
+       null
+      ],
+      [
+       12,
+       28.7041,
+       null,
+       null
+      ],
+      [
+       13,
+       36.8654,
+       null,
+       null
+      ],
+      [
+       14,
+       42.7309,
+       null,
+       null
+      ],
+      [
+       15,
+       21.2174,
+       null,
+       null
+      ],
+      [
+       16,
+       26.2666,
+       null,
+       null
+      ],
+      [
+       17,
+       37.5211,
+       null,
+       null
+      ],
+      [
+       18,
+       21.8356,
+       null,
+       null
+      ],
+      [
+       19,
+       26.8191,
+       null,
+       null
+      ],
+      [
+       20,
+       37.2927,
+       null,
+       null
+      ],
+      [
+       21,
+       21.0402,
+       null,
+       null
+      ],
+      [
+       22,
+       26.6424,
+       null,
+       null
+      ],
+      [
+       23,
+       73.211,
+       null,
+       null
+      ],
+      [
+       24,
+       88.8237,
+       null,
+       null
+      ],
+      [
+       25,
+       38.9795,
+       null,
+       null
+      ],
+      [
+       26,
+       39.9964,
+       null,
+       null
+      ],
+      [
+       27,
+       40.8842,
+       null,
+       null
+      ],
+      [
+       28,
+       21.7558,
+       null,
+       null
+      ],
+      [
+       29,
+       18.6718,
+       null,
+       null
+      ],
+      [
+       30,
+       21.3041,
+       null,
+       null
+      ],
+      [
+       31,
+       20.0852,
+       null,
+       null
+      ],
+      [
+       32,
+       18.6609,
+       null,
+       null
+      ],
+      [
+       33,
+       21.1743,
+       null,
+       null
+      ],
+      [
+       34,
+       19.204,
+       null,
+       null
+      ],
+      [
+       35,
+       20.5408,
+       null,
+       null
+      ],
+      [
+       36,
+       21.0401,
+       null,
+       null
+      ],
+      [
+       37,
+       20.1672,
+       null,
+       null
+      ],
+      [
+       38,
+       18.2524,
+       null,
+       null
+      ],
+      [
+       39,
+       21.3474,
+       null,
+       null
+      ],
+      [
+       40,
+       21.1661,
+       null,
+       null
+      ],
+      [
+       41,
+       20.4254,
+       null,
+       null
+      ],
+      [
+       42,
+       21.3642,
+       null,
+       null
+      ],
+      [
+       43,
+       47.0629,
+       null,
+       null
+      ],
+      [
+       44,
+       20.7769,
+       null,
+       null
+      ],
+      [
+       45,
+       15.3805,
+       null,
+       null
+      ],
+      [
+       46,
+       33.3291,
+       null,
+       null
+      ],
+      [
+       47,
+       18.02,
+       null,
+       null
+      ],
+      [
+       48,
+       19.9858,
+       null,
+       null
+      ],
+      [
+       49,
+       14.6193,
+       null,
+       null
+      ],
+      [
+       50,
+       18.701,
+       null,
+       null
+      ],
+      [
+       51,
+       21.8197,
+       null,
+       null
+      ],
+      [
+       52,
+       15.7919,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "rep": 2,
+     "total_ms": 2096.5593,
+     "sum_layer_ms": 1921.9385,
+     "sum_im2col_ms": null,
+     "sum_bmm_ms": null,
+     "layers": [
+      [
+       0,
+       77.2745,
+       null,
+       null
+      ],
+      [
+       1,
+       19.282,
+       null,
+       null
+      ],
+      [
+       2,
+       45.0944,
+       null,
+       null
+      ],
+      [
+       3,
+       67.9676,
+       null,
+       null
+      ],
+      [
+       4,
+       71.2465,
+       null,
+       null
+      ],
+      [
+       5,
+       65.8478,
+       null,
+       null
+      ],
+      [
+       6,
+       102.0777,
+       null,
+       null
+      ],
+      [
+       7,
+       106.0681,
+       null,
+       null
+      ],
+      [
+       8,
+       27.8606,
+       null,
+       null
+      ],
+      [
+       9,
+       45.1154,
+       null,
+       null
+      ],
+      [
+       10,
+       68.0544,
+       null,
+       null
+      ],
+      [
+       11,
+       53.8029,
+       null,
+       null
+      ],
+      [
+       12,
+       28.2802,
+       null,
+       null
+      ],
+      [
+       13,
+       36.6806,
+       null,
+       null
+      ],
+      [
+       14,
+       42.6627,
+       null,
+       null
+      ],
+      [
+       15,
+       21.361,
+       null,
+       null
+      ],
+      [
+       16,
+       26.575,
+       null,
+       null
+      ],
+      [
+       17,
+       36.6063,
+       null,
+       null
+      ],
+      [
+       18,
+       21.8619,
+       null,
+       null
+      ],
+      [
+       19,
+       26.1092,
+       null,
+       null
+      ],
+      [
+       20,
+       36.5714,
+       null,
+       null
+      ],
+      [
+       21,
+       21.0771,
+       null,
+       null
+      ],
+      [
+       22,
+       26.429,
+       null,
+       null
+      ],
+      [
+       23,
+       36.722,
+       null,
+       null
+      ],
+      [
+       24,
+       42.5564,
+       null,
+       null
+      ],
+      [
+       25,
+       20.7826,
+       null,
+       null
+      ],
+      [
+       26,
+       21.2923,
+       null,
+       null
+      ],
+      [
+       27,
+       41.2367,
+       null,
+       null
+      ],
+      [
+       28,
+       21.7277,
+       null,
+       null
+      ],
+      [
+       29,
+       18.318,
+       null,
+       null
+      ],
+      [
+       30,
+       21.3376,
+       null,
+       null
+      ],
+      [
+       31,
+       20.2911,
+       null,
+       null
+      ],
+      [
+       32,
+       19.5363,
+       null,
+       null
+      ],
+      [
+       33,
+       20.99,
+       null,
+       null
+      ],
+      [
+       34,
+       38.4034,
+       null,
+       null
+      ],
+      [
+       35,
+       95.2229,
+       null,
+       null
+      ],
+      [
+       36,
+       50.1806,
+       null,
+       null
+      ],
+      [
+       37,
+       24.8462,
+       null,
+       null
+      ],
+      [
+       38,
+       30.7356,
+       null,
+       null
+      ],
+      [
+       39,
+       37.5575,
+       null,
+       null
+      ],
+      [
+       40,
+       21.47,
+       null,
+       null
+      ],
+      [
+       41,
+       18.6013,
+       null,
+       null
+      ],
+      [
+       42,
+       21.3901,
+       null,
+       null
+      ],
+      [
+       43,
+       46.9252,
+       null,
+       null
+      ],
+      [
+       44,
+       20.2539,
+       null,
+       null
+      ],
+      [
+       45,
+       15.2459,
+       null,
+       null
+      ],
+      [
+       46,
+       34.004,
+       null,
+       null
+      ],
+      [
+       47,
+       17.8847,
+       null,
+       null
+      ],
+      [
+       48,
+       20.854,
+       null,
+       null
+      ],
+      [
+       49,
+       14.3714,
+       null,
+       null
+      ],
+      [
+       50,
+       18.727,
+       null,
+       null
+      ],
+      [
+       51,
+       20.5623,
+       null,
+       null
+      ],
+      [
+       52,
+       16.0055,
+       null,
+       null
+      ]
+     ]
+    }
+   ],
+   "groups": {
+    "downsample": {
+     "count": 7,
+     "layer_ms_median": 336.9594,
+     "layer_ms_per_rep": [
+      [
+       336.9594,
+       null,
+       null
+      ],
+      [
+       352.015,
+       null,
+       null
+      ],
+      [
+       264.4946,
+       null,
+       null
+      ]
+     ]
+    },
+    "1x1_s1": {
+     "count": 33,
+     "layer_ms_median": 1162.2128,
+     "layer_ms_per_rep": [
+      [
+       1073.4075,
+       null,
+       null
+      ],
+      [
+       1199.1084,
+       null,
+       null
+      ],
+      [
+       1162.2128,
+       null,
+       null
+      ]
+     ]
+    },
+    "3x3_s1": {
+     "count": 13,
+     "layer_ms_median": 399.7903,
+     "layer_ms_per_rep": [
+      [
+       399.7903,
+       null,
+       null
+      ],
+      [
+       386.5757,
+       null,
+       null
+      ],
+      [
+       495.2311,
+       null,
+       null
+      ]
+     ]
+    }
+   }
+  },
+  "vendor": {
+   "runs": [
+    {
+     "rep": 0,
+     "total_ms": 4109.3502,
+     "sum_layer_ms": 3945.648,
+     "sum_im2col_ms": 655.0285,
+     "sum_bmm_ms": 2704.678,
+     "layers": [
+      [
+       0,
+       135.7148,
+       40.4498,
+       93.7493
+      ],
+      [
+       1,
+       28.1309,
+       7.7215,
+       9.201
+      ],
+      [
+       2,
+       94.5634,
+       13.4088,
+       75.0698
+      ],
+      [
+       3,
+       85.9224,
+       48.4878,
+       32.825
+      ],
+      [
+       4,
+       44.5881,
+       8.8441,
+       31.8383
+      ],
+      [
+       5,
+       59.8745,
+       5.2973,
+       21.5446
+      ],
+      [
+       6,
+       112.1923,
+       37.4034,
+       69.8101
+      ],
+      [
+       7,
+       45.0268,
+       8.128,
+       31.7138
+      ],
+      [
+       8,
+       94.7175,
+       10.9676,
+       24.352
+      ],
+      [
+       9,
+       89.5564,
+       10.9654,
+       74.054
+      ],
+      [
+       10,
+       37.8361,
+       4.1339,
+       28.7003
+      ],
+      [
+       11,
+       115.6406,
+       6.6972,
+       50.2346
+      ],
+      [
+       12,
+       123.6823,
+       9.482,
+       88.0191
+      ],
+      [
+       13,
+       42.5859,
+       8.2356,
+       29.9782
+      ],
+      [
+       14,
+       161.5895,
+       5.9332,
+       93.1172
+      ],
+      [
+       15,
+       82.6062,
+       8.1291,
+       41.5526
+      ],
+      [
+       16,
+       98.1814,
+       7.326,
+       84.478
+      ],
+      [
+       17,
+       40.4066,
+       4.0933,
+       31.7324
+      ],
+      [
+       18,
+       70.3451,
+       9.1761,
+       31.1007
+      ],
+      [
+       19,
+       96.436,
+       10.7834,
+       80.7758
+      ],
+      [
+       20,
+       30.6074,
+       4.159,
+       22.0474
+      ],
+      [
+       21,
+       62.1293,
+       4.4619,
+       28.1539
+      ],
+      [
+       22,
+       90.1045,
+       6.6813,
+       78.7595
+      ],
+      [
+       23,
+       58.3377,
+       17.8782,
+       35.8081
+      ],
+      [
+       24,
+       88.0288,
+       4.8939,
+       53.2926
+      ],
+      [
+       25,
+       85.0315,
+       8.591,
+       60.568
+      ],
+      [
+       26,
+       34.8493,
+       7.566,
+       25.1435
+      ],
+      [
+       27,
+       97.2699,
+       7.1828,
+       60.3914
+      ],
+      [
+       28,
+       50.7337,
+       5.3784,
+       37.6674
+      ],
+      [
+       29,
+       74.3732,
+       3.1125,
+       68.9242
+      ],
+      [
+       30,
+       48.0838,
+       13.7691,
+       31.4849
+      ],
+      [
+       31,
+       99.0544,
+       58.6203,
+       33.6832
+      ],
+      [
+       32,
+       85.766,
+       23.1611,
+       60.4064
+      ],
+      [
+       33,
+       31.9433,
+       6.962,
+       22.8147
+      ],
+      [
+       34,
+       142.3885,
+       94.6012,
+       40.1206
+      ],
+      [
+       35,
+       87.4825,
+       8.4791,
+       76.4029
+      ],
+      [
+       36,
+       43.9415,
+       6.9675,
+       34.6655
+      ],
+      [
+       37,
+       56.7638,
+       8.1217,
+       42.464
+      ],
+      [
+       38,
+       94.5388,
+       6.1635,
+       85.8186
+      ],
+      [
+       39,
+       39.7227,
+       2.1807,
+       35.0888
+      ],
+      [
+       40,
+       60.019,
+       5.9561,
+       47.2316
+      ],
+      [
+       41,
+       101.3309,
+       9.529,
+       89.3036
+      ],
+      [
+       42,
+       51.456,
+       8.2901,
+       40.6783
+      ],
+      [
+       43,
+       108.8542,
+       10.8314,
+       91.2632
+      ],
+      [
+       44,
+       128.5846,
+       10.2701,
+       113.4241
+      ],
+      [
+       45,
+       69.5676,
+       6.1779,
+       60.8866
+      ],
+      [
+       46,
+       102.9813,
+       6.5987,
+       89.4801
+      ],
+      [
+       47,
+       33.1236,
+       2.7938,
+       27.6297
+      ],
+      [
+       48,
+       59.488,
+       7.5166,
+       49.9237
+      ],
+      [
+       49,
+       32.3542,
+       1.8526,
+       28.4537
+      ],
+      [
+       50,
+       30.5214,
+       2.3896,
+       24.9822
+      ],
+      [
+       51,
+       61.7028,
+       2.3601,
+       57.1282
+      ],
+      [
+       52,
+       44.917,
+       15.8678,
+       26.7406
+      ]
+     ]
+    },
+    {
+     "rep": 1,
+     "total_ms": 4022.7285,
+     "sum_layer_ms": 3801.4572,
+     "sum_im2col_ms": 429.2998,
+     "sum_bmm_ms": 2751.9459,
+     "layers": [
+      [
+       0,
+       102.5986,
+       36.1139,
+       64.9323
+      ],
+      [
+       1,
+       21.723,
+       4.0709,
+       9.9128
+      ],
+      [
+       2,
+       88.0424,
+       14.121,
+       67.5525
+      ],
+      [
+       3,
+       50.1381,
+       16.5729,
+       28.1514
+      ],
+      [
+       4,
+       38.0635,
+       3.6324,
+       29.1733
+      ],
+      [
+       5,
+       86.5601,
+       6.4406,
+       21.3054
+      ],
+      [
+       6,
+       118.1779,
+       16.9703,
+       95.0981
+      ],
+      [
+       7,
+       61.206,
+       6.446,
+       48.5417
+      ],
+      [
+       8,
+       125.1162,
+       11.1978,
+       46.3067
+      ],
+      [
+       9,
+       160.1165,
+       87.6725,
+       66.6187
+      ],
+      [
+       10,
+       95.5284,
+       59.7877,
+       31.1581
+      ],
+      [
+       11,
+       115.6543,
+       8.6506,
+       48.789
+      ],
+      [
+       12,
+       118.257,
+       10.8806,
+       89.3137
+      ],
+      [
+       13,
+       37.0664,
+       7.5255,
+       25.5208
+      ],
+      [
+       14,
+       97.2773,
+       10.0914,
+       52.8326
+      ],
+      [
+       15,
+       72.1221,
+       4.419,
+       36.3521
+      ],
+      [
+       16,
+       97.5753,
+       3.902,
+       87.2694
+      ],
+      [
+       17,
+       35.2513,
+       4.1263,
+       26.884
+      ],
+      [
+       18,
+       62.1671,
+       3.3708,
+       29.4316
+      ],
+      [
+       19,
+       104.1216,
+       7.051,
+       92.4496
+      ],
+      [
+       20,
+       68.6928,
+       1.995,
+       61.7709
+      ],
+      [
+       21,
+       74.4923,
+       7.1899,
+       33.7399
+      ],
+      [
+       22,
+       102.6131,
+       4.8284,
+       92.3602
+      ],
+      [
+       23,
+       36.3084,
+       5.1194,
+       26.7252
+      ],
+      [
+       24,
+       90.2826,
+       3.1984,
+       57.9894
+      ],
+      [
+       25,
+       87.386,
+       2.5121,
+       69.9446
+      ],
+      [
+       26,
+       30.046,
+       1.2707,
+       26.4469
+      ],
+      [
+       27,
+       90.9239,
+       2.1449,
+       59.329
+      ],
+      [
+       28,
+       48.6163,
+       1.534,
+       38.2647
+      ],
+      [
+       29,
+       84.344,
+       16.4,
+       63.7516
+      ],
+      [
+       30,
+       35.152,
+       1.2744,
+       30.0858
+      ],
+      [
+       31,
+       48.5968,
+       3.2294,
+       36.9639
+      ],
+      [
+       32,
+       83.4899,
+       2.453,
+       76.9271
+      ],
+      [
+       33,
+       35.3826,
+       1.2686,
+       30.0629
+      ],
+      [
+       34,
+       52.1265,
+       1.7537,
+       42.4773
+      ],
+      [
+       35,
+       97.8945,
+       7.0328,
+       87.0693
+      ],
+      [
+       36,
+       50.4116,
+       5.7689,
+       40.8384
+      ],
+      [
+       37,
+       88.9796,
+       3.3272,
+       76.0212
+      ],
+      [
+       38,
+       107.6091,
+       4.7004,
+       98.5406
+      ],
+      [
+       39,
+       35.0956,
+       1.2728,
+       30.0482
+      ],
+      [
+       40,
+       50.4639,
+       1.5363,
+       40.5087
+      ],
+      [
+       41,
+       83.8757,
+       2.4826,
+       76.8951
+      ],
+      [
+       42,
+       35.216,
+       1.262,
+       30.0954
+      ],
+      [
+       43,
+       113.0249,
+       1.6605,
+       103.4346
+      ],
+      [
+       44,
+       74.733,
+       1.7897,
+       67.6622
+      ],
+      [
+       45,
+       37.0926,
+       1.0913,
+       34.0559
+      ],
+      [
+       46,
+       86.8003,
+       1.1809,
+       77.7198
+      ],
+      [
+       47,
+       35.6077,
+       1.1657,
+       30.1871
+      ],
+      [
+       48,
+       64.9188,
+       1.7306,
+       61.0475
+      ],
+      [
+       49,
+       42.9481,
+       3.6693,
+       31.5113
+      ],
+      [
+       50,
+       44.2676,
+       7.6209,
+       31.7581
+      ],
+      [
+       51,
+       55.9479,
+       1.6849,
+       52.0301
+      ],
+      [
+       52,
+       41.354,
+       1.1079,
+       38.0892
+      ]
+     ]
+    },
+    {
+     "rep": 2,
+     "total_ms": 3890.7567,
+     "sum_layer_ms": 3694.9167,
+     "sum_im2col_ms": 310.3179,
+     "sum_bmm_ms": 2830.8939,
+     "layers": [
+      [
+       0,
+       131.3879,
+       35.7885,
+       94.173
+      ],
+      [
+       1,
+       19.704,
+       7.9231,
+       5.3531
+      ],
+      [
+       2,
+       93.5282,
+       12.4323,
+       76.9445
+      ],
+      [
+       3,
+       34.6947,
+       2.1173,
+       27.48
+      ],
+      [
+       4,
+       39.2056,
+       4.7114,
+       27.8136
+      ],
+      [
+       5,
+       88.3197,
+       4.8942,
+       22.0953
+      ],
+      [
+       6,
+       90.308,
+       11.7381,
+       69.2406
+      ],
+      [
+       7,
+       92.1955,
+       4.0007,
+       81.078
+      ],
+      [
+       8,
+       148.2106,
+       11.1763,
+       71.5553
+      ],
+      [
+       9,
+       99.2113,
+       15.303,
+       75.9656
+      ],
+      [
+       10,
+       39.508,
+       2.0029,
+       30.22
+      ],
+      [
+       11,
+       91.7375,
+       5.6375,
+       53.2571
+      ],
+      [
+       12,
+       111.4238,
+       7.5236,
+       86.9951
+      ],
+      [
+       13,
+       33.0758,
+       3.2164,
+       25.6815
+      ],
+      [
+       14,
+       94.7531,
+       3.5536,
+       51.1149
+      ],
+      [
+       15,
+       50.08,
+       4.6511,
+       28.9858
+      ],
+      [
+       16,
+       97.5017,
+       3.8749,
+       87.0595
+      ],
+      [
+       17,
+       35.8105,
+       5.6222,
+       26.185
+      ],
+      [
+       18,
+       55.474,
+       4.9817,
+       33.9454
+      ],
+      [
+       19,
+       99.7067,
+       9.1631,
+       86.5512
+      ],
+      [
+       20,
+       32.5889,
+       6.3589,
+       22.0054
+      ],
+      [
+       21,
+       79.3046,
+       3.4143,
+       45.6596
+      ],
+      [
+       22,
+       120.1487,
+       8.3013,
+       106.7024
+      ],
+      [
+       23,
+       39.2224,
+       5.8075,
+       28.4171
+      ],
+      [
+       24,
+       89.0934,
+       3.3741,
+       56.7145
+      ],
+      [
+       25,
+       79.189,
+       2.9398,
+       60.2625
+      ],
+      [
+       26,
+       30.1319,
+       2.3519,
+       25.4331
+      ],
+      [
+       27,
+       96.748,
+       2.8267,
+       59.0842
+      ],
+      [
+       28,
+       48.774,
+       3.2044,
+       38.7589
+      ],
+      [
+       29,
+       81.1073,
+       3.187,
+       75.4386
+      ],
+      [
+       30,
+       34.9877,
+       4.8832,
+       27.5573
+      ],
+      [
+       31,
+       44.5311,
+       3.2369,
+       34.506
+      ],
+      [
+       32,
+       76.2149,
+       3.5645,
+       70.1388
+      ],
+      [
+       33,
+       30.4261,
+       1.3115,
+       26.5961
+      ],
+      [
+       34,
+       53.9205,
+       3.1062,
+       42.8002
+      ],
+      [
+       35,
+       84.7297,
+       2.5115,
+       79.4728
+      ],
+      [
+       36,
+       35.1016,
+       1.297,
+       30.035
+      ],
+      [
+       37,
+       54.7881,
+       4.9456,
+       43.394
+      ],
+      [
+       38,
+       93.0692,
+       5.2759,
+       85.2274
+      ],
+      [
+       39,
+       59.9349,
+       4.8287,
+       52.6727
+      ],
+      [
+       40,
+       77.0736,
+       8.5267,
+       51.4713
+      ],
+      [
+       41,
+       97.2621,
+       7.3044,
+       87.41
+      ],
+      [
+       42,
+       34.0661,
+       4.5193,
+       27.3114
+      ],
+      [
+       43,
+       98.2861,
+       7.7533,
+       84.5902
+      ],
+      [
+       44,
+       85.7125,
+       6.4094,
+       76.0719
+      ],
+      [
+       45,
+       42.5383,
+       4.9931,
+       35.4682
+      ],
+      [
+       46,
+       88.973,
+       2.8549,
+       79.6471
+      ],
+      [
+       47,
+       48.5244,
+       6.5944,
+       38.9547
+      ],
+      [
+       48,
+       86.6151,
+       4.9392,
+       79.6182
+      ],
+      [
+       49,
+       43.8456,
+       5.6281,
+       36.2116
+      ],
+      [
+       50,
+       43.1053,
+       3.8816,
+       36.461
+      ],
+      [
+       51,
+       90.8053,
+       3.171,
+       85.5697
+      ],
+      [
+       52,
+       48.2607,
+       6.7037,
+       39.5375
+      ]
+     ]
+    }
+   ],
+   "groups": {
+    "downsample": {
+     "count": 7,
+     "layer_ms_median": 688.1873,
+     "layer_ms_per_rep": [
+      [
+       834.8539,
+       88.5076,
+       598.7492
+      ],
+      [
+       657.9761,
+       64.7135,
+       481.7342
+      ],
+      [
+       688.1873,
+       61.8965,
+       507.3487
+      ]
+     ],
+     "im2col_ms_median": 64.7135,
+     "bmm_ms_median": 507.3487,
+     "residual_ms_median": 118.9421
+    },
+    "1x1_s1": {
+     "count": 33,
+     "layer_ms_median": 1894.7544,
+     "layer_ms_per_rep": [
+      [
+       1965.0779,
+       419.6307,
+       1155.074
+      ],
+      [
+       1894.7544,
+       193.5568,
+       1252.6019
+      ],
+      [
+       1796.5212,
+       157.6552,
+       1258.2059
+      ]
+     ],
+     "im2col_ms_median": 193.5568,
+     "bmm_ms_median": 1252.6019,
+     "residual_ms_median": 390.3732
+    },
+    "3x3_s1": {
+     "count": 13,
+     "layer_ms_median": 1210.2082,
+     "layer_ms_per_rep": [
+      [
+       1145.7162,
+       146.8902,
+       950.8548
+      ],
+      [
+       1248.7267,
+       171.0295,
+       1017.6098
+      ],
+      [
+       1210.2082,
+       90.7662,
+       1065.3393
+      ]
+     ],
+     "im2col_ms_median": 146.8902,
+     "bmm_ms_median": 1017.6098,
+     "residual_ms_median": 54.1027
+    }
+   }
+  },
+  "kernel_launches_per_forward": {
+   "im2col": [
+    53,
+    53,
+    53
+   ],
+   "bmm": [
+    53,
+    53,
+    53
+   ],
+   "conv2d_calls": 53
+  }
+ },
+ "layout_microbench": {
+  "note": "median of 3, outside timed forwards; approximates the wrapper's layout copy and im2col allocation per layer",
+  "layers": [
+   {
+    "name": "backbone.conv1",
+    "im2col_bytes": 9633792,
+    "permute_contiguous_ms": 0.8158,
+    "im2col_alloc_ms": 0.141
+   },
+   {
+    "name": "backbone.layer1.0.conv1",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 4.4003,
+    "im2col_alloc_ms": 0.1648
+   },
+   {
+    "name": "backbone.layer1.0.conv2",
+    "im2col_bytes": 9437184,
+    "permute_contiguous_ms": 3.0566,
+    "im2col_alloc_ms": 0.1786
+   },
+   {
+    "name": "backbone.layer1.0.conv3",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 3.7724,
+    "im2col_alloc_ms": 0.1727
+   },
+   {
+    "name": "backbone.layer1.0.downsample.0",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 3.5059,
+    "im2col_alloc_ms": 0.1738
+   },
+   {
+    "name": "backbone.layer1.1.conv1",
+    "im2col_bytes": 4194304,
+    "permute_contiguous_ms": 31.3509,
+    "im2col_alloc_ms": 0.1787
+   },
+   {
+    "name": "backbone.layer1.1.conv2",
+    "im2col_bytes": 9437184,
+    "permute_contiguous_ms": 4.456,
+    "im2col_alloc_ms": 0.1636
+   },
+   {
+    "name": "backbone.layer1.1.conv3",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 2.4028,
+    "im2col_alloc_ms": 0.1665
+   },
+   {
+    "name": "backbone.layer1.2.conv1",
+    "im2col_bytes": 4194304,
+    "permute_contiguous_ms": 31.2779,
+    "im2col_alloc_ms": 0.177
+   },
+   {
+    "name": "backbone.layer1.2.conv2",
+    "im2col_bytes": 9437184,
+    "permute_contiguous_ms": 4.3967,
+    "im2col_alloc_ms": 0.1614
+   },
+   {
+    "name": "backbone.layer1.2.conv3",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 2.4593,
+    "im2col_alloc_ms": 0.1673
+   },
+   {
+    "name": "backbone.layer2.0.conv1",
+    "im2col_bytes": 4194304,
+    "permute_contiguous_ms": 31.3401,
+    "im2col_alloc_ms": 0.1734
+   },
+   {
+    "name": "backbone.layer2.0.conv2",
+    "im2col_bytes": 4718592,
+    "permute_contiguous_ms": 15.2641,
+    "im2col_alloc_ms": 0.1726
+   },
+   {
+    "name": "backbone.layer2.0.conv3",
+    "im2col_bytes": 524288,
+    "permute_contiguous_ms": 3.4617,
+    "im2col_alloc_ms": 0.1466
+   },
+   {
+    "name": "backbone.layer2.0.downsample.0",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 59.6921,
+    "im2col_alloc_ms": 0.1895
+   },
+   {
+    "name": "backbone.layer2.1.conv1",
+    "im2col_bytes": 2097152,
+    "permute_contiguous_ms": 14.8967,
+    "im2col_alloc_ms": 0.1709
+   },
+   {
+    "name": "backbone.layer2.1.conv2",
+    "im2col_bytes": 4718592,
+    "permute_contiguous_ms": 3.3322,
+    "im2col_alloc_ms": 0.1404
+   },
+   {
+    "name": "backbone.layer2.1.conv3",
+    "im2col_bytes": 524288,
+    "permute_contiguous_ms": 3.8271,
+    "im2col_alloc_ms": 0.132
+   },
+   {
+    "name": "backbone.layer2.2.conv1",
+    "im2col_bytes": 2097152,
+    "permute_contiguous_ms": 14.7182,
+    "im2col_alloc_ms": 0.1672
+   },
+   {
+    "name": "backbone.layer2.2.conv2",
+    "im2col_bytes": 4718592,
+    "permute_contiguous_ms": 3.3708,
+    "im2col_alloc_ms": 0.1453
+   },
+   {
+    "name": "backbone.layer2.2.conv3",
+    "im2col_bytes": 524288,
+    "permute_contiguous_ms": 3.8646,
+    "im2col_alloc_ms": 0.137
+   },
+   {
+    "name": "backbone.layer2.3.conv1",
+    "im2col_bytes": 2097152,
+    "permute_contiguous_ms": 14.7433,
+    "im2col_alloc_ms": 0.1641
+   },
+   {
+    "name": "backbone.layer2.3.conv2",
+    "im2col_bytes": 4718592,
+    "permute_contiguous_ms": 3.3347,
+    "im2col_alloc_ms": 0.1555
+   },
+   {
+    "name": "backbone.layer2.3.conv3",
+    "im2col_bytes": 524288,
+    "permute_contiguous_ms": 3.8031,
+    "im2col_alloc_ms": 0.1326
+   },
+   {
+    "name": "backbone.layer3.0.conv1",
+    "im2col_bytes": 2097152,
+    "permute_contiguous_ms": 14.8055,
+    "im2col_alloc_ms": 0.1645
+   },
+   {
+    "name": "backbone.layer3.0.conv2",
+    "im2col_bytes": 2359296,
+    "permute_contiguous_ms": 7.4545,
+    "im2col_alloc_ms": 0.1595
+   },
+   {
+    "name": "backbone.layer3.0.conv3",
+    "im2col_bytes": 262144,
+    "permute_contiguous_ms": 0.7418,
+    "im2col_alloc_ms": 0.1125
+   },
+   {
+    "name": "backbone.layer3.0.downsample.0",
+    "im2col_bytes": 524288,
+    "permute_contiguous_ms": 14.749,
+    "im2col_alloc_ms": 0.1706
+   },
+   {
+    "name": "backbone.layer3.1.conv1",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 4.0675,
+    "im2col_alloc_ms": 0.1566
+   },
+   {
+    "name": "backbone.layer3.1.conv2",
+    "im2col_bytes": 2359296,
+    "permute_contiguous_ms": 0.9899,
+    "im2col_alloc_ms": 0.1108
+   },
+   {
+    "name": "backbone.layer3.1.conv3",
+    "im2col_bytes": 262144,
+    "permute_contiguous_ms": 0.8794,
+    "im2col_alloc_ms": 0.1027
+   },
+   {
+    "name": "backbone.layer3.2.conv1",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 3.9701,
+    "im2col_alloc_ms": 0.1509
+   },
+   {
+    "name": "backbone.layer3.2.conv2",
+    "im2col_bytes": 2359296,
+    "permute_contiguous_ms": 0.9055,
+    "im2col_alloc_ms": 0.1094
+   },
+   {
+    "name": "backbone.layer3.2.conv3",
+    "im2col_bytes": 262144,
+    "permute_contiguous_ms": 1.8496,
+    "im2col_alloc_ms": 0.1628
+   },
+   {
+    "name": "backbone.layer3.3.conv1",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 5.0659,
+    "im2col_alloc_ms": 0.1781
+   },
+   {
+    "name": "backbone.layer3.3.conv2",
+    "im2col_bytes": 2359296,
+    "permute_contiguous_ms": 1.2188,
+    "im2col_alloc_ms": 0.1627
+   },
+   {
+    "name": "backbone.layer3.3.conv3",
+    "im2col_bytes": 262144,
+    "permute_contiguous_ms": 1.2724,
+    "im2col_alloc_ms": 0.159
+   },
+   {
+    "name": "backbone.layer3.4.conv1",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 6.3007,
+    "im2col_alloc_ms": 0.1896
+   },
+   {
+    "name": "backbone.layer3.4.conv2",
+    "im2col_bytes": 2359296,
+    "permute_contiguous_ms": 0.792,
+    "im2col_alloc_ms": 0.1135
+   },
+   {
+    "name": "backbone.layer3.4.conv3",
+    "im2col_bytes": 262144,
+    "permute_contiguous_ms": 1.0466,
+    "im2col_alloc_ms": 0.125
+   },
+   {
+    "name": "backbone.layer3.5.conv1",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 5.3813,
+    "im2col_alloc_ms": 0.1691
+   },
+   {
+    "name": "backbone.layer3.5.conv2",
+    "im2col_bytes": 2359296,
+    "permute_contiguous_ms": 1.1028,
+    "im2col_alloc_ms": 0.1345
+   },
+   {
+    "name": "backbone.layer3.5.conv3",
+    "im2col_bytes": 262144,
+    "permute_contiguous_ms": 1.0229,
+    "im2col_alloc_ms": 0.118
+   },
+   {
+    "name": "backbone.layer4.0.conv1",
+    "im2col_bytes": 1048576,
+    "permute_contiguous_ms": 4.1377,
+    "im2col_alloc_ms": 0.1532
+   },
+   {
+    "name": "backbone.layer4.0.conv2",
+    "im2col_bytes": 1179648,
+    "permute_contiguous_ms": 1.856,
+    "im2col_alloc_ms": 0.1358
+   },
+   {
+    "name": "backbone.layer4.0.conv3",
+    "im2col_bytes": 131072,
+    "permute_contiguous_ms": 0.7076,
+    "im2col_alloc_ms": 0.0893
+   },
+   {
+    "name": "backbone.layer4.0.downsample.0",
+    "im2col_bytes": 262144,
+    "permute_contiguous_ms": 3.83,
+    "im2col_alloc_ms": 0.1564
+   },
+   {
+    "name": "backbone.layer4.1.conv1",
+    "im2col_bytes": 524288,
+    "permute_contiguous_ms": 1.3545,
+    "im2col_alloc_ms": 0.1452
+   },
+   {
+    "name": "backbone.layer4.1.conv2",
+    "im2col_bytes": 1179648,
+    "permute_contiguous_ms": 0.7269,
+    "im2col_alloc_ms": 0.0833
+   },
+   {
+    "name": "backbone.layer4.1.conv3",
+    "im2col_bytes": 131072,
+    "permute_contiguous_ms": 0.7931,
+    "im2col_alloc_ms": 0.0982
+   },
+   {
+    "name": "backbone.layer4.2.conv1",
+    "im2col_bytes": 524288,
+    "permute_contiguous_ms": 1.4672,
+    "im2col_alloc_ms": 0.1331
+   },
+   {
+    "name": "backbone.layer4.2.conv2",
+    "im2col_bytes": 1179648,
+    "permute_contiguous_ms": 0.7254,
+    "im2col_alloc_ms": 0.0916
+   },
+   {
+    "name": "backbone.layer4.2.conv3",
+    "im2col_bytes": 131072,
+    "permute_contiguous_ms": 0.8166,
+    "im2col_alloc_ms": 0.0842
+   }
+  ],
+  "sum_permute_contiguous_ms": 357.5745,
+  "sum_im2col_alloc_ms": 7.7926,
+  "sum_im2col_bytes": 113967104,
+  "sum_im2col_bytes_1x1_s1": 37617664
+ }
+}

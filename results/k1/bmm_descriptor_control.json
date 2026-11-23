@@ -1,0 +1,201 @@
+{
+ "kind": "k1_bmm_descriptor_control",
+ "shape": {
+  "input_nchw": [
+   1,
+   256,
+   16,
+   16
+  ],
+  "weight": [
+   1024,
+   256,
+   1,
+   1
+  ],
+  "M": 256,
+  "K": 256,
+  "OC": 1024
+ },
+ "seed": 20261123,
+ "dtype": "float32",
+ "layout": {
+  "x2d_contiguous": true,
+  "w2d_contiguous": true,
+  "xt_contiguous": true,
+  "x2d_strides": [
+   256,
+   1
+  ],
+  "w2d_strides": [
+   256,
+   1
+  ],
+  "xt_strides": [
+   256,
+   1
+  ],
+  "x2d_dtype": "torch.float32",
+  "w2d_dtype": "torch.float32",
+  "xt_dtype": "torch.float32",
+  "x2d_sum": -7.235443115234375,
+  "w2d_sum": -171.3501739501953,
+  "x2d_ptr": 139704576,
+  "w2d_ptr": 138655936,
+  "vendor_operand": "W(OC,K) @ X2d(M,K) transposed inside bmm_kernel",
+  "descriptor_operand": "W(OC,K) @ X^T(K,M) contiguous (same math, API layout)",
+  "all_arms_same_values": true
+ },
+ "tuned_configs": {
+  "bmm_spacemit": [
+   {
+    "TILE_M": 128,
+    "TILE_N": 256,
+    "EVEN_K": 1,
+    "MICRO_M": 8,
+    "MICRO_N": 32,
+    "MICRO_K": 32
+   }
+  ],
+  "mm_spacemit": [
+   {
+    "BLOCK_SIZE_M": 32,
+    "BLOCK_SIZE_N": 32,
+    "EVEN_K": 1,
+    "SPLIT_M": 0,
+    "SPLIT_N": 0,
+    "SPLIT_K": 0,
+    "SUB_BLK_M": 16,
+    "SUB_BLK_N": 16,
+    "MICRO_M": 8,
+    "MICRO_K": 32,
+    "MICRO_N": 32
+   }
+  ]
+ },
+ "arms": {
+  "vendor_bmm": {
+   "launch_runs_per_call": null,
+   "samples_ms": [
+    17.0663,
+    16.9704,
+    17.3504,
+    19.7752,
+    16.877,
+    17.3693
+   ],
+   "median_ms": 17.2084,
+   "min_ms": 16.877,
+   "max_ms": 19.7752,
+   "finite": true,
+   "max_abs_vs_fp64": 5.4150262585039854e-05,
+   "allclose_fp64_1e-3": true,
+   "max_abs_vs_vendor": 0.0
+  },
+  "spacemit_bmm": {
+   "launch_runs_per_call": null,
+   "samples_ms": [
+    51.3601,
+    51.5474,
+    51.2425,
+    59.8898,
+    51.4532,
+    51.5823
+   ],
+   "median_ms": 51.5003,
+   "min_ms": 51.2425,
+   "max_ms": 59.8898,
+   "finite": true,
+   "max_abs_vs_fp64": 5.4150262585039854e-05,
+   "allclose_fp64_1e-3": true,
+   "max_abs_vs_vendor": 0.0
+  },
+  "spacemit_mm": {
+   "launch_runs_per_call": null,
+   "samples_ms": [
+    47.2198,
+    47.2517,
+    47.1122,
+    47.6884,
+    50.9792,
+    47.1149
+   ],
+   "median_ms": 47.2358,
+   "min_ms": 47.1122,
+   "max_ms": 50.9792,
+   "finite": true,
+   "max_abs_vs_fp64": 5.4150262585039854e-05,
+   "allclose_fp64_1e-3": true,
+   "max_abs_vs_vendor": 0.0
+  },
+  "aten_mm": {
+   "samples_ms": [
+    184.5137,
+    183.2143,
+    183.2459,
+    188.5866,
+    183.4445,
+    183.3371
+   ],
+   "median_ms": 183.3908,
+   "min_ms": 183.2143,
+   "max_ms": 188.5866,
+   "finite": true,
+   "max_abs_vs_fp64": 5.4150262585039854e-05,
+   "allclose_fp64_1e-3": true,
+   "max_abs_vs_vendor": 0.0
+  }
+ },
+ "errors": {},
+ "warmup": {
+  "vendor_bmm": {
+   "ms_including_compile": 19859.972740057856,
+   "shape": [
+    1,
+    1024,
+    256
+   ]
+  },
+  "spacemit_bmm": {
+   "ms_including_compile": 138.61955795437098,
+   "shape": [
+    1,
+    1024,
+    256
+   ]
+  },
+  "spacemit_mm": {
+   "ms_including_compile": 126.06009421870112,
+   "shape": [
+    1024,
+    256
+   ]
+  },
+  "aten_mm": {
+   "ms_including_compile": 186.94780813530087,
+   "shape": [
+    1024,
+    256
+   ]
+  }
+ },
+ "vendor_bmm_params": {
+  "TILE_M": 32,
+  "TILE_N": 64,
+  "BLOCK_K": 256,
+  "MICRO_M": 8,
+  "MICRO_K": 8,
+  "MICRO_N": 16,
+  "grid": 128,
+  "MAX_PROGRAMS": 512
+ },
+ "torch_num_threads": 8,
+ "modules": {
+  "vendor": "_spacemit.ops.conv2d",
+  "bmm": "_spacemit.ops.bmm",
+  "mm": "_spacemit.ops.mm",
+  "bmm_is_flag_gems_attr": true,
+  "mm_is_flag_gems_attr": true
+ },
+ "samples_note": "6 rounds, arm order rotated; 2 warm calls excluded"
+}
