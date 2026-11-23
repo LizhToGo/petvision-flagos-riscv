@@ -1,0 +1,1809 @@
+{
+ "schema": 1,
+ "kind": "k1_conv2d_pr_7909_model_ab",
+ "generated_at": "2026-11-23T16:13:55+08:00",
+ "argv": [
+  "k1_conv2d_model_ab.py",
+  "--weights",
+  "/home/bianbu/petvision-k1/private/best_slim.pt",
+  "--image",
+  "/home/bianbu/petvision-k1/private/Abyssinian_201.jpg",
+  "--x86-logits",
+  "/home/bianbu/petvision-k1/private/x86_image_logits.json",
+  "--out",
+  "/home/bianbu/k1work/dsf7909/run/conv2d_pr_7909_model.json",
+  "--pairs",
+  "8",
+  "--warmup",
+  "2",
+  "--threads",
+  "8",
+  "--flaggems-src",
+  "/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src",
+  "--require-vendor",
+  "spacemit"
+ ],
+ "note": "",
+ "environment": {
+  "python": "3.12.3",
+  "python_executable": "/home/bianbu/petvision-k1/venv/bin/python",
+  "machine": "riscv64",
+  "platform": "Linux-6.6.63-cloud-riscv64-with-glibc2.39",
+  "cpu_model": "Spacemit(R) X60",
+  "cpu_count": 8,
+  "torch": "2.8.0+spacemit.0",
+  "env": {
+   "PYTHONPATH": "/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src:/home/bianbu/petvision-k1/app",
+   "GEMS_VENDOR": "spacemit",
+   "FLAGGEMS_VENDOR": null,
+   "TRITON_CACHE_DIR": "/home/bianbu/k1work/dsf7909/cache_model",
+   "FLAGGEMS_CACHE_DIR": "/home/bianbu/k1work/dsf7909/flagcaches_model",
+   "FLAGGEMS_DB_URL": null,
+   "SPINE_TRITON_TARGET_ARCH": null,
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "TRITON_NUM_THREADS": null
+  },
+  "wheels": {
+   "torch": {
+    "distribution": "torch",
+    "version": "2.8.0+spacemit.0",
+    "dist_info": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/torch-2.8.0+spacemit.0.dist-info",
+    "requires_python": ">=3.9.0"
+   },
+   "torchvision": {
+    "distribution": "torchvision",
+    "version": "0.23.0",
+    "dist_info": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/torchvision-0.23.0.dist-info",
+    "requires_python": ">=3.9"
+   },
+   "triton": {
+    "distribution": "triton",
+    "version": "3.6.0+spacemit.b1",
+    "dist_info": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/triton-3.6.0+spacemit.b1.dist-info",
+    "requires_python": ">=3.10,<3.15"
+   },
+   "flag-gems": {
+    "distribution": "flag-gems",
+    "version": "0.0.0",
+    "dist_info": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems-0.0.0.dist-info",
+    "requires_python": ">=3.10.0"
+   }
+  },
+  "sys_path_head": [
+   "/home/bianbu/k1work/dsf7909/run",
+   "/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src",
+   "/home/bianbu/petvision-k1/app",
+   "/usr/lib/python312.zip",
+   "/usr/lib/python3.12",
+   "/usr/lib/python3.12/lib-dynload",
+   "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages"
+  ],
+  "loadavg_start": "2.44 2.62 2.70 2/435 2444601",
+  "rss_kb_start": 202740,
+  "torchvision": "0.23.0",
+  "triton": "3.6.0",
+  "triton_file": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/triton/__init__.py",
+  "triton_target": "unavailable: RuntimeError",
+  "flag_gems": {
+   "version": "0.0.0",
+   "file": "/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/__init__.py",
+   "vendor": "spacemit",
+   "device": "cpu",
+   "has_use_gems": true,
+   "public_conv2d_module": "_spacemit.ops.conv2d",
+   "conv_like_names": [
+    "_conv_depthwise2d",
+    "_convert_indices_from_coo_to_csr",
+    "_convert_indices_from_coo_to_csr_out",
+    "_convert_indices_from_csr_to_coo",
+    "_convert_indices_from_csr_to_coo_out",
+    "_convert_weight_to_int4pack",
+    "_convolution_double_backward",
+    "_convolution_mode",
+    "_slow_conv2d_backward",
+    "_slow_conv2d_forward",
+    "conv1d",
+    "conv2d",
+    "conv3d",
+    "conv_depthwise3d",
+    "conv_tbc",
+    "conv_tbc_backward",
+    "conv_tbc_out",
+    "conv_transpose1d",
+    "conv_transpose2d",
+    "conv_transpose3d",
+    "convolution",
+    "convolution_backward",
+    "convolution_backward_out",
+    "convolution_backward_overrideable",
+    "convolution_backward_overrideable_out",
+    "convolution_overrideable",
+    "convolution_overrideable_out",
+    "cudnn_convolution",
+    "cudnn_convolution_transpose",
+    "slow_conv_transpose2d",
+    "slow_conv_transpose3d"
+   ]
+  },
+  "flag_gems_under_expected_src": true,
+  "expected_flag_gems_src": "/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src",
+  "loadavg_end": "10.29 7.65 5.07 8/448 2451952",
+  "rss_kb_end": 674072
+ },
+ "inputs": {
+  "weights": "/home/bianbu/petvision-k1/private/best_slim.pt",
+  "image": "/home/bianbu/petvision-k1/private/Abyssinian_201.jpg",
+  "x86_logits": "/home/bianbu/petvision-k1/private/x86_image_logits.json",
+  "read_only": true,
+  "weights_size_bytes": 94647883,
+  "weights_mtime_ns_before": 1795361437110170367,
+  "weights_unchanged": true
+ },
+ "config": {
+  "pairs": 8,
+  "warmup": 2,
+  "threads": 8,
+  "dtype": "float32",
+  "batch": 1,
+  "registered_scope": [
+   "conv2d"
+  ],
+  "record": false,
+  "atol": 0.002,
+  "rtol": 0.002,
+  "timed_forward_count_per_sample": 1
+ },
+ "checks": {
+  "x86_reference_shape": true,
+  "native_forward_ok": true,
+  "module_conv2d_calls_53": true,
+  "logical_vendor_kernel_calls_53": true,
+  "no_general_conv2d_fallback": true,
+  "public_vendor_log_53": true,
+  "post_warm_raw_equals_logical": true,
+  "all_effective_calls_vendor": true,
+  "vendor_finite": true,
+  "vendor_vs_native_allclose": true,
+  "vendor_vs_x86_allclose": true,
+  "top1_agree_vs_native": true,
+  "top1_agree_vs_x86": true,
+  "weights_unchanged": true
+ },
+ "model": {
+  "architecture": "resnet50",
+  "num_classes": 37,
+  "image_size": 256,
+  "conv2d_layers": 53
+ },
+ "input": {
+  "kind": "image",
+  "name": "Abyssinian_201.jpg",
+  "sha256": "af5e24d564321c9233c06c02497c08bf164a9a72acf8e8e287ac1bfc6f9cd321",
+  "resize": [
+   256,
+   256
+  ],
+  "resample": "BILINEAR",
+  "color": "RGB",
+  "normalize": "imagenet",
+  "shape": [
+   1,
+   3,
+   256,
+   256
+  ]
+ },
+ "vendor": {
+  "module_file": "/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py",
+  "public_fn_module": "_spacemit.ops.conv2d",
+  "public_fn_is_module_fn": true,
+  "flag_gems_file": "/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/__init__.py",
+  "vendor_name": "spacemit",
+  "has_conv2d_kernel": true,
+  "has_bmm_kernel": true,
+  "has_general_conv2d_fallback": true,
+  "registered_fn_is_module_fn": true,
+  "kernel_trace": {
+   "conv2d_kernel": {
+    "libentry_run": true,
+    "jit_run_first_call_only": true
+   },
+   "bmm_kernel": {
+    "libentry_run": true,
+    "jit_run_first_call_only": true
+   }
+  },
+  "compiled_kernel_trace": true,
+  "registered_ops": [
+   "conv2d",
+   "conv2d"
+  ]
+ },
+ "native": {
+  "logits": [
+   4.808166980743408,
+   -1.6681149005889893,
+   -10.710461616516113,
+   -4.788019180297852,
+   -6.057840347290039,
+   -3.706150770187378,
+   -4.77853536605835,
+   -10.634114265441895,
+   -5.588521957397461,
+   -3.5980045795440674,
+   -4.814932346343994,
+   -5.792587757110596,
+   -10.86963939666748,
+   -9.258201599121094,
+   -9.784503936767578,
+   -7.5132060050964355,
+   -10.876259803771973,
+   -6.918093681335449,
+   -10.269512176513672,
+   -11.892120361328125,
+   -10.310733795166016,
+   -11.350237846374512,
+   -13.567182540893555,
+   -11.283659934997559,
+   -11.499460220336914,
+   -9.665844917297363,
+   -4.5360212326049805,
+   -13.699776649475098,
+   -7.066348552703857,
+   -9.045104026794434,
+   -11.630876541137695,
+   -11.942936897277832,
+   -11.66832160949707,
+   -7.532065391540527,
+   -13.29226016998291,
+   -9.634744644165039,
+   -7.529181003570557
+  ],
+  "top1": {
+   "sample": 0,
+   "top1_index": 0,
+   "top1_class": "Abyssinian",
+   "top1_probability": 0.9976438573757833,
+   "topk": [
+    {
+     "index": 0,
+     "class": "Abyssinian",
+     "probability": 0.9976438573757833
+    },
+    {
+     "index": 1,
+     "class": "Bengal",
+     "probability": 0.0015358968460546373
+    },
+    {
+     "index": 9,
+     "class": "Russian_Blue",
+     "probability": 0.00022295725578221426
+    },
+    {
+     "index": 5,
+     "class": "Egyptian_Mau",
+     "probability": 0.00020010333024155928
+    },
+    {
+     "index": 26,
+     "class": "miniature_pinscher",
+     "probability": 8.726621786515039e-05
+    }
+   ]
+  },
+  "finite": true
+ },
+ "vendor_probe": {
+  "first_forward_autotune": {
+   "elapsed_ms_untimed": 459856.267,
+   "logical_kernel_calls": {
+    "conv2d_kernel": 20,
+    "bmm_kernel": 33,
+    "total": 53
+   },
+   "compiled_kernel_launches": {
+    "bmm_kernel": 21,
+    "conv2d_kernel": 9
+   },
+   "hot_path_launches": {
+    "conv2d_kernel": 9,
+    "bmm_kernel": 21,
+    "total": 30,
+    "name_matched": true
+   },
+   "first_call_jit_launches": {
+    "conv2d_kernel": 275,
+    "bmm_kernel": 12,
+    "total": 287,
+    "note": "JITFunction.run is the tuning/first-call lane on this FlagGems version; hot cache hits use CompiledKernel.run"
+   },
+   "hot_launches_per_logical_call": 0.566,
+   "general_conv2d_fallback_calls": 0,
+   "layers": {
+    "backbone.conv1": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer1.0.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer1.0.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer1.0.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer1.0.downsample.0": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.1.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer1.1.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer1.1.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.2.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.2.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer1.2.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.0.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer2.0.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer2.0.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer2.0.downsample.0": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer2.1.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer2.1.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer2.1.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.2.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.2.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer2.2.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.3.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.3.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer2.3.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.0.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer3.0.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer3.0.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer3.0.downsample.0": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer3.1.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer3.1.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer3.1.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.2.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.2.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.2.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.3.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.3.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.3.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.4.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.4.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.4.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.5.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.5.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.5.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.0.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer4.0.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer4.0.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer4.0.downsample.0": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer4.1.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "bmm_kernel_jit_first": 1
+    },
+    "backbone.layer4.1.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "conv2d_kernel_jit_first": 25
+    },
+    "backbone.layer4.1.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.2.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.2.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer4.2.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    }
+   }
+  },
+  "warm_forwards": {
+   "elapsed_ms_untimed": 31575.057,
+   "logical_kernel_calls": {
+    "conv2d_kernel": 40,
+    "bmm_kernel": 66,
+    "total": 106
+   },
+   "compiled_kernel_launches": {
+    "conv2d_kernel": 40,
+    "bmm_kernel": 66
+   },
+   "hot_path_launches": {
+    "conv2d_kernel": 40,
+    "bmm_kernel": 66,
+    "total": 106,
+    "name_matched": true
+   },
+   "first_call_jit_launches": {
+    "conv2d_kernel": 0,
+    "bmm_kernel": 0,
+    "total": 0,
+    "note": "JITFunction.run is the tuning/first-call lane on this FlagGems version; hot cache hits use CompiledKernel.run"
+   },
+   "hot_launches_per_logical_call": 1.0,
+   "general_conv2d_fallback_calls": 0,
+   "layers": {
+    "backbone.conv1": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer1.0.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer1.0.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer1.0.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer1.0.downsample.0": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer1.1.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer1.1.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer1.1.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer1.2.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer1.2.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer1.2.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer2.0.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer2.0.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer2.0.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer2.0.downsample.0": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer2.1.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer2.1.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer2.1.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer2.2.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer2.2.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer2.2.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer2.3.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer2.3.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer2.3.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.0.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.0.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer3.0.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.0.downsample.0": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer3.1.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.1.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer3.1.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.2.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.2.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer3.2.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.3.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.3.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer3.3.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.4.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.4.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer3.4.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.5.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer3.5.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer3.5.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer4.0.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer4.0.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer4.0.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer4.0.downsample.0": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer4.1.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer4.1.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer4.1.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer4.2.conv1": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    },
+    "backbone.layer4.2.conv2": {
+     "module_calls": 2,
+     "conv2d_kernel_logical": 2,
+     "compiled:conv2d_kernel": 2
+    },
+    "backbone.layer4.2.conv3": {
+     "module_calls": 2,
+     "bmm_kernel_logical": 2,
+     "compiled:bmm_kernel": 2
+    }
+   }
+  },
+  "instrumented_forward": {
+   "elapsed_ms_untimed": 15972.349,
+   "logical_kernel_calls": {
+    "conv2d_kernel": 20,
+    "bmm_kernel": 33,
+    "total": 53
+   },
+   "compiled_kernel_launches": {
+    "conv2d_kernel": 20,
+    "bmm_kernel": 33
+   },
+   "hot_path_launches": {
+    "conv2d_kernel": 20,
+    "bmm_kernel": 33,
+    "total": 53,
+    "name_matched": true
+   },
+   "first_call_jit_launches": {
+    "conv2d_kernel": 0,
+    "bmm_kernel": 0,
+    "total": 0,
+    "note": "JITFunction.run is the tuning/first-call lane on this FlagGems version; hot cache hits use CompiledKernel.run"
+   },
+   "hot_launches_per_logical_call": 1.0,
+   "general_conv2d_fallback_calls": 0,
+   "layers": {
+    "backbone.conv1": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer1.0.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.0.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer1.0.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.0.downsample.0": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.1.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.1.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer1.1.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.2.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer1.2.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer1.2.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.0.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.0.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer2.0.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.0.downsample.0": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer2.1.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.1.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer2.1.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.2.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.2.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer2.2.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.3.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer2.3.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer2.3.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.0.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.0.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.0.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.0.downsample.0": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.1.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.1.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.1.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.2.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.2.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.2.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.3.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.3.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.3.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.4.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.4.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.4.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.5.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer3.5.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer3.5.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.0.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.0.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer4.0.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.0.downsample.0": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer4.1.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.1.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer4.1.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.2.conv1": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    },
+    "backbone.layer4.2.conv2": {
+     "module_calls": 1,
+     "conv2d_kernel_logical": 1,
+     "compiled:conv2d_kernel": 1
+    },
+    "backbone.layer4.2.conv3": {
+     "module_calls": 1,
+     "bmm_kernel_logical": 1,
+     "compiled:bmm_kernel": 1
+    }
+   },
+   "aten_dispatch_counts": {
+    "aten::add_.Tensor": 16,
+    "aten::addmm.default": 1,
+    "aten::conv2d.default": 53,
+    "aten::empty.memory_format": 53,
+    "aten::max_pool2d_with_indices.default": 1,
+    "aten::mean.dim": 1,
+    "aten::native_batch_norm.default": 53,
+    "aten::relu_.default": 49,
+    "aten::t.default": 1,
+    "aten::view.default": 1
+   },
+   "aten_dispatch_error": null,
+   "public_vendor_log_messages": 53,
+   "log_message_sample": [
+    "GEMS_SPACEMIT CONV2D",
+    "GEMS_SPACEMIT CONV2D",
+    "GEMS_SPACEMIT CONV2D"
+   ]
+  }
+ },
+ "probe_numerics": {
+  "first_forward_vs_native_max_abs": 3.814697265625e-06,
+  "probe_forward_vs_native_max_abs": 3.814697265625e-06,
+  "probe_forward_finite": true
+ },
+ "model_ab": {
+  "samples": [
+   {
+    "pair": 0,
+    "order": "native_first",
+    "native_ms": 2115.636094007641,
+    "vendor_ms": 15456.083277240396,
+    "vendor_vs_native_max_abs": 3.814697265625e-06,
+    "vendor_allclose_native": true,
+    "vendor_finite": true,
+    "vendor_top1_index": 0
+   },
+   {
+    "pair": 1,
+    "order": "vendor_first",
+    "vendor_ms": 15325.232464354485,
+    "native_ms": 2050.243227276951,
+    "vendor_vs_native_max_abs": 3.814697265625e-06,
+    "vendor_allclose_native": true,
+    "vendor_finite": true,
+    "vendor_top1_index": 0
+   },
+   {
+    "pair": 2,
+    "order": "native_first",
+    "native_ms": 2108.963682781905,
+    "vendor_ms": 15935.7527513057,
+    "vendor_vs_native_max_abs": 3.814697265625e-06,
+    "vendor_allclose_native": true,
+    "vendor_finite": true,
+    "vendor_top1_index": 0
+   },
+   {
+    "pair": 3,
+    "order": "vendor_first",
+    "vendor_ms": 15270.834415685385,
+    "native_ms": 2152.135614771396,
+    "vendor_vs_native_max_abs": 3.814697265625e-06,
+    "vendor_allclose_native": true,
+    "vendor_finite": true,
+    "vendor_top1_index": 0
+   },
+   {
+    "pair": 4,
+    "order": "native_first",
+    "native_ms": 2120.4436868429184,
+    "vendor_ms": 15000.868706032634,
+    "vendor_vs_native_max_abs": 3.814697265625e-06,
+    "vendor_allclose_native": true,
+    "vendor_finite": true,
+    "vendor_top1_index": 0
+   },
+   {
+    "pair": 5,
+    "order": "vendor_first",
+    "vendor_ms": 15428.233223035932,
+    "native_ms": 2069.628753233701,
+    "vendor_vs_native_max_abs": 3.814697265625e-06,
+    "vendor_allclose_native": true,
+    "vendor_finite": true,
+    "vendor_top1_index": 0
+   },
+   {
+    "pair": 6,
+    "order": "native_first",
+    "native_ms": 2001.4946316368878,
+    "vendor_ms": 15633.289389312267,
+    "vendor_vs_native_max_abs": 3.814697265625e-06,
+    "vendor_allclose_native": true,
+    "vendor_finite": true,
+    "vendor_top1_index": 0
+   },
+   {
+    "pair": 7,
+    "order": "vendor_first",
+    "vendor_ms": 15561.71750696376,
+    "native_ms": 1987.8972694277763,
+    "vendor_vs_native_max_abs": 3.814697265625e-06,
+    "vendor_allclose_native": true,
+    "vendor_finite": true,
+    "vendor_top1_index": 0
+   }
+  ],
+  "native_ms": [
+   2115.6361,
+   2050.2432,
+   2108.9637,
+   2152.1356,
+   2120.4437,
+   2069.6288,
+   2001.4946,
+   1987.8973
+  ],
+  "vendor_ms": [
+   15456.0833,
+   15325.2325,
+   15935.7528,
+   15270.8344,
+   15000.8687,
+   15428.2332,
+   15633.2894,
+   15561.7175
+  ],
+  "median_native_ms": 2089.2962,
+  "median_vendor_ms": 15442.1583,
+  "median_ratio_vendor_over_native": 7.3911,
+  "vendor_win_rounds": 0,
+  "pairs": 8,
+  "loadavg_before": "9.32 6.00 4.20 8/450 2450706",
+  "loadavg_after": "10.29 7.65 5.07 8/448 2451952",
+  "threads": 8
+ },
+ "logits": {
+  "vendor": [
+   4.808169364929199,
+   -1.668114185333252,
+   -10.71046257019043,
+   -4.788018703460693,
+   -6.057839870452881,
+   -3.706153631210327,
+   -4.778534412384033,
+   -10.634117126464844,
+   -5.588523864746094,
+   -3.5980031490325928,
+   -4.814931392669678,
+   -5.7925872802734375,
+   -10.869641304016113,
+   -9.258203506469727,
+   -9.784503936767578,
+   -7.5132036209106445,
+   -10.876259803771973,
+   -6.918093204498291,
+   -10.269511222839355,
+   -11.892121315002441,
+   -10.310733795166016,
+   -11.350237846374512,
+   -13.567185401916504,
+   -11.283661842346191,
+   -11.499460220336914,
+   -9.665847778320312,
+   -4.536020755767822,
+   -13.699779510498047,
+   -7.066348075866699,
+   -9.04510498046875,
+   -11.630876541137695,
+   -11.942936897277832,
+   -11.668323516845703,
+   -7.532064437866211,
+   -13.29226303100586,
+   -9.634748458862305,
+   -7.529183387756348
+  ],
+  "native": [
+   4.808166980743408,
+   -1.6681149005889893,
+   -10.710461616516113,
+   -4.788019180297852,
+   -6.057840347290039,
+   -3.706150770187378,
+   -4.77853536605835,
+   -10.634114265441895,
+   -5.588521957397461,
+   -3.5980045795440674,
+   -4.814932346343994,
+   -5.792587757110596,
+   -10.86963939666748,
+   -9.258201599121094,
+   -9.784503936767578,
+   -7.5132060050964355,
+   -10.876259803771973,
+   -6.918093681335449,
+   -10.269512176513672,
+   -11.892120361328125,
+   -10.310733795166016,
+   -11.350237846374512,
+   -13.567182540893555,
+   -11.283659934997559,
+   -11.499460220336914,
+   -9.665844917297363,
+   -4.5360212326049805,
+   -13.699776649475098,
+   -7.066348552703857,
+   -9.045104026794434,
+   -11.630876541137695,
+   -11.942936897277832,
+   -11.66832160949707,
+   -7.532065391540527,
+   -13.29226016998291,
+   -9.634744644165039,
+   -7.529181003570557
+  ],
+  "x86": [
+   4.80816650390625,
+   -1.6681143045425415,
+   -10.710464477539062,
+   -4.788020133972168,
+   -6.057840347290039,
+   -3.706153631210327,
+   -4.778537273406982,
+   -10.634117126464844,
+   -5.588523864746094,
+   -3.598006010055542,
+   -4.814934253692627,
+   -5.7925872802734375,
+   -10.869643211364746,
+   -9.258206367492676,
+   -9.784504890441895,
+   -7.513208389282227,
+   -10.876264572143555,
+   -6.918099880218506,
+   -10.269513130187988,
+   -11.89212417602539,
+   -10.310737609863281,
+   -11.350240707397461,
+   -13.567193031311035,
+   -11.28366756439209,
+   -11.499460220336914,
+   -9.665850639343262,
+   -4.536025047302246,
+   -13.69977855682373,
+   -7.066349506378174,
+   -9.045103073120117,
+   -11.630880355834961,
+   -11.94294261932373,
+   -11.668329238891602,
+   -7.532072067260742,
+   -13.292266845703125,
+   -9.634749412536621,
+   -7.529183864593506
+  ],
+  "vendor_vs_native": {
+   "max_abs_err": 3.814697265625e-06,
+   "mean_abs_err": 1.3338552938925254e-06,
+   "allclose": true,
+   "atol": 0.002,
+   "rtol": 0.002,
+   "top1_index_backend": 0,
+   "top1_index_reference": 0,
+   "top1_agree": true,
+   "top5_overlap": 5,
+   "top5_backend": [
+    0,
+    1,
+    9,
+    5,
+    26
+   ],
+   "top5_reference": [
+    0,
+    1,
+    9,
+    5,
+    26
+   ],
+   "logits_backend": [
+    4.808169,
+    -1.668114,
+    -10.710463,
+    -4.788019,
+    -6.05784,
+    -3.706154,
+    -4.778534,
+    -10.634117,
+    -5.588524,
+    -3.598003,
+    -4.814931,
+    -5.792587,
+    -10.869641,
+    -9.258204,
+    -9.784504,
+    -7.513204,
+    -10.87626,
+    -6.918093,
+    -10.269511,
+    -11.892121,
+    -10.310734,
+    -11.350238,
+    -13.567185,
+    -11.283662,
+    -11.49946,
+    -9.665848,
+    -4.536021,
+    -13.69978,
+    -7.066348,
+    -9.045105,
+    -11.630877,
+    -11.942937,
+    -11.668324,
+    -7.532064,
+    -13.292263,
+    -9.634748,
+    -7.529183
+   ],
+   "logits_reference": [
+    4.808167,
+    -1.668115,
+    -10.710462,
+    -4.788019,
+    -6.05784,
+    -3.706151,
+    -4.778535,
+    -10.634114,
+    -5.588522,
+    -3.598005,
+    -4.814932,
+    -5.792588,
+    -10.869639,
+    -9.258202,
+    -9.784504,
+    -7.513206,
+    -10.87626,
+    -6.918094,
+    -10.269512,
+    -11.89212,
+    -10.310734,
+    -11.350238,
+    -13.567183,
+    -11.28366,
+    -11.49946,
+    -9.665845,
+    -4.536021,
+    -13.699777,
+    -7.066349,
+    -9.045104,
+    -11.630877,
+    -11.942937,
+    -11.668322,
+    -7.532065,
+    -13.29226,
+    -9.634745,
+    -7.529181
+   ]
+  },
+  "native_vs_x86": {
+   "max_abs_err": 1.049041748046875e-05,
+   "mean_abs_err": 3.3024195078256967e-06,
+   "allclose": true,
+   "atol": 0.002,
+   "rtol": 0.002,
+   "top1_index_backend": 0,
+   "top1_index_reference": 0,
+   "top1_agree": true,
+   "top5_overlap": 5,
+   "top5_backend": [
+    0,
+    1,
+    9,
+    5,
+    26
+   ],
+   "top5_reference": [
+    0,
+    1,
+    9,
+    5,
+    26
+   ],
+   "logits_backend": [
+    4.808167,
+    -1.668115,
+    -10.710462,
+    -4.788019,
+    -6.05784,
+    -3.706151,
+    -4.778535,
+    -10.634114,
+    -5.588522,
+    -3.598005,
+    -4.814932,
+    -5.792588,
+    -10.869639,
+    -9.258202,
+    -9.784504,
+    -7.513206,
+    -10.87626,
+    -6.918094,
+    -10.269512,
+    -11.89212,
+    -10.310734,
+    -11.350238,
+    -13.567183,
+    -11.28366,
+    -11.49946,
+    -9.665845,
+    -4.536021,
+    -13.699777,
+    -7.066349,
+    -9.045104,
+    -11.630877,
+    -11.942937,
+    -11.668322,
+    -7.532065,
+    -13.29226,
+    -9.634745,
+    -7.529181
+   ],
+   "logits_reference": [
+    4.808167,
+    -1.668114,
+    -10.710464,
+    -4.78802,
+    -6.05784,
+    -3.706154,
+    -4.778537,
+    -10.634117,
+    -5.588524,
+    -3.598006,
+    -4.814934,
+    -5.792587,
+    -10.869643,
+    -9.258206,
+    -9.784505,
+    -7.513208,
+    -10.876265,
+    -6.9181,
+    -10.269513,
+    -11.892124,
+    -10.310738,
+    -11.350241,
+    -13.567193,
+    -11.283668,
+    -11.49946,
+    -9.665851,
+    -4.536025,
+    -13.699779,
+    -7.06635,
+    -9.045103,
+    -11.63088,
+    -11.942943,
+    -11.668329,
+    -7.532072,
+    -13.292267,
+    -9.634749,
+    -7.529184
+   ]
+  },
+  "vendor_vs_x86": {
+   "max_abs_err": 7.62939453125e-06,
+   "mean_abs_err": 2.748257405049092e-06,
+   "allclose": true,
+   "atol": 0.002,
+   "rtol": 0.002,
+   "top1_index_backend": 0,
+   "top1_index_reference": 0,
+   "top1_agree": true,
+   "top5_overlap": 5,
+   "top5_backend": [
+    0,
+    1,
+    9,
+    5,
+    26
+   ],
+   "top5_reference": [
+    0,
+    1,
+    9,
+    5,
+    26
+   ],
+   "logits_backend": [
+    4.808169,
+    -1.668114,
+    -10.710463,
+    -4.788019,
+    -6.05784,
+    -3.706154,
+    -4.778534,
+    -10.634117,
+    -5.588524,
+    -3.598003,
+    -4.814931,
+    -5.792587,
+    -10.869641,
+    -9.258204,
+    -9.784504,
+    -7.513204,
+    -10.87626,
+    -6.918093,
+    -10.269511,
+    -11.892121,
+    -10.310734,
+    -11.350238,
+    -13.567185,
+    -11.283662,
+    -11.49946,
+    -9.665848,
+    -4.536021,
+    -13.69978,
+    -7.066348,
+    -9.045105,
+    -11.630877,
+    -11.942937,
+    -11.668324,
+    -7.532064,
+    -13.292263,
+    -9.634748,
+    -7.529183
+   ],
+   "logits_reference": [
+    4.808167,
+    -1.668114,
+    -10.710464,
+    -4.78802,
+    -6.05784,
+    -3.706154,
+    -4.778537,
+    -10.634117,
+    -5.588524,
+    -3.598006,
+    -4.814934,
+    -5.792587,
+    -10.869643,
+    -9.258206,
+    -9.784505,
+    -7.513208,
+    -10.876265,
+    -6.9181,
+    -10.269513,
+    -11.892124,
+    -10.310738,
+    -11.350241,
+    -13.567193,
+    -11.283668,
+    -11.49946,
+    -9.665851,
+    -4.536025,
+    -13.699779,
+    -7.06635,
+    -9.045103,
+    -11.63088,
+    -11.942943,
+    -11.668329,
+    -7.532072,
+    -13.292267,
+    -9.634749,
+    -7.529184
+   ]
+  },
+  "vendor_top1": {
+   "sample": 0,
+   "top1_index": 0,
+   "top1_class": "Abyssinian",
+   "top1_probability": 0.9976438619680197,
+   "topk": [
+    {
+     "index": 0,
+     "class": "Abyssinian",
+     "probability": 0.9976438619680197
+    },
+    {
+     "index": 1,
+     "class": "Bengal",
+     "probability": 0.0015358942898222175
+    },
+    {
+     "index": 9,
+     "class": "Russian_Blue",
+     "probability": 0.0002229570441799967
+    },
+    {
+     "index": 5,
+     "class": "Egyptian_Mau",
+     "probability": 0.00020010228158166238
+    },
+    {
+     "index": 26,
+     "class": "miniature_pinscher",
+     "probability": 8.726605181990057e-05
+    }
+   ]
+  }
+ },
+ "prediction": {
+  "top1_class": "Abyssinian",
+  "top1_index": 0,
+  "top1_probability": 0.9976438879966736,
+  "top5": [
+   {
+    "index": 0,
+    "class": "Abyssinian",
+    "probability": 0.9976438619680197
+   },
+   {
+    "index": 1,
+    "class": "Bengal",
+    "probability": 0.0015358942898222175
+   },
+   {
+    "index": 9,
+    "class": "Russian_Blue",
+    "probability": 0.0002229570441799967
+   },
+   {
+    "index": 5,
+    "class": "Egyptian_Mau",
+    "probability": 0.00020010228158166238
+   },
+   {
+    "index": 26,
+    "class": "miniature_pinscher",
+    "probability": 8.726605181990057e-05
+   }
+  ]
+ },
+ "passed": true
+}

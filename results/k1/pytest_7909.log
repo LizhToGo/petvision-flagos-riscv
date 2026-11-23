@@ -1,0 +1,254 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/bianbu/petvision-k1/venv/bin/python
+rootdir: /home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21
+configfile: pytest.ini
+collecting ... collected 74 items / 72 deselected / 2 selected
+
+tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[False] PASSED [ 50%]
+tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[True] PASSED [100%]
+
+=============================== warnings summary ===============================
+src/flag_gems/utils/device_info.py:46
+  /home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/utils/device_info.py:46: UserWarning: [device_info] Failed to get device properties for device_id=0, fallback to None.
+    warnings.warn(
+
+src/flag_gems/utils/device_info.py:65
+  /home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/utils/device_info.py:65: UserWarning: [device_info] Failed to get device capability for device_id=0 using torch_device_fn, fallback to (0, 0).
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________________ test_conv2d_batched_inference_spacemit[False] _________________
+----------------------------- Captured stderr call -----------------------------
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_5 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_5 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_5 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%5 = arith.divsi %4, %cst_6 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_5 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_5 : tensor<32xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: MaskAnalysis failed
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %182 = tt.load %156, %181, %cst : tensor<32x32x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: PtrAnalysis: Failed to rewrite LoadOp
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %182 = tt.load %156, %181, %cst : tensor<32x32x!tt.ptr<f32>>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_5 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_6 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%8 = arith.divsi %7, %cst_5 : tensor<32xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: MaskAnalysis failed
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %94, %60, %109 : tensor<32x32x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: PtrAnalysis: Failed to rewrite StoreOp
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %94, %60, %109 : tensor<32x32x!tt.ptr<f32>>
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_7 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_7 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_7 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%5 = arith.divsi %4, %cst_8 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_7 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_7 : tensor<32xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: MaskAnalysis failed
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %183 = tt.load %157, %182, %cst_0 : tensor<32x16x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: PtrAnalysis: Failed to rewrite LoadOp
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %183 = tt.load %157, %182, %cst_0 : tensor<32x16x!tt.ptr<f32>>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_7 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%8 = arith.divsi %7, %cst_7 : tensor<32xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: MaskAnalysis failed
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %95, %61, %110 : tensor<32x32x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: PtrAnalysis: Failed to rewrite StoreOp
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %95, %61, %110 : tensor<32x32x!tt.ptr<f32>>
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%5 = arith.divsi %4, %cst_9 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_8 : tensor<64xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: MaskAnalysis failed
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %184 = tt.load %158, %183, %cst_0 : tensor<64x16x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: PtrAnalysis: Failed to rewrite LoadOp
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %184 = tt.load %158, %183, %cst_0 : tensor<64x16x!tt.ptr<f32>>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_8 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_9 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%8 = arith.divsi %7, %cst_8 : tensor<64xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: MaskAnalysis failed
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %96, %62, %111 : tensor<64x32x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: PtrAnalysis: Failed to rewrite StoreOp
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %96, %62, %111 : tensor<64x32x!tt.ptr<f32>>
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+------------------------------ Captured log call -------------------------------
+DEBUG    _spacemit.ops.conv2d:conv2d.py:189 GEMS_SPACEMIT CONV2D
+_________________ test_conv2d_batched_inference_spacemit[True] _________________
+----------------------------- Captured stderr call -----------------------------
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_6 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_6 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_6 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%5 = arith.divsi %4, %cst_7 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_6 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_6 : tensor<32xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: MaskAnalysis failed
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %188 = tt.load %162, %187, %cst_0 : tensor<32x32x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: PtrAnalysis: Failed to rewrite LoadOp
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %188 = tt.load %162, %187, %cst_0 : tensor<32x32x!tt.ptr<f32>>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_6 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_7 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%8 = arith.divsi %7, %cst_6 : tensor<32xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: MaskAnalysis failed
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %103, %69, %116 : tensor<32x32x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: PtrAnalysis: Failed to rewrite StoreOp
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %103, %69, %116 : tensor<32x32x!tt.ptr<f32>>
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%5 = arith.divsi %4, %cst_9 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_8 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_8 : tensor<32xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: MaskAnalysis failed
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %189 = tt.load %163, %188, %cst_1 : tensor<32x16x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: PtrAnalysis: Failed to rewrite LoadOp
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %189 = tt.load %163, %188, %cst_1 : tensor<32x16x!tt.ptr<f32>>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_8 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_9 : tensor<32xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%8 = arith.divsi %7, %cst_8 : tensor<32xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: MaskAnalysis failed
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %104, %70, %117 : tensor<32x32x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: PtrAnalysis: Failed to rewrite StoreOp
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %104, %70, %117 : tensor<32x32x!tt.ptr<f32>>
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_9 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_9 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_9 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%5 = arith.divsi %4, %cst_10 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_9 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_9 : tensor<64xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: MaskAnalysis failed
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %190 = tt.load %164, %189, %cst_1 : tensor<64x16x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: remark: PtrAnalysis: Failed to rewrite LoadOp
+                input_block = tl.load(curr_input_pointer, mask=input_mask, other=0)
+                                     ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:157:38: note: see current operation: %190 = tt.load %164, %189, %cst_1 : tensor<64x16x!tt.ptr<f32>>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%7 = arith.divsi %6, %cst_9 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%6 = arith.divsi %5, %cst_10 : tensor<64xi32>
+PtrAnalysis: encountered addptr operand produced by an unsupported operation
+%8 = arith.divsi %7, %cst_9 : tensor<64xi32>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: MaskAnalysis failed
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %105, %71, %118 : tensor<64x32x!tt.ptr<f32>>
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: remark: PtrAnalysis: Failed to rewrite StoreOp
+            tl.store(output_tile_pointer, accum, mask=output_mask)
+                                         ^
+/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py:185:42: note: see current operation: tt.store %105, %71, %118 : tensor<64x32x!tt.ptr<f32>>
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+------------------------------ Captured log call -------------------------------
+DEBUG    _spacemit.ops.conv2d:conv2d.py:189 GEMS_SPACEMIT CONV2D
+=========================== short test summary info ============================
+PASSED tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[False]
+PASSED tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[True]
+=========== 2 passed, 72 deselected, 2 warnings in 98.50s (0:01:38) ============

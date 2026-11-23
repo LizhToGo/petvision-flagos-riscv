@@ -17,6 +17,7 @@
 | 真图 → 37 类概率（仅厂商 softmax） | ✅ 1 次 `softmax_kernel_spacemit`，概率差 `1.42e-14`，Top-1 一致 | `results/k1/flag_gems_softmax_image.json` |
 | 厂商 `mean.dim`（ResNet 全局池化） | K1 真机修复通过，两项回归测试通过 | [实测数据](results/k1/mean_dim_pr_9773.json) · [FlagGems PR #9773](https://github.com/flagos-ai/FlagGems/pull/9773) |
 | 厂商 `conv2d` kernel | PetVision FP32 单图的 53 次卷积均走厂商 kernel；候选版多批次推理会错算 | [实测数据](results/k1/conv2d_pr_9823.json) · [FlagGems PR #9823](https://github.com/flagos-ai/FlagGems/pull/9823) |
+| [#7909](https://github.com/flagos-ai/FlagGems/pull/7909) `conv2d` | 双样本算子回归通过；完整 PetVision 的 53 次卷积走厂商路径，K1 热态前向约 `15.44 s`，同机原生约 `2.09 s` | [整模对照](results/k1/conv2d_pr_7909_model.json) |
 | 通用 FlagGems `conv2d` | ✅ 数值 `9.54e-07`（旧基线，非最终路径） | `results/k1/conv2d_vendor_failure.json` |
 
 旧版固定环境的真图结果启用厂商 `aten._softmax` 后处理；`mean.dim` 修复见 PR #9773。
@@ -261,6 +262,7 @@ LLVM IR 在 FP32 乘加归约中已调用 `llvm.riscv.vfmacc`，不是全标量�
 | 改动 | 状态 | 证据或限制 |
 | --- | --- | --- |
 | `tests/test_softmax.py` | ✅ 可提交 | `patches/0002-tests-softmax-37-class-logits.patch`，确定性 FP32 `(1,37)` 前向用例。|
+| [#7909 双样本卷积回归](patches/0004-tests-spacemit-conv2d-batched-inference.patch) | K1 两项通过 | 通过公共 `flag_gems.conv2d` 对照整批输出；覆盖无 bias 和有 bias。补丁只改测试文件，供 #7909 作者应用。 |
 | SpacemiT `conv2d` | #9823 待修 | 单图验证通过；多批次错算和公共推理接口覆盖需要补齐。 |
 | `patches/0001-triton-libdevice-hypot-compat.patch` | ⚠️ 环境兼容 | K1 上的固定版和 #7909 均依赖这项导入兼容处理；未证明其他后端需要。 |
 | `patches/0003-EXPERIMENTAL-spacemit-mean-dim-k1-does-not-fix.patch` | ❌ 不可提交 | 能过编译但结果 NaN，保留为失败复现 |
@@ -278,8 +280,22 @@ SpacemiT 的 [#7909](https://github.com/flagos-ai/FlagGems/pull/7909) 也改了�
 `9.88e-5`。证据：[原样快照](results/k1/bmm_7909.json) ·
 [仅修导入的快照](results/k1/bmm_7909_patched.json)。
 
-优先给 #7909 补 K1 回归覆盖，再由维护者决定是否保留 #9823 的两阶段路径。
-#7909 在 K1 的整模正确性和性能还未对照；本轮没有发布重叠 PR。
+#7909 的回归补丁适用于上述固定提交。针对不同样本的 FP32 批次，通过厂商 DEBUG
+日志确认分派，再与原生 FP64 卷积参考比较两个样本；现有训练测试不会覆盖这条推理路径。
+同一补丁在 #7909 上两项通过；用 `-o pythonpath=` 让 pytest 实际加载已安装的
+#9823 对照版后，两项都因数值断言失败，分别有 `80/160` 个输出不匹配，最大误差约
+`11.63`，都在第二个样本。该选择避免 pytest.ini 把快照 `src` 再插回导入路径。
+见 [K1 回归记录](results/k1/conv2d_pr_7909_regression.json)。
+当前账号无权写入作者分支，测试补丁留在交付仓库，供 #7909 作者应用。
+
+**#7909 完整 PetVision：** 只替换 `conv2d`，其余运算保留原生。真实权重和测试图的
+FP32 前向共执行 53 次厂商卷积：隐式 GEMM 20 次、1×1 BMM 33 次，未走通用或原生
+卷积。Top-1 为 `Abyssinian`，37 类 logits 相对同机原生和 x86 的最大绝对误差分别为
+`3.81e-6`、`7.63e-6`。
+
+K1 上 8 线程、8 轮热态交替对照中，#7909 的中位耗时是原生的 **7.39 倍**，8 轮均
+更慢。首次厂商前向含编译和调优约 460 秒，未纳入热态计时。仅验证了单图卷积范围，
+这份结果不用于评价 #7909 的 K3 性能；K1 日常推理保留原生 PyTorch。
 
 按 [FlagGems 贡献指南](https://github.com/flagos-ai/FlagGems/blob/master/docs/content/zh-cn/contribution/overview.md)
 验收：回归测试调用公共 `flag_gems.conv2d`，以 `caplog` 校验厂商日志、以
@@ -310,6 +326,39 @@ python "$probes/bmm_stage_candidate.py"
 解出源码，在新目录中运行 `PYTHONPATH="$snapshot/src:$PYTHONPATH" python "$probes/k1_7909_snapshot_probe.py"`，
 其中 `snapshot` 是解压的源码目录。仅将 `patches/0001-triton-libdevice-hypot-compat.patch`
 应用到另一份副本，再换一个工作目录重复同一命令，以分别保留原样和兼容版的结果。
+
+### 在 K1 复测 #7909 回归与完整 PetVision
+
+从本仓库的 K1 副本根目录执行。只读取已部署的权重、测试图和 x86 参考；
+FlagGems 源码、调优数据库及编译缓存都留在本次临时目录。
+
+```bash
+repo="$PWD"
+work=$(mktemp -d)
+mkdir "$work/tmp"
+head=093841066b595183b959be7664de788cd450ad21
+curl -fsSL "https://github.com/spacemit-com/spine-FlagGems/archive/$head.tar.gz" \
+  -o "$work/spine.tar.gz"
+tar -xzf "$work/spine.tar.gz" -C "$work"
+snapshot="$work/spine-FlagGems-$head"
+patch -p1 -d "$snapshot" < "$repo/patches/0001-triton-libdevice-hypot-compat.patch"
+patch -p1 -d "$snapshot" < "$repo/patches/0004-tests-spacemit-conv2d-batched-inference.patch"
+. "$HOME/petvision-k1/app/scripts/k1_env.sh"
+export PYTHONPATH="$snapshot/src:$PETVISION_K1/app" PYTHONDONTWRITEBYTECODE=1
+export FLAGGEMS_CACHE_DIR="$work/flaggems-cache" TRITON_CACHE_DIR="$work/triton-cache"
+export TMPDIR="$work/tmp"
+unset FLAGGEMS_DB_URL
+(
+  cd "$snapshot"
+  python -m pytest tests/test_conv2d.py -k batched_inference_spacemit -q -p no:cacheprovider
+)
+python "$repo/scripts/k1_conv2d_model_ab.py" --flaggems-src "$snapshot/src" \
+  --threads 8 --warmup 2 --pairs 8 \
+  --weights "$PETVISION_K1/private/best_slim.pt" \
+  --image "$PETVISION_K1/private/Abyssinian_201.jpg" \
+  --x86-logits "$PETVISION_K1/private/x86_image_logits.json" \
+  --out "$work/conv2d_pr_7909_model.json"
+```
 
 ## 7. K1 部署（保留，供验收）
 

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "kind": "k1_conv2d_pr_7909_regression",
+  "generated_at": "2026-11-23T16:30:00+08:00",
+  "snapshot": {
+    "repository": "https://github.com/spacemit-com/spine-FlagGems",
+    "head": "093841066b595183b959be7664de788cd450ad21",
+    "archive": "https://github.com/spacemit-com/spine-FlagGems/archive/093841066b595183b959be7664de788cd450ad21.tar.gz",
+    "archive_sha256": "8c4d0a573bbf5845699dd963bf65f7a5947d08ca045fb929952d904445d098a9",
+    "import_patch": "patches/0001-triton-libdevice-hypot-compat.patch",
+    "import_patch_sha256": "6900487a51760b81dffdad39324fd3b13f994b0fa50b1d63b25d8a8faf43207f",
+    "regression_patch": "patches/0004-tests-spacemit-conv2d-batched-inference.patch",
+    "regression_patch_sha256": "07f72ffa742aa86031d4ebd9f2fae34e45118a908724469964d422dfb304be05"
+  },
+  "environment": {
+    "machine": "riscv64",
+    "os": "Bianbu 2.3 / Linux 6.6.63-cloud",
+    "python": "3.12.3",
+    "torch": "2.8.0+spacemit.0",
+    "torchvision": "0.23.0",
+    "triton": "3.6.0",
+    "pytest": "9.2.0",
+    "vendor": "spacemit",
+    "flag_gems_version": "0.0.0",
+    "snapshot_flag_gems_file": "/home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21/src/flag_gems/__init__.py",
+    "installed_flag_gems_file": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/__init__.py"
+  },
+  "isolation": {
+    "PYTHONPATH": "snapshot/src first, then $HOME/petvision-k1/app",
+    "TRITON_CACHE_DIR": "new scratch cache for each arm",
+    "FLAGGEMS_CACHE_DIR": "new scratch dir for each arm",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "scratch",
+    "pytest_cache": "-p no:cacheprovider",
+    "notes": "No pip install, no dependency change, no writes under $HOME/petvision-k1."
+  },
+  "green_7909": {
+    "command": "python -m pytest tests/test_conv2d.py -k batched_inference_spacemit -v --tb=short -rA -p no:cacheprovider",
+    "node_ids": [
+      "tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[False]",
+      "tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[True]"
+    ],
+    "cold_run": {"exit_code": 0, "result": "2 passed, 72 deselected, 2 warnings in 98.50s"},
+    "confirm_run": {"exit_code": 0, "result": "2 passed, 72 deselected, 2 warnings in 22.76s"},
+    "log": "results/k1/pytest_7909.log",
+    "assertions": [
+      "public flag_gems.conv2d reached _spacemit.ops.conv2d",
+      "vendor log prefix GEMS_SPACEMIT and message 'GEMS_SPACEMIT CONV2D'",
+      "whole batch (2 samples) matches FP64 CPU reference via gems_assert_close"
+    ]
+  },
+  "red_baseline_9823": {
+    "flag_gems": "installed deployment package (site-packages), not the snapshot",
+    "public_conv2d_module": "_spacemit.ops.conv2d",
+    "log_message": "GEMS_SPACEMIT CONV2D via im2col + bmm kernels",
+    "command": "PYTHONPATH=$HOME/petvision-k1/app python -m pytest tests/test_conv2d.py -k batched_inference_spacemit -v --tb=short -rA -p no:cacheprovider -o pythonpath=",
+    "pythonpath_note": "The snapshot pytest.ini sets 'pythonpath = src'; without '-o pythonpath=' pytest re-inserts the snapshot and the first red attempt was invalid. The recorded run disabled it.",
+    "exit_code": 1,
+    "result": "2 failed, 72 deselected, 2 warnings in 62.75s",
+    "failure": {
+      "kind": "numerical assertion in utils.gems_assert_close, not a loader or import failure",
+      "bias_false": {"mismatched_elements": "80 / 160 (50.0%)", "greatest_abs_diff": 11.632920265197754, "greatest_rel_diff": 1.0},
+      "bias_true": {"mismatched_elements": "80 / 160 (50.0%)", "greatest_abs_diff": 11.63292121887207, "greatest_rel_diff": 12.11503791809082},
+      "interpretation": "batch index 1 is wrong (zero or bias-only); batch index 0 is largely correct"
+    },
+    "log": "results/k1/pytest_9823_red2.log"
+  },
+  "conclusion": {
+    "7909_batched_inference": "PASS on K1 for both bias=False and bias=True at the pinned head",
+    "9823_batched_inference": "FAIL numerically on the same unittest, reproducing the batch>1 defect",
+    "community_guide_compliance": [
+      "public flag_gems.conv2d instead of use_gems for the formal regression",
+      "pytest.mark.conv2d operator marker",
+      "vendor marker checked through caplog",
+      "whole-batch comparison against a CPU FP64 reference"
+    ]
+  }
+}

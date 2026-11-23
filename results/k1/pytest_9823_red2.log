@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/bianbu/petvision-k1/venv/bin/python
+rootdir: /home/bianbu/k1work/dsf7909/spine-FlagGems-093841066b595183b959be7664de788cd450ad21
+configfile: pytest.ini
+collecting ... collected 74 items / 72 deselected / 2 selected
+
+tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[False] FAILED [ 50%]
+tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[True] FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_conv2d_batched_inference_spacemit[False] _________________
+tests/test_conv2d.py:182: in test_conv2d_batched_inference_spacemit
+    utils.gems_assert_close(res_out, ref_out, torch.float32)
+tests/accuracy_utils.py:356: in gems_assert_close
+    flag_gems.testing.assert_close(
+../../../petvision-k1/venv/lib/python3.12/site-packages/flag_gems/testing/__init__.py:92: in assert_close
+    torch.testing.assert_close(
+E   AssertionError: Tensor-likes are not close!
+E
+E   Mismatched elements: 80 / 160 (50.0%)
+E   Greatest absolute difference: 11.632920265197754 at index (1, 1, 1, 3) (up to 0.0001 allowed)
+E   Greatest relative difference: 1.0 at index (1, 0, 0, 0) (up to 1.3e-06 allowed)
+----------------------------- Captured stderr call -----------------------------
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+------------------------------ Captured log call -------------------------------
+DEBUG    _spacemit.ops.conv2d:conv2d.py:254 GEMS_SPACEMIT CONV2D via im2col + bmm kernels
+_________________ test_conv2d_batched_inference_spacemit[True] _________________
+tests/test_conv2d.py:182: in test_conv2d_batched_inference_spacemit
+    utils.gems_assert_close(res_out, ref_out, torch.float32)
+tests/accuracy_utils.py:356: in gems_assert_close
+    flag_gems.testing.assert_close(
+../../../petvision-k1/venv/lib/python3.12/site-packages/flag_gems/testing/__init__.py:92: in assert_close
+    torch.testing.assert_close(
+E   AssertionError: Tensor-likes are not close!
+E
+E   Mismatched elements: 80 / 160 (50.0%)
+E   Greatest absolute difference: 11.63292121887207 at index (1, 1, 1, 3) (up to 0.0001 allowed)
+E   Greatest relative difference: 12.11503791809082 at index (1, 2, 1, 1) (up to 1.3e-06 allowed)
+----------------------------- Captured stderr call -----------------------------
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+'+xsmtvdoti' is not a recognized feature for this target (ignoring feature)
+------------------------------ Captured log call -------------------------------
+DEBUG    _spacemit.ops.conv2d:conv2d.py:254 GEMS_SPACEMIT CONV2D via im2col + bmm kernels
+=============================== warnings summary ===============================
+../../../petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:46
+  /home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:46: UserWarning: [device_info] Failed to get device properties for device_id=0, fallback to None.
+    warnings.warn(
+
+../../../petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:65
+  /home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems/utils/device_info.py:65: UserWarning: [device_info] Failed to get device capability for device_id=0 using torch_device_fn, fallback to (0, 0).
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[False] - ...
+FAILED tests/test_conv2d.py::test_conv2d_batched_inference_spacemit[True] - A...
+=========== 2 failed, 72 deselected, 2 warnings in 62.75s (0:01:02) ============
