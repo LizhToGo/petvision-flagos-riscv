@@ -1,0 +1,5768 @@
+{
+ "schema": 1,
+ "kind": "k1_conv2d_shape_ab",
+ "generated_at": "2026-11-23T17:45:03+08:00",
+ "note": "",
+ "environment": {
+  "python": "3.12.3",
+  "python_executable": "/home/bianbu/petvision-k1/venv/bin/python",
+  "machine": "riscv64",
+  "platform": "Linux-6.6.63-cloud-riscv64-with-glibc2.39",
+  "cpu_model": "Spacemit(R) X60",
+  "cpu_count": 8,
+  "cpu_affinity": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "torch": "2.8.0+spacemit.0",
+  "torch_num_threads": 8,
+  "torch_num_interop_threads": 8,
+  "torch_mkldnn_available": true,
+  "torch_mkldnn_enabled": true,
+  "env": {
+   "PYTHONPATH": "/home/bianbu/k1conv.5ePY0n/snap/src:/home/bianbu/petvision-k1/app",
+   "GEMS_VENDOR": "spacemit",
+   "FLAGGEMS_VENDOR": null,
+   "TRITON_CACHE_DIR": "/home/bianbu/k1conv.5ePY0n/cache/triton",
+   "FLAGGEMS_CACHE_DIR": "/home/bianbu/k1conv.5ePY0n/cache/flaggems",
+   "FLAGGEMS_DB_URL": null,
+   "SPINE_TRITON_TARGET_ARCH": null,
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "TRITON_NUM_THREADS": null
+  },
+  "wheels": {
+   "torch": {
+    "distribution": "torch",
+    "version": "2.8.0+spacemit.0",
+    "dist_info": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/torch-2.8.0+spacemit.0.dist-info",
+    "requires_python": ">=3.9.0"
+   },
+   "torchvision": {
+    "distribution": "torchvision",
+    "version": "0.23.0",
+    "dist_info": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/torchvision-0.23.0.dist-info",
+    "requires_python": ">=3.9"
+   },
+   "triton": {
+    "distribution": "triton",
+    "version": "3.6.0+spacemit.b1",
+    "dist_info": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/triton-3.6.0+spacemit.b1.dist-info",
+    "requires_python": ">=3.10,<3.15"
+   },
+   "flag-gems": {
+    "distribution": "flag-gems",
+    "version": "0.0.0",
+    "dist_info": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/flag_gems-0.0.0.dist-info",
+    "requires_python": ">=3.10.0"
+   }
+  },
+  "sys_path_head": [
+   "/home/bianbu/k1conv.5ePY0n",
+   "/home/bianbu/k1conv.5ePY0n/snap/src",
+   "/home/bianbu/petvision-k1/app",
+   "/usr/lib/python312.zip",
+   "/usr/lib/python3.12",
+   "/usr/lib/python3.12/lib-dynload",
+   "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages",
+   "/home/bianbu"
+  ],
+  "loadavg_start": "2.85 2.91 2.93 1/440 2495314",
+  "rss_kb_start": 204264,
+  "torchvision": "0.23.0",
+  "triton": "3.6.0",
+  "triton_file": "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages/triton/__init__.py",
+  "triton_target": "unavailable: RuntimeError",
+  "flag_gems": {
+   "version": "0.0.0",
+   "vendor": "spacemit",
+   "device": "cpu",
+   "file": "/home/bianbu/k1conv.5ePY0n/snap/src/flag_gems/__init__.py"
+  },
+  "loadavg_end": "5.82 5.10 4.03 1/450 2500965",
+  "rss_kb_end": 597696,
+  "torch_num_threads_end": 8
+ },
+ "config": {
+  "pairs": 4,
+  "warmup": 2,
+  "threads_requested": 8,
+  "threads_actual": 8,
+  "dtype": "float32",
+  "device": "cpu",
+  "batch": 1,
+  "atol": 0.002,
+  "rtol": 0.002,
+  "tolerance_source": "prior PetVision Conv2d smoke (atol=rtol=2e-3)",
+  "require_vendor": "spacemit",
+  "timed_calls_per_sample": 1,
+  "alternating_order": true,
+  "instrumentation_during_timing": false,
+  "model_evidence_requested": true
+ },
+ "inputs": {
+  "weights": {
+   "name": "best_slim.pt",
+   "size_bytes": 94647883,
+   "mtime_ns_before": 1795361437110170367,
+   "read_only": true,
+   "mtime_ns_after": 1795361437110170367,
+   "unchanged": true
+  },
+  "image": {
+   "name": "Abyssinian_201.jpg",
+   "size_bytes": 46667,
+   "mtime_ns_before": 1795361339981384540,
+   "read_only": true,
+   "sha256": "af5e24d564321c9233c06c02497c08bf164a9a72acf8e8e287ac1bfc6f9cd321",
+   "shape": [
+    1,
+    3,
+    256,
+    256
+   ],
+   "dtype": "torch.float32",
+   "resize": [
+    256,
+    256
+   ],
+   "resample": "BILINEAR",
+   "color": "RGB",
+   "normalize": "imagenet",
+   "mtime_ns_after": 1795361339981384540,
+   "unchanged": true
+  }
+ },
+ "checks": {
+  "vendor_import_pinned": true,
+  "vendor_conv2d_not_generic": true,
+  "vendor_source_on_pythonpath": true,
+  "native_forward_ok": true,
+  "capture_53_module_calls": true,
+  "capture_53_unique_layers": true,
+  "capture_coverage_53": true,
+  "groups_match_capture_cases": true,
+  "layer_mapping_53": true,
+  "all_groups_benchmarked": true,
+  "all_groups_finite_native": true,
+  "all_groups_finite_vendor": true,
+  "all_groups_numerics_allclose": true,
+  "all_group_outputs_float32": true,
+  "group_routes_expected": true,
+  "evidence_coverage_exact": true,
+  "evidence_physical_launch_per_layer": true,
+  "evidence_hot_launches_53": true,
+  "evidence_hot_names_matched": true,
+  "evidence_group_routes_common": true,
+  "evidence_snapshot_matches_current": true,
+  "evidence_no_general_fallback": true,
+  "evidence_logical_calls_53": true,
+  "route_trace_matches_evidence": true,
+  "route_trace_no_general_fallback": true,
+  "weights_unchanged": true,
+  "image_unchanged": true
+ },
+ "vendor": {
+  "python_executable": "/home/bianbu/petvision-k1/venv/bin/python",
+  "sys_path_head": [
+   "/home/bianbu/k1conv.5ePY0n",
+   "/home/bianbu/k1conv.5ePY0n/snap/src",
+   "/home/bianbu/petvision-k1/app",
+   "/usr/lib/python312.zip",
+   "/usr/lib/python3.12",
+   "/usr/lib/python3.12/lib-dynload",
+   "/home/bianbu/petvision-k1/venv/lib/python3.12/site-packages",
+   "/home/bianbu",
+   "/home/bianbu/k1conv.5ePY0n/tmp/tmpbe7_jzbo",
+   "/home/bianbu/k1conv.5ePY0n/snap/src/flag_gems/runtime/backend"
+  ],
+  "flag_gems_file": "/home/bianbu/k1conv.5ePY0n/snap/src/flag_gems/__init__.py",
+  "flag_gems_version": "0.0.0",
+  "flag_gems_vendor": "spacemit",
+  "flag_gems_device": "cpu",
+  "inferred_src_root": "/home/bianbu/k1conv.5ePY0n/snap/src",
+  "src_root_sys_path_index": 1,
+  "src_root_on_pythonpath": true,
+  "expected_src": "/home/bianbu/k1conv.5ePY0n/snap/src",
+  "flag_gems_under_expected_src": true,
+  "vendor_under_expected_src": true,
+  "vendor_under_flag_gems_src": true,
+  "spacemit_file": "/home/bianbu/k1conv.5ePY0n/snap/src/flag_gems/runtime/backend/_spacemit/__init__.py",
+  "conv2d_module_file": "/home/bianbu/k1conv.5ePY0n/snap/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py",
+  "conv2d_module_sha256": "644e16bafb49908b8250c39da642751e923174206679d90be0e5465257b8b74f",
+  "conv2d_commit": null,
+  "flag_gems_git_head": null,
+  "public_fn_module": "_spacemit.ops.conv2d",
+  "public_fn_qualname": "conv2d",
+  "public_fn_is_module_fn": true,
+  "public_fn_source_file": "/home/bianbu/k1conv.5ePY0n/snap/src/flag_gems/runtime/backend/_spacemit/ops/conv2d.py",
+  "has_conv2d_kernel": true,
+  "has_bmm_kernel": true,
+  "has_general_conv2d": true,
+  "public_conv2d_pinned": true,
+  "public_conv2d_not_generic": true,
+  "require_vendor": "spacemit"
+ },
+ "model": {
+  "architecture": "resnet50",
+  "num_classes": 37,
+  "image_size": 256,
+  "conv2d_layers": 53,
+  "conv2d_layers_expected": 53,
+  "checkpoint_precision": "fp32",
+  "input_shape": [
+   1,
+   3,
+   256,
+   256
+  ],
+  "input_dtype": "torch.float32",
+  "input_contiguous": false
+ },
+ "capture": {
+  "mode": "one native PetVision forward with Conv2d forward_pre_hooks; geometry grouped; one real activation/weight cloned per group",
+  "module_calls": 53,
+  "unique_module_names": 53,
+  "distinct_cases": 23,
+  "covered_calls": 53,
+  "native_forward_finite": true,
+  "representatives_preserve_layout": true
+ },
+ "model_evidence": {
+  "provided": true,
+  "file_name": "conv2d_pr_7909_model.json",
+  "sha256": "8049ca42bc6864529448ff984362f8295f990b09e66ff9ab433cb049446eb57b",
+  "kind": "k1_conv2d_pr_7909_model_ab",
+  "phase": "instrumented_forward",
+  "layer_count": 53,
+  "coverage_exact": true,
+  "module_calls_total": 53,
+  "physical_launches_total": 53,
+  "physical_launch_per_layer": true,
+  "hot_path_launches": {
+   "conv2d_kernel": 20,
+   "bmm_kernel": 33,
+   "total": 53,
+   "name_matched": true
+  },
+  "logical_kernel_calls": {
+   "conv2d_kernel": 20,
+   "bmm_kernel": 33,
+   "total": 53
+  },
+  "general_conv2d_fallback_calls": 0,
+  "public_vendor_log_messages": 53,
+  "public_fn_module": "_spacemit.ops.conv2d",
+  "vendor_name": "spacemit",
+  "snapshot_commit": "093841066b595183b959be7664de788cd450ad21",
+  "snapshot_matches_current": null,
+  "layer_routes_source": "compiled_kernel_hot_launches",
+  "layer_details": {
+   "backbone.conv1": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer1.0.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer1.0.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer1.0.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer1.0.downsample.0": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer1.1.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer1.1.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer1.1.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer1.2.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer1.2.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer1.2.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer2.0.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer2.0.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer2.0.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer2.0.downsample.0": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer2.1.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer2.1.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer2.1.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer2.2.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer2.2.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer2.2.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer2.3.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer2.3.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer2.3.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.0.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.0.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer3.0.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.0.downsample.0": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer3.1.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.1.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer3.1.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.2.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.2.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer3.2.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.3.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.3.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer3.3.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.4.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.4.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer3.4.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.5.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer3.5.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer3.5.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer4.0.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer4.0.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer4.0.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer4.0.downsample.0": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer4.1.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer4.1.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer4.1.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer4.2.conv1": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   },
+   "backbone.layer4.2.conv2": {
+    "module_calls": 1,
+    "physical_route": "conv2d_kernel",
+    "physical_launches": 1,
+    "logical_route": "conv2d_kernel"
+   },
+   "backbone.layer4.2.conv3": {
+    "module_calls": 1,
+    "physical_route": "bmm_kernel",
+    "physical_launches": 1,
+    "logical_route": "bmm_kernel"
+   }
+  }
+ },
+ "estimate": {
+  "kind": "shape-level frequency-weighted conv-only estimate",
+  "is_estimate": true,
+  "is_end_to_end": false,
+  "method": "sum over distinct geometries of representative paired median milliseconds multiplied by the number of identical calls in the native PetVision forward",
+  "excludes": "setup and autotuning, non-Conv2d operators, model-forward overhead, and inter-layer effects; includes Conv2d allocation and launch costs",
+  "representative_note": "each geometry uses one real activation tensor and one real weight tensor captured from the model; layers sharing a geometry reuse that representative",
+  "totals": {
+   "groups": 23,
+   "groups_timed": 23,
+   "calls": 53,
+   "complete": true,
+   "native_ms": 2211.9235,
+   "vendor_ms": 14427.5553,
+   "vendor_minus_native_ms": 12215.6319
+  },
+  "by_route": {
+   "conv2d_kernel": {
+    "label": "implicit GEMM (conv2d_kernel)",
+    "groups": 11,
+    "calls": 20,
+    "native_ms": 867.5758,
+    "vendor_ms": 10543.7144,
+    "vendor_minus_native_ms": 9676.1389,
+    "share_of_estimated_conv_delta_pct": 79.21,
+    "share_of_calls_pct": 37.74
+   },
+   "bmm_kernel": {
+    "label": "1x1 BMM (bmm_kernel)",
+    "groups": 12,
+    "calls": 33,
+    "native_ms": 1344.3477,
+    "vendor_ms": 3883.8409,
+    "vendor_minus_native_ms": 2539.493,
+    "share_of_estimated_conv_delta_pct": 20.79,
+    "share_of_calls_pct": 62.26
+   }
+  },
+  "ranked_groups": [
+   {
+    "group": "g16",
+    "representative_layer": "backbone.layer3.1.conv2",
+    "count": 5,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 19.596,
+    "vendor_median_ms": 433.2626,
+    "vendor_minus_native_ms": 413.6666,
+    "weighted_native_ms": 97.98,
+    "weighted_vendor_ms": 2166.313,
+    "weighted_vendor_minus_native_ms": 2068.333,
+    "rank": 1
+   },
+   {
+    "group": "g00",
+    "representative_layer": "backbone.conv1",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 142.5964,
+    "vendor_median_ms": 1645.3168,
+    "vendor_minus_native_ms": 1502.7203,
+    "weighted_native_ms": 142.5964,
+    "weighted_vendor_ms": 1645.3168,
+    "weighted_vendor_minus_native_ms": 1502.7203,
+    "rank": 2
+   },
+   {
+    "group": "g10",
+    "representative_layer": "backbone.layer2.1.conv2",
+    "count": 3,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 45.228,
+    "vendor_median_ms": 504.1163,
+    "vendor_minus_native_ms": 458.8883,
+    "weighted_native_ms": 135.684,
+    "weighted_vendor_ms": 1512.3489,
+    "weighted_vendor_minus_native_ms": 1376.6649,
+    "rank": 3
+   },
+   {
+    "group": "g02",
+    "representative_layer": "backbone.layer1.0.conv2",
+    "count": 3,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 52.2125,
+    "vendor_median_ms": 507.6633,
+    "vendor_minus_native_ms": 455.4509,
+    "weighted_native_ms": 156.6375,
+    "weighted_vendor_ms": 1522.9899,
+    "weighted_vendor_minus_native_ms": 1366.3527,
+    "rank": 4
+   },
+   {
+    "group": "g22",
+    "representative_layer": "backbone.layer4.1.conv2",
+    "count": 2,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 36.8725,
+    "vendor_median_ms": 436.3552,
+    "vendor_minus_native_ms": 399.4827,
+    "weighted_native_ms": 73.745,
+    "weighted_vendor_ms": 872.7104,
+    "weighted_vendor_minus_native_ms": 798.9654,
+    "rank": 5
+   },
+   {
+    "group": "g12",
+    "representative_layer": "backbone.layer3.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 36.8628,
+    "vendor_median_ms": 546.6049,
+    "vendor_minus_native_ms": 509.7421,
+    "weighted_native_ms": 36.8628,
+    "weighted_vendor_ms": 546.6049,
+    "weighted_vendor_minus_native_ms": 509.7421,
+    "rank": 6
+   },
+   {
+    "group": "g06",
+    "representative_layer": "backbone.layer2.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 46.5297,
+    "vendor_median_ms": 529.271,
+    "vendor_minus_native_ms": 482.7413,
+    "weighted_native_ms": 46.5297,
+    "weighted_vendor_ms": 529.271,
+    "weighted_vendor_minus_native_ms": 482.7413,
+    "rank": 7
+   },
+   {
+    "group": "g13",
+    "representative_layer": "backbone.layer3.0.conv3",
+    "count": 6,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 27.5034,
+    "vendor_median_ms": 105.4317,
+    "vendor_minus_native_ms": 77.9283,
+    "weighted_native_ms": 165.0204,
+    "weighted_vendor_ms": 632.5902,
+    "weighted_vendor_minus_native_ms": 467.5698,
+    "rank": 8
+   },
+   {
+    "group": "g08",
+    "representative_layer": "backbone.layer2.0.downsample.0",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 44.5301,
+    "vendor_median_ms": 496.9526,
+    "vendor_minus_native_ms": 452.4226,
+    "weighted_native_ms": 44.5301,
+    "weighted_vendor_ms": 496.9526,
+    "weighted_vendor_minus_native_ms": 452.4226,
+    "rank": 9
+   },
+   {
+    "group": "g18",
+    "representative_layer": "backbone.layer4.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 33.7763,
+    "vendor_median_ms": 445.892,
+    "vendor_minus_native_ms": 412.1157,
+    "weighted_native_ms": 33.7763,
+    "weighted_vendor_ms": 445.892,
+    "weighted_vendor_minus_native_ms": 412.1157,
+    "rank": 10
+   },
+   {
+    "group": "g14",
+    "representative_layer": "backbone.layer3.0.downsample.0",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 53.9766,
+    "vendor_median_ms": 452.7277,
+    "vendor_minus_native_ms": 398.7511,
+    "weighted_native_ms": 53.9766,
+    "weighted_vendor_ms": 452.7277,
+    "weighted_vendor_minus_native_ms": 398.7511,
+    "rank": 11
+   },
+   {
+    "group": "g15",
+    "representative_layer": "backbone.layer3.1.conv1",
+    "count": 5,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 27.1767,
+    "vendor_median_ms": 106.0092,
+    "vendor_minus_native_ms": 78.8324,
+    "weighted_native_ms": 135.8835,
+    "weighted_vendor_ms": 530.046,
+    "weighted_vendor_minus_native_ms": 394.162,
+    "rank": 12
+   },
+   {
+    "group": "g20",
+    "representative_layer": "backbone.layer4.0.downsample.0",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 45.2574,
+    "vendor_median_ms": 352.5872,
+    "vendor_minus_native_ms": 307.3298,
+    "weighted_native_ms": 45.2574,
+    "weighted_vendor_ms": 352.5872,
+    "weighted_vendor_minus_native_ms": 307.3298,
+    "rank": 13
+   },
+   {
+    "group": "g19",
+    "representative_layer": "backbone.layer4.0.conv3",
+    "count": 3,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 16.3215,
+    "vendor_median_ms": 105.094,
+    "vendor_minus_native_ms": 88.7725,
+    "weighted_native_ms": 48.9645,
+    "weighted_vendor_ms": 315.282,
+    "weighted_vendor_minus_native_ms": 266.3175,
+    "rank": 14
+   },
+   {
+    "group": "g09",
+    "representative_layer": "backbone.layer2.1.conv1",
+    "count": 3,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 25.6704,
+    "vendor_median_ms": 111.9038,
+    "vendor_minus_native_ms": 86.2335,
+    "weighted_native_ms": 77.0112,
+    "weighted_vendor_ms": 335.7114,
+    "weighted_vendor_minus_native_ms": 258.7005,
+    "rank": 15
+   },
+   {
+    "group": "g03",
+    "representative_layer": "backbone.layer1.0.conv3",
+    "count": 4,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 99.1176,
+    "vendor_median_ms": 160.5054,
+    "vendor_minus_native_ms": 61.3878,
+    "weighted_native_ms": 396.4704,
+    "weighted_vendor_ms": 642.0216,
+    "weighted_vendor_minus_native_ms": 245.5512,
+    "rank": 16
+   },
+   {
+    "group": "g21",
+    "representative_layer": "backbone.layer4.1.conv1",
+    "count": 2,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 14.94,
+    "vendor_median_ms": 106.7917,
+    "vendor_minus_native_ms": 91.8517,
+    "weighted_native_ms": 29.88,
+    "weighted_vendor_ms": 213.5834,
+    "weighted_vendor_minus_native_ms": 183.7034,
+    "rank": 17
+   },
+   {
+    "group": "g07",
+    "representative_layer": "backbone.layer2.0.conv3",
+    "count": 4,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 63.5,
+    "vendor_median_ms": 108.6948,
+    "vendor_minus_native_ms": 45.1948,
+    "weighted_native_ms": 254.0,
+    "weighted_vendor_ms": 434.7792,
+    "weighted_vendor_minus_native_ms": 180.7792,
+    "rank": 18
+   },
+   {
+    "group": "g04",
+    "representative_layer": "backbone.layer1.1.conv1",
+    "count": 2,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 30.906,
+    "vendor_median_ms": 110.2537,
+    "vendor_minus_native_ms": 79.3477,
+    "weighted_native_ms": 61.812,
+    "weighted_vendor_ms": 220.5074,
+    "weighted_vendor_minus_native_ms": 158.6954,
+    "rank": 19
+   },
+   {
+    "group": "g11",
+    "representative_layer": "backbone.layer3.0.conv1",
+    "count": 1,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 46.6156,
+    "vendor_median_ms": 170.4341,
+    "vendor_minus_native_ms": 123.8185,
+    "weighted_native_ms": 46.6156,
+    "weighted_vendor_ms": 170.4341,
+    "weighted_vendor_minus_native_ms": 123.8185,
+    "rank": 20
+   },
+   {
+    "group": "g17",
+    "representative_layer": "backbone.layer4.0.conv1",
+    "count": 1,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 41.7968,
+    "vendor_median_ms": 161.0453,
+    "vendor_minus_native_ms": 119.2485,
+    "weighted_native_ms": 41.7968,
+    "weighted_vendor_ms": 161.0453,
+    "weighted_vendor_minus_native_ms": 119.2485,
+    "rank": 21
+   },
+   {
+    "group": "g05",
+    "representative_layer": "backbone.layer2.0.conv1",
+    "count": 1,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 67.8406,
+    "vendor_median_ms": 170.3435,
+    "vendor_minus_native_ms": 102.5029,
+    "weighted_native_ms": 67.8406,
+    "weighted_vendor_ms": 170.3435,
+    "weighted_vendor_minus_native_ms": 102.5029,
+    "rank": 22
+   },
+   {
+    "group": "g01",
+    "representative_layer": "backbone.layer1.0.conv1",
+    "count": 1,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 19.0527,
+    "vendor_median_ms": 57.4968,
+    "vendor_minus_native_ms": 38.4441,
+    "weighted_native_ms": 19.0527,
+    "weighted_vendor_ms": 57.4968,
+    "weighted_vendor_minus_native_ms": 38.4441,
+    "rank": 23
+   }
+  ],
+  "top_shapes": [
+   {
+    "group": "g16",
+    "representative_layer": "backbone.layer3.1.conv2",
+    "count": 5,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 19.596,
+    "vendor_median_ms": 433.2626,
+    "vendor_minus_native_ms": 413.6666,
+    "weighted_native_ms": 97.98,
+    "weighted_vendor_ms": 2166.313,
+    "weighted_vendor_minus_native_ms": 2068.333,
+    "rank": 1
+   },
+   {
+    "group": "g00",
+    "representative_layer": "backbone.conv1",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 142.5964,
+    "vendor_median_ms": 1645.3168,
+    "vendor_minus_native_ms": 1502.7203,
+    "weighted_native_ms": 142.5964,
+    "weighted_vendor_ms": 1645.3168,
+    "weighted_vendor_minus_native_ms": 1502.7203,
+    "rank": 2
+   },
+   {
+    "group": "g10",
+    "representative_layer": "backbone.layer2.1.conv2",
+    "count": 3,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 45.228,
+    "vendor_median_ms": 504.1163,
+    "vendor_minus_native_ms": 458.8883,
+    "weighted_native_ms": 135.684,
+    "weighted_vendor_ms": 1512.3489,
+    "weighted_vendor_minus_native_ms": 1376.6649,
+    "rank": 3
+   },
+   {
+    "group": "g02",
+    "representative_layer": "backbone.layer1.0.conv2",
+    "count": 3,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 52.2125,
+    "vendor_median_ms": 507.6633,
+    "vendor_minus_native_ms": 455.4509,
+    "weighted_native_ms": 156.6375,
+    "weighted_vendor_ms": 1522.9899,
+    "weighted_vendor_minus_native_ms": 1366.3527,
+    "rank": 4
+   },
+   {
+    "group": "g22",
+    "representative_layer": "backbone.layer4.1.conv2",
+    "count": 2,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 36.8725,
+    "vendor_median_ms": 436.3552,
+    "vendor_minus_native_ms": 399.4827,
+    "weighted_native_ms": 73.745,
+    "weighted_vendor_ms": 872.7104,
+    "weighted_vendor_minus_native_ms": 798.9654,
+    "rank": 5
+   },
+   {
+    "group": "g12",
+    "representative_layer": "backbone.layer3.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 36.8628,
+    "vendor_median_ms": 546.6049,
+    "vendor_minus_native_ms": 509.7421,
+    "weighted_native_ms": 36.8628,
+    "weighted_vendor_ms": 546.6049,
+    "weighted_vendor_minus_native_ms": 509.7421,
+    "rank": 6
+   },
+   {
+    "group": "g06",
+    "representative_layer": "backbone.layer2.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 46.5297,
+    "vendor_median_ms": 529.271,
+    "vendor_minus_native_ms": 482.7413,
+    "weighted_native_ms": 46.5297,
+    "weighted_vendor_ms": 529.271,
+    "weighted_vendor_minus_native_ms": 482.7413,
+    "rank": 7
+   },
+   {
+    "group": "g13",
+    "representative_layer": "backbone.layer3.0.conv3",
+    "count": 6,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 27.5034,
+    "vendor_median_ms": 105.4317,
+    "vendor_minus_native_ms": 77.9283,
+    "weighted_native_ms": 165.0204,
+    "weighted_vendor_ms": 632.5902,
+    "weighted_vendor_minus_native_ms": 467.5698,
+    "rank": 8
+   },
+   {
+    "group": "g08",
+    "representative_layer": "backbone.layer2.0.downsample.0",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 44.5301,
+    "vendor_median_ms": 496.9526,
+    "vendor_minus_native_ms": 452.4226,
+    "weighted_native_ms": 44.5301,
+    "weighted_vendor_ms": 496.9526,
+    "weighted_vendor_minus_native_ms": 452.4226,
+    "rank": 9
+   },
+   {
+    "group": "g18",
+    "representative_layer": "backbone.layer4.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 33.7763,
+    "vendor_median_ms": 445.892,
+    "vendor_minus_native_ms": 412.1157,
+    "weighted_native_ms": 33.7763,
+    "weighted_vendor_ms": 445.892,
+    "weighted_vendor_minus_native_ms": 412.1157,
+    "rank": 10
+   }
+  ]
+ },
+ "layer_mapping": {
+  "backbone.conv1": {
+   "group": "g00",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.0.conv1": {
+   "group": "g01",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.0.conv2": {
+   "group": "g02",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.1.conv2": {
+   "group": "g02",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.2.conv2": {
+   "group": "g02",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.0.conv3": {
+   "group": "g03",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.0.downsample.0": {
+   "group": "g03",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.1.conv3": {
+   "group": "g03",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.2.conv3": {
+   "group": "g03",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.1.conv1": {
+   "group": "g04",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer1.2.conv1": {
+   "group": "g04",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.0.conv1": {
+   "group": "g05",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.0.conv2": {
+   "group": "g06",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.0.conv3": {
+   "group": "g07",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.1.conv3": {
+   "group": "g07",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.2.conv3": {
+   "group": "g07",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.3.conv3": {
+   "group": "g07",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.0.downsample.0": {
+   "group": "g08",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.1.conv1": {
+   "group": "g09",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.2.conv1": {
+   "group": "g09",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.3.conv1": {
+   "group": "g09",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.1.conv2": {
+   "group": "g10",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.2.conv2": {
+   "group": "g10",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer2.3.conv2": {
+   "group": "g10",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.0.conv1": {
+   "group": "g11",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.0.conv2": {
+   "group": "g12",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.0.conv3": {
+   "group": "g13",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.1.conv3": {
+   "group": "g13",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.2.conv3": {
+   "group": "g13",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.3.conv3": {
+   "group": "g13",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.4.conv3": {
+   "group": "g13",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.5.conv3": {
+   "group": "g13",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.0.downsample.0": {
+   "group": "g14",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.1.conv1": {
+   "group": "g15",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.2.conv1": {
+   "group": "g15",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.3.conv1": {
+   "group": "g15",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.4.conv1": {
+   "group": "g15",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.5.conv1": {
+   "group": "g15",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.1.conv2": {
+   "group": "g16",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.2.conv2": {
+   "group": "g16",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.3.conv2": {
+   "group": "g16",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.4.conv2": {
+   "group": "g16",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer3.5.conv2": {
+   "group": "g16",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.0.conv1": {
+   "group": "g17",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.0.conv2": {
+   "group": "g18",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.0.conv3": {
+   "group": "g19",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.1.conv3": {
+   "group": "g19",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.2.conv3": {
+   "group": "g19",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.0.downsample.0": {
+   "group": "g20",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.1.conv1": {
+   "group": "g21",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.2.conv1": {
+   "group": "g21",
+   "route": "bmm_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.1.conv2": {
+   "group": "g22",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  },
+  "backbone.layer4.2.conv2": {
+   "group": "g22",
+   "route": "conv2d_kernel",
+   "route_source": "model_evidence"
+  }
+ },
+ "groups": [
+  {
+   "group": "g00",
+   "geometry": {
+    "input_shape": [
+     1,
+     3,
+     256,
+     256
+    ],
+    "input_stride": [
+     3,
+     1,
+     768,
+     3
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": false,
+    "weight_shape": [
+     64,
+     3,
+     7,
+     7
+    ],
+    "weight_stride": [
+     147,
+     49,
+     7,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     2,
+     2
+    ],
+    "conv_padding": [
+     3,
+     3
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.conv1",
+   "count": 1,
+   "layer_names": [
+    "backbone.conv1"
+   ],
+   "matrix": {
+    "M": 16384,
+    "K": 147,
+    "OC": 64,
+    "output_spatial": [
+     128,
+     128
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      64,
+      128,
+      128
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 101866.82,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 152.8609,
+      "vendor_ms": 1668.4614
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 152.7404,
+      "vendor_ms": 1598.8117
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 132.4525,
+      "vendor_ms": 1662.4326
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 131.9203,
+      "vendor_ms": 1628.201
+     }
+    ],
+    "native_ms": [
+     152.8609,
+     152.7404,
+     132.4525,
+     131.9203
+    ],
+    "vendor_ms": [
+     1668.4614,
+     1598.8117,
+     1662.4326,
+     1628.201
+    ],
+    "native_median_ms": 142.5964,
+    "vendor_median_ms": 1645.3168,
+    "vendor_minus_native_ms": 1502.7203,
+    "vendor_over_native_ratio": 11.5383,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 2.09808349609375e-05,
+     "mean_abs_err": 5.743313522543758e-07,
+     "native_abs_max": 29.824260711669922,
+     "max_abs_over_native_abs_max": 7.03482147094024e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      64,
+      128,
+      128
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 2.09808349609375e-05,
+    "mean_abs_err": 5.743313522543758e-07,
+    "native_abs_max": 29.824260711669922,
+    "max_abs_over_native_abs_max": 7.03482147094024e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     64,
+     128,
+     128
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g00",
+    "representative_layer": "backbone.conv1",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 142.5964,
+    "vendor_median_ms": 1645.3168,
+    "vendor_minus_native_ms": 1502.7203,
+    "weighted_native_ms": 142.5964,
+    "weighted_vendor_ms": 1645.3168,
+    "weighted_vendor_minus_native_ms": 1502.7203,
+    "rank": 2
+   }
+  },
+  {
+   "group": "g01",
+   "geometry": {
+    "input_shape": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "input_stride": [
+     262144,
+     4096,
+     64,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     64,
+     64,
+     1,
+     1
+    ],
+    "weight_stride": [
+     64,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer1.0.conv1",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer1.0.conv1"
+   ],
+   "matrix": {
+    "M": 4096,
+    "K": 64,
+    "OC": 64,
+    "output_spatial": [
+     64,
+     64
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      64,
+      64,
+      64
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 41077.304,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 18.8184,
+      "vendor_ms": 57.4861
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 19.1583,
+      "vendor_ms": 54.6909
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 18.9472,
+      "vendor_ms": 57.8866
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 19.2045,
+      "vendor_ms": 57.5075
+     }
+    ],
+    "native_ms": [
+     18.8184,
+     19.1583,
+     18.9472,
+     19.2045
+    ],
+    "vendor_ms": [
+     57.4861,
+     54.6909,
+     57.8866,
+     57.5075
+    ],
+    "native_median_ms": 19.0527,
+    "vendor_median_ms": 57.4968,
+    "vendor_minus_native_ms": 38.4441,
+    "vendor_over_native_ratio": 3.0178,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 0.0,
+     "mean_abs_err": 0.0,
+     "native_abs_max": 111.21451568603516,
+     "max_abs_over_native_abs_max": 0.0,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      64,
+      64,
+      64
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "native_abs_max": 111.21451568603516,
+    "max_abs_over_native_abs_max": 0.0,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g01",
+    "representative_layer": "backbone.layer1.0.conv1",
+    "count": 1,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 19.0527,
+    "vendor_median_ms": 57.4968,
+    "vendor_minus_native_ms": 38.4441,
+    "weighted_native_ms": 19.0527,
+    "weighted_vendor_ms": 57.4968,
+    "weighted_vendor_minus_native_ms": 38.4441,
+    "rank": 23
+   }
+  },
+  {
+   "group": "g02",
+   "geometry": {
+    "input_shape": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "input_stride": [
+     262144,
+     4096,
+     64,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     64,
+     64,
+     3,
+     3
+    ],
+    "weight_stride": [
+     576,
+     9,
+     3,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     1,
+     1
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer1.0.conv2",
+   "count": 3,
+   "layer_names": [
+    "backbone.layer1.0.conv2",
+    "backbone.layer1.1.conv2",
+    "backbone.layer1.2.conv2"
+   ],
+   "matrix": {
+    "M": 4096,
+    "K": 576,
+    "OC": 64,
+    "output_spatial": [
+     64,
+     64
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      64,
+      64,
+      64
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 39185.553,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 51.7267,
+      "vendor_ms": 544.9396
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 77.4486,
+      "vendor_ms": 451.406
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 52.6982,
+      "vendor_ms": 555.3536
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 45.3945,
+      "vendor_ms": 470.3871
+     }
+    ],
+    "native_ms": [
+     51.7267,
+     77.4486,
+     52.6982,
+     45.3945
+    ],
+    "vendor_ms": [
+     544.9396,
+     451.406,
+     555.3536,
+     470.3871
+    ],
+    "native_median_ms": 52.2125,
+    "vendor_median_ms": 507.6633,
+    "vendor_minus_native_ms": 455.4509,
+    "vendor_over_native_ratio": 9.723,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 2.288818359375e-05,
+     "mean_abs_err": 1.0983027323163697e-06,
+     "native_abs_max": 37.475120544433594,
+     "max_abs_over_native_abs_max": 6.10756770391489e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      64,
+      64,
+      64
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 2.288818359375e-05,
+    "mean_abs_err": 1.0983027323163697e-06,
+    "native_abs_max": 37.475120544433594,
+    "max_abs_over_native_abs_max": 6.10756770391489e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g02",
+    "representative_layer": "backbone.layer1.0.conv2",
+    "count": 3,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 52.2125,
+    "vendor_median_ms": 507.6633,
+    "vendor_minus_native_ms": 455.4509,
+    "weighted_native_ms": 156.6375,
+    "weighted_vendor_ms": 1522.9899,
+    "weighted_vendor_minus_native_ms": 1366.3527,
+    "rank": 4
+   }
+  },
+  {
+   "group": "g03",
+   "geometry": {
+    "input_shape": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "input_stride": [
+     262144,
+     4096,
+     64,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     256,
+     64,
+     1,
+     1
+    ],
+    "weight_stride": [
+     64,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer1.0.conv3",
+   "count": 4,
+   "layer_names": [
+    "backbone.layer1.0.conv3",
+    "backbone.layer1.0.downsample.0",
+    "backbone.layer1.1.conv3",
+    "backbone.layer1.2.conv3"
+   ],
+   "matrix": {
+    "M": 4096,
+    "K": 64,
+    "OC": 256,
+    "output_spatial": [
+     64,
+     64
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      256,
+      64,
+      64
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 540.693,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 67.9273,
+      "vendor_ms": 210.837
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 129.7611,
+      "vendor_ms": 112.1735
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 69.4719,
+      "vendor_ms": 208.8374
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 128.7633,
+      "vendor_ms": 111.7794
+     }
+    ],
+    "native_ms": [
+     67.9273,
+     129.7611,
+     69.4719,
+     128.7633
+    ],
+    "vendor_ms": [
+     210.837,
+     112.1735,
+     208.8374,
+     111.7794
+    ],
+    "native_median_ms": 99.1176,
+    "vendor_median_ms": 160.5054,
+    "vendor_minus_native_ms": 61.3878,
+    "vendor_over_native_ratio": 1.6193,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 0.0,
+     "mean_abs_err": 0.0,
+     "native_abs_max": 17.9748592376709,
+     "max_abs_over_native_abs_max": 0.0,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      256,
+      64,
+      64
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "native_abs_max": 17.9748592376709,
+    "max_abs_over_native_abs_max": 0.0,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g03",
+    "representative_layer": "backbone.layer1.0.conv3",
+    "count": 4,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 99.1176,
+    "vendor_median_ms": 160.5054,
+    "vendor_minus_native_ms": 61.3878,
+    "weighted_native_ms": 396.4704,
+    "weighted_vendor_ms": 642.0216,
+    "weighted_vendor_minus_native_ms": 245.5512,
+    "rank": 16
+   }
+  },
+  {
+   "group": "g04",
+   "geometry": {
+    "input_shape": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "input_stride": [
+     1048576,
+     4096,
+     64,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     64,
+     256,
+     1,
+     1
+    ],
+    "weight_stride": [
+     256,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer1.1.conv1",
+   "count": 2,
+   "layer_names": [
+    "backbone.layer1.1.conv1",
+    "backbone.layer1.2.conv1"
+   ],
+   "matrix": {
+    "M": 4096,
+    "K": 256,
+    "OC": 64,
+    "output_spatial": [
+     64,
+     64
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      64,
+      64,
+      64
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 376.333,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 33.815,
+      "vendor_ms": 120.1275
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 27.997,
+      "vendor_ms": 100.3799
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 27.598,
+      "vendor_ms": 121.9709
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 58.2746,
+      "vendor_ms": 98.0199
+     }
+    ],
+    "native_ms": [
+     33.815,
+     27.997,
+     27.598,
+     58.2746
+    ],
+    "vendor_ms": [
+     120.1275,
+     100.3799,
+     121.9709,
+     98.0199
+    ],
+    "native_median_ms": 30.906,
+    "vendor_median_ms": 110.2537,
+    "vendor_minus_native_ms": 79.3477,
+    "vendor_over_native_ratio": 3.5674,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 7.62939453125e-06,
+     "mean_abs_err": 3.1142053558141924e-07,
+     "native_abs_max": 23.5046329498291,
+     "max_abs_over_native_abs_max": 3.245910943402106e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      64,
+      64,
+      64
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 7.62939453125e-06,
+    "mean_abs_err": 3.1142053558141924e-07,
+    "native_abs_max": 23.5046329498291,
+    "max_abs_over_native_abs_max": 3.245910943402106e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     64,
+     64,
+     64
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g04",
+    "representative_layer": "backbone.layer1.1.conv1",
+    "count": 2,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 30.906,
+    "vendor_median_ms": 110.2537,
+    "vendor_minus_native_ms": 79.3477,
+    "weighted_native_ms": 61.812,
+    "weighted_vendor_ms": 220.5074,
+    "weighted_vendor_minus_native_ms": 158.6954,
+    "rank": 19
+   }
+  },
+  {
+   "group": "g05",
+   "geometry": {
+    "input_shape": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "input_stride": [
+     1048576,
+     4096,
+     64,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     128,
+     256,
+     1,
+     1
+    ],
+    "weight_stride": [
+     256,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer2.0.conv1",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer2.0.conv1"
+   ],
+   "matrix": {
+    "M": 4096,
+    "K": 256,
+    "OC": 128,
+    "output_spatial": [
+     64,
+     64
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      128,
+      64,
+      64
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 490.629,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 53.2743,
+      "vendor_ms": 219.1259
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 82.2682,
+      "vendor_ms": 121.3925
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 53.413,
+      "vendor_ms": 221.5877
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 133.2127,
+      "vendor_ms": 121.5611
+     }
+    ],
+    "native_ms": [
+     53.2743,
+     82.2682,
+     53.413,
+     133.2127
+    ],
+    "vendor_ms": [
+     219.1259,
+     121.3925,
+     221.5877,
+     121.5611
+    ],
+    "native_median_ms": 67.8406,
+    "vendor_median_ms": 170.3435,
+    "vendor_minus_native_ms": 102.5029,
+    "vendor_over_native_ratio": 2.5109,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 1.1444091796875e-05,
+     "mean_abs_err": 4.5436775053531164e-07,
+     "native_abs_max": 25.740602493286133,
+     "max_abs_over_native_abs_max": 4.4459300437353547e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      128,
+      64,
+      64
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 1.1444091796875e-05,
+    "mean_abs_err": 4.5436775053531164e-07,
+    "native_abs_max": 25.740602493286133,
+    "max_abs_over_native_abs_max": 4.4459300437353547e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     128,
+     64,
+     64
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g05",
+    "representative_layer": "backbone.layer2.0.conv1",
+    "count": 1,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 67.8406,
+    "vendor_median_ms": 170.3435,
+    "vendor_minus_native_ms": 102.5029,
+    "weighted_native_ms": 67.8406,
+    "weighted_vendor_ms": 170.3435,
+    "weighted_vendor_minus_native_ms": 102.5029,
+    "rank": 22
+   }
+  },
+  {
+   "group": "g06",
+   "geometry": {
+    "input_shape": [
+     1,
+     128,
+     64,
+     64
+    ],
+    "input_stride": [
+     524288,
+     4096,
+     64,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     128,
+     128,
+     3,
+     3
+    ],
+    "weight_stride": [
+     1152,
+     9,
+     3,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     2,
+     2
+    ],
+    "conv_padding": [
+     1,
+     1
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer2.0.conv2",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer2.0.conv2"
+   ],
+   "matrix": {
+    "M": 1024,
+    "K": 1152,
+    "OC": 128,
+    "output_spatial": [
+     32,
+     32
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      128,
+      32,
+      32
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 28842.468,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 52.7465,
+      "vendor_ms": 583.5929
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 46.9621,
+      "vendor_ms": 480.4711
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 44.9518,
+      "vendor_ms": 578.0708
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 46.0973,
+      "vendor_ms": 473.8674
+     }
+    ],
+    "native_ms": [
+     52.7465,
+     46.9621,
+     44.9518,
+     46.0973
+    ],
+    "vendor_ms": [
+     583.5929,
+     480.4711,
+     578.0708,
+     473.8674
+    ],
+    "native_median_ms": 46.5297,
+    "vendor_median_ms": 529.271,
+    "vendor_minus_native_ms": 482.7413,
+    "vendor_over_native_ratio": 11.3749,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 7.62939453125e-06,
+     "mean_abs_err": 5.68412190204981e-07,
+     "native_abs_max": 32.470455169677734,
+     "max_abs_over_native_abs_max": 2.3496420026703682e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      128,
+      32,
+      32
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 7.62939453125e-06,
+    "mean_abs_err": 5.68412190204981e-07,
+    "native_abs_max": 32.470455169677734,
+    "max_abs_over_native_abs_max": 2.3496420026703682e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g06",
+    "representative_layer": "backbone.layer2.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 46.5297,
+    "vendor_median_ms": 529.271,
+    "vendor_minus_native_ms": 482.7413,
+    "weighted_native_ms": 46.5297,
+    "weighted_vendor_ms": 529.271,
+    "weighted_vendor_minus_native_ms": 482.7413,
+    "rank": 7
+   }
+  },
+  {
+   "group": "g07",
+   "geometry": {
+    "input_shape": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "input_stride": [
+     131072,
+     1024,
+     32,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     512,
+     128,
+     1,
+     1
+    ],
+    "weight_stride": [
+     128,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer2.0.conv3",
+   "count": 4,
+   "layer_names": [
+    "backbone.layer2.0.conv3",
+    "backbone.layer2.1.conv3",
+    "backbone.layer2.2.conv3",
+    "backbone.layer2.3.conv3"
+   ],
+   "matrix": {
+    "M": 1024,
+    "K": 128,
+    "OC": 512,
+    "output_spatial": [
+     32,
+     32
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      512,
+      32,
+      32
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 352.992,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 70.2755,
+      "vendor_ms": 123.0842
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 70.2406,
+      "vendor_ms": 84.5508
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 56.7593,
+      "vendor_ms": 116.0349
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 38.9627,
+      "vendor_ms": 101.3547
+     }
+    ],
+    "native_ms": [
+     70.2755,
+     70.2406,
+     56.7593,
+     38.9627
+    ],
+    "vendor_ms": [
+     123.0842,
+     84.5508,
+     116.0349,
+     101.3547
+    ],
+    "native_median_ms": 63.5,
+    "vendor_median_ms": 108.6948,
+    "vendor_minus_native_ms": 45.1948,
+    "vendor_over_native_ratio": 1.7117,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 0.0,
+     "mean_abs_err": 0.0,
+     "native_abs_max": 14.591166496276855,
+     "max_abs_over_native_abs_max": 0.0,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      512,
+      32,
+      32
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "native_abs_max": 14.591166496276855,
+    "max_abs_over_native_abs_max": 0.0,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g07",
+    "representative_layer": "backbone.layer2.0.conv3",
+    "count": 4,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 63.5,
+    "vendor_median_ms": 108.6948,
+    "vendor_minus_native_ms": 45.1948,
+    "weighted_native_ms": 254.0,
+    "weighted_vendor_ms": 434.7792,
+    "weighted_vendor_minus_native_ms": 180.7792,
+    "rank": 18
+   }
+  },
+  {
+   "group": "g08",
+   "geometry": {
+    "input_shape": [
+     1,
+     256,
+     64,
+     64
+    ],
+    "input_stride": [
+     1048576,
+     4096,
+     64,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     512,
+     256,
+     1,
+     1
+    ],
+    "weight_stride": [
+     256,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     2,
+     2
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer2.0.downsample.0",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer2.0.downsample.0"
+   ],
+   "matrix": {
+    "M": 1024,
+    "K": 256,
+    "OC": 512,
+    "output_spatial": [
+     32,
+     32
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      512,
+      32,
+      32
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 40131.727,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 45.1837,
+      "vendor_ms": 532.0672
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 43.5026,
+      "vendor_ms": 485.7981
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 43.8765,
+      "vendor_ms": 507.0953
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 47.2429,
+      "vendor_ms": 486.81
+     }
+    ],
+    "native_ms": [
+     45.1837,
+     43.5026,
+     43.8765,
+     47.2429
+    ],
+    "vendor_ms": [
+     532.0672,
+     485.7981,
+     507.0953,
+     486.81
+    ],
+    "native_median_ms": 44.5301,
+    "vendor_median_ms": 496.9526,
+    "vendor_minus_native_ms": 452.4226,
+    "vendor_over_native_ratio": 11.1599,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 7.62939453125e-06,
+     "mean_abs_err": 2.259253335523681e-07,
+     "native_abs_max": 15.940680503845215,
+     "max_abs_over_native_abs_max": 4.786115956222594e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      512,
+      32,
+      32
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 7.62939453125e-06,
+    "mean_abs_err": 2.259253335523681e-07,
+    "native_abs_max": 15.940680503845215,
+    "max_abs_over_native_abs_max": 4.786115956222594e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g08",
+    "representative_layer": "backbone.layer2.0.downsample.0",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 44.5301,
+    "vendor_median_ms": 496.9526,
+    "vendor_minus_native_ms": 452.4226,
+    "weighted_native_ms": 44.5301,
+    "weighted_vendor_ms": 496.9526,
+    "weighted_vendor_minus_native_ms": 452.4226,
+    "rank": 9
+   }
+  },
+  {
+   "group": "g09",
+   "geometry": {
+    "input_shape": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "input_stride": [
+     524288,
+     1024,
+     32,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     128,
+     512,
+     1,
+     1
+    ],
+    "weight_stride": [
+     512,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer2.1.conv1",
+   "count": 3,
+   "layer_names": [
+    "backbone.layer2.1.conv1",
+    "backbone.layer2.2.conv1",
+    "backbone.layer2.3.conv1"
+   ],
+   "matrix": {
+    "M": 1024,
+    "K": 512,
+    "OC": 128,
+    "output_spatial": [
+     32,
+     32
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      128,
+      32,
+      32
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 283.864,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 22.9251,
+      "vendor_ms": 122.8259
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 57.3548,
+      "vendor_ms": 97.659
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 23.5064,
+      "vendor_ms": 124.7423
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 27.8344,
+      "vendor_ms": 100.9818
+     }
+    ],
+    "native_ms": [
+     22.9251,
+     57.3548,
+     23.5064,
+     27.8344
+    ],
+    "vendor_ms": [
+     122.8259,
+     97.659,
+     124.7423,
+     100.9818
+    ],
+    "native_median_ms": 25.6704,
+    "vendor_median_ms": 111.9038,
+    "vendor_minus_native_ms": 86.2335,
+    "vendor_over_native_ratio": 4.3593,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 7.62939453125e-06,
+     "mean_abs_err": 4.399146575906343e-07,
+     "native_abs_max": 20.430744171142578,
+     "max_abs_over_native_abs_max": 3.734271481910162e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      128,
+      32,
+      32
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 7.62939453125e-06,
+    "mean_abs_err": 4.399146575906343e-07,
+    "native_abs_max": 20.430744171142578,
+    "max_abs_over_native_abs_max": 3.734271481910162e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g09",
+    "representative_layer": "backbone.layer2.1.conv1",
+    "count": 3,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 25.6704,
+    "vendor_median_ms": 111.9038,
+    "vendor_minus_native_ms": 86.2335,
+    "weighted_native_ms": 77.0112,
+    "weighted_vendor_ms": 335.7114,
+    "weighted_vendor_minus_native_ms": 258.7005,
+    "rank": 15
+   }
+  },
+  {
+   "group": "g10",
+   "geometry": {
+    "input_shape": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "input_stride": [
+     131072,
+     1024,
+     32,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     128,
+     128,
+     3,
+     3
+    ],
+    "weight_stride": [
+     1152,
+     9,
+     3,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     1,
+     1
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer2.1.conv2",
+   "count": 3,
+   "layer_names": [
+    "backbone.layer2.1.conv2",
+    "backbone.layer2.2.conv2",
+    "backbone.layer2.3.conv2"
+   ],
+   "matrix": {
+    "M": 1024,
+    "K": 1152,
+    "OC": 128,
+    "output_spatial": [
+     32,
+     32
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      128,
+      32,
+      32
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 28060.058,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 44.606,
+      "vendor_ms": 540.5343
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 45.8499,
+      "vendor_ms": 436.6632
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 57.6732,
+      "vendor_ms": 548.565
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 41.9924,
+      "vendor_ms": 467.6983
+     }
+    ],
+    "native_ms": [
+     44.606,
+     45.8499,
+     57.6732,
+     41.9924
+    ],
+    "vendor_ms": [
+     540.5343,
+     436.6632,
+     548.565,
+     467.6983
+    ],
+    "native_median_ms": 45.228,
+    "vendor_median_ms": 504.1163,
+    "vendor_minus_native_ms": 458.8883,
+    "vendor_over_native_ratio": 11.1461,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 6.67572021484375e-06,
+     "mean_abs_err": 5.170192594050604e-07,
+     "native_abs_max": 22.24746322631836,
+     "max_abs_over_native_abs_max": 3.0006658048754475e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      128,
+      32,
+      32
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 6.67572021484375e-06,
+    "mean_abs_err": 5.170192594050604e-07,
+    "native_abs_max": 22.24746322631836,
+    "max_abs_over_native_abs_max": 3.0006658048754475e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     128,
+     32,
+     32
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g10",
+    "representative_layer": "backbone.layer2.1.conv2",
+    "count": 3,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 45.228,
+    "vendor_median_ms": 504.1163,
+    "vendor_minus_native_ms": 458.8883,
+    "weighted_native_ms": 135.684,
+    "weighted_vendor_ms": 1512.3489,
+    "weighted_vendor_minus_native_ms": 1376.6649,
+    "rank": 3
+   }
+  },
+  {
+   "group": "g11",
+   "geometry": {
+    "input_shape": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "input_stride": [
+     524288,
+     1024,
+     32,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     256,
+     512,
+     1,
+     1
+    ],
+    "weight_stride": [
+     512,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer3.0.conv1",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer3.0.conv1"
+   ],
+   "matrix": {
+    "M": 1024,
+    "K": 512,
+    "OC": 256,
+    "output_spatial": [
+     32,
+     32
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      256,
+      32,
+      32
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 430.728,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 42.2121,
+      "vendor_ms": 220.3304
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 50.2803,
+      "vendor_ms": 122.7128
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 42.9509,
+      "vendor_ms": 218.1553
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 66.4205,
+      "vendor_ms": 120.708
+     }
+    ],
+    "native_ms": [
+     42.2121,
+     50.2803,
+     42.9509,
+     66.4205
+    ],
+    "vendor_ms": [
+     220.3304,
+     122.7128,
+     218.1553,
+     120.708
+    ],
+    "native_median_ms": 46.6156,
+    "vendor_median_ms": 170.4341,
+    "vendor_minus_native_ms": 123.8185,
+    "vendor_over_native_ratio": 3.6562,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 8.58306884765625e-06,
+     "mean_abs_err": 3.886751187565096e-07,
+     "native_abs_max": 22.077320098876953,
+     "max_abs_over_native_abs_max": 3.887731304893686e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      256,
+      32,
+      32
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 8.58306884765625e-06,
+    "mean_abs_err": 3.886751187565096e-07,
+    "native_abs_max": 22.077320098876953,
+    "max_abs_over_native_abs_max": 3.887731304893686e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     256,
+     32,
+     32
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g11",
+    "representative_layer": "backbone.layer3.0.conv1",
+    "count": 1,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 46.6156,
+    "vendor_median_ms": 170.4341,
+    "vendor_minus_native_ms": 123.8185,
+    "weighted_native_ms": 46.6156,
+    "weighted_vendor_ms": 170.4341,
+    "weighted_vendor_minus_native_ms": 123.8185,
+    "rank": 20
+   }
+  },
+  {
+   "group": "g12",
+   "geometry": {
+    "input_shape": [
+     1,
+     256,
+     32,
+     32
+    ],
+    "input_stride": [
+     262144,
+     1024,
+     32,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "weight_stride": [
+     2304,
+     9,
+     3,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     2,
+     2
+    ],
+    "conv_padding": [
+     1,
+     1
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer3.0.conv2",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer3.0.conv2"
+   ],
+   "matrix": {
+    "M": 256,
+    "K": 2304,
+    "OC": 256,
+    "output_spatial": [
+     16,
+     16
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      256,
+      16,
+      16
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 31225.775,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 33.589,
+      "vendor_ms": 579.0324
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 57.9795,
+      "vendor_ms": 513.7451
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 36.4417,
+      "vendor_ms": 597.9708
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 37.284,
+      "vendor_ms": 514.1774
+     }
+    ],
+    "native_ms": [
+     33.589,
+     57.9795,
+     36.4417,
+     37.284
+    ],
+    "vendor_ms": [
+     579.0324,
+     513.7451,
+     597.9708,
+     514.1774
+    ],
+    "native_median_ms": 36.8628,
+    "vendor_median_ms": 546.6049,
+    "vendor_minus_native_ms": 509.7421,
+    "vendor_over_native_ratio": 14.8281,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 9.5367431640625e-06,
+     "mean_abs_err": 5.099413442621881e-07,
+     "native_abs_max": 22.41903305053711,
+     "max_abs_over_native_abs_max": 4.2538601654070986e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      256,
+      16,
+      16
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 9.5367431640625e-06,
+    "mean_abs_err": 5.099413442621881e-07,
+    "native_abs_max": 22.41903305053711,
+    "max_abs_over_native_abs_max": 4.2538601654070986e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g12",
+    "representative_layer": "backbone.layer3.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 36.8628,
+    "vendor_median_ms": 546.6049,
+    "vendor_minus_native_ms": 509.7421,
+    "weighted_native_ms": 36.8628,
+    "weighted_vendor_ms": 546.6049,
+    "weighted_vendor_minus_native_ms": 509.7421,
+    "rank": 6
+   }
+  },
+  {
+   "group": "g13",
+   "geometry": {
+    "input_shape": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "input_stride": [
+     65536,
+     256,
+     16,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     1024,
+     256,
+     1,
+     1
+    ],
+    "weight_stride": [
+     256,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer3.0.conv3",
+   "count": 6,
+   "layer_names": [
+    "backbone.layer3.0.conv3",
+    "backbone.layer3.1.conv3",
+    "backbone.layer3.2.conv3",
+    "backbone.layer3.3.conv3",
+    "backbone.layer3.4.conv3",
+    "backbone.layer3.5.conv3"
+   ],
+   "matrix": {
+    "M": 256,
+    "K": 256,
+    "OC": 1024,
+    "output_spatial": [
+     16,
+     16
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      1024,
+      16,
+      16
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 269.958,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 21.2698,
+      "vendor_ms": 110.5978
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 33.7074,
+      "vendor_ms": 100.0989
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 21.2994,
+      "vendor_ms": 108.5257
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 39.9311,
+      "vendor_ms": 102.3377
+     }
+    ],
+    "native_ms": [
+     21.2698,
+     33.7074,
+     21.2994,
+     39.9311
+    ],
+    "vendor_ms": [
+     110.5978,
+     100.0989,
+     108.5257,
+     102.3377
+    ],
+    "native_median_ms": 27.5034,
+    "vendor_median_ms": 105.4317,
+    "vendor_minus_native_ms": 77.9283,
+    "vendor_over_native_ratio": 3.8334,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 4.291534423828125e-06,
+     "mean_abs_err": 2.3443377017429157e-07,
+     "native_abs_max": 9.09527587890625,
+     "max_abs_over_native_abs_max": 4.7184213881637665e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      1024,
+      16,
+      16
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 4.291534423828125e-06,
+    "mean_abs_err": 2.3443377017429157e-07,
+    "native_abs_max": 9.09527587890625,
+    "max_abs_over_native_abs_max": 4.7184213881637665e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g13",
+    "representative_layer": "backbone.layer3.0.conv3",
+    "count": 6,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 27.5034,
+    "vendor_median_ms": 105.4317,
+    "vendor_minus_native_ms": 77.9283,
+    "weighted_native_ms": 165.0204,
+    "weighted_vendor_ms": 632.5902,
+    "weighted_vendor_minus_native_ms": 467.5698,
+    "rank": 8
+   }
+  },
+  {
+   "group": "g14",
+   "geometry": {
+    "input_shape": [
+     1,
+     512,
+     32,
+     32
+    ],
+    "input_stride": [
+     524288,
+     1024,
+     32,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     1024,
+     512,
+     1,
+     1
+    ],
+    "weight_stride": [
+     512,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     2,
+     2
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer3.0.downsample.0",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer3.0.downsample.0"
+   ],
+   "matrix": {
+    "M": 256,
+    "K": 512,
+    "OC": 1024,
+    "output_spatial": [
+     16,
+     16
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      1024,
+      16,
+      16
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 27811.049,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 28.0772,
+      "vendor_ms": 513.2066
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 72.6524,
+      "vendor_ms": 411.3826
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 59.0401,
+      "vendor_ms": 491.1894
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 48.9131,
+      "vendor_ms": 414.266
+     }
+    ],
+    "native_ms": [
+     28.0772,
+     72.6524,
+     59.0401,
+     48.9131
+    ],
+    "vendor_ms": [
+     513.2066,
+     411.3826,
+     491.1894,
+     414.266
+    ],
+    "native_median_ms": 53.9766,
+    "vendor_median_ms": 452.7277,
+    "vendor_minus_native_ms": 398.7511,
+    "vendor_over_native_ratio": 8.3875,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 4.76837158203125e-06,
+     "mean_abs_err": 2.226805406735366e-07,
+     "native_abs_max": 11.652349472045898,
+     "max_abs_over_native_abs_max": 4.092197537904798e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      1024,
+      16,
+      16
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 4.76837158203125e-06,
+    "mean_abs_err": 2.226805406735366e-07,
+    "native_abs_max": 11.652349472045898,
+    "max_abs_over_native_abs_max": 4.092197537904798e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g14",
+    "representative_layer": "backbone.layer3.0.downsample.0",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 53.9766,
+    "vendor_median_ms": 452.7277,
+    "vendor_minus_native_ms": 398.7511,
+    "weighted_native_ms": 53.9766,
+    "weighted_vendor_ms": 452.7277,
+    "weighted_vendor_minus_native_ms": 398.7511,
+    "rank": 11
+   }
+  },
+  {
+   "group": "g15",
+   "geometry": {
+    "input_shape": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "input_stride": [
+     262144,
+     256,
+     16,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     256,
+     1024,
+     1,
+     1
+    ],
+    "weight_stride": [
+     1024,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer3.1.conv1",
+   "count": 5,
+   "layer_names": [
+    "backbone.layer3.1.conv1",
+    "backbone.layer3.2.conv1",
+    "backbone.layer3.3.conv1",
+    "backbone.layer3.4.conv1",
+    "backbone.layer3.5.conv1"
+   ],
+   "matrix": {
+    "M": 256,
+    "K": 1024,
+    "OC": 256,
+    "output_spatial": [
+     16,
+     16
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      256,
+      16,
+      16
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 257.27,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 21.0043,
+      "vendor_ms": 111.4179
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 26.483,
+      "vendor_ms": 99.4389
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 27.8705,
+      "vendor_ms": 109.5754
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 54.8484,
+      "vendor_ms": 102.443
+     }
+    ],
+    "native_ms": [
+     21.0043,
+     26.483,
+     27.8705,
+     54.8484
+    ],
+    "vendor_ms": [
+     111.4179,
+     99.4389,
+     109.5754,
+     102.443
+    ],
+    "native_median_ms": 27.1767,
+    "vendor_median_ms": 106.0092,
+    "vendor_minus_native_ms": 78.8324,
+    "vendor_over_native_ratio": 3.9007,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 4.76837158203125e-06,
+     "mean_abs_err": 2.791394422274607e-07,
+     "native_abs_max": 19.57788848876953,
+     "max_abs_over_native_abs_max": 2.43559032669255e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      256,
+      16,
+      16
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 4.76837158203125e-06,
+    "mean_abs_err": 2.791394422274607e-07,
+    "native_abs_max": 19.57788848876953,
+    "max_abs_over_native_abs_max": 2.43559032669255e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g15",
+    "representative_layer": "backbone.layer3.1.conv1",
+    "count": 5,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 27.1767,
+    "vendor_median_ms": 106.0092,
+    "vendor_minus_native_ms": 78.8324,
+    "weighted_native_ms": 135.8835,
+    "weighted_vendor_ms": 530.046,
+    "weighted_vendor_minus_native_ms": 394.162,
+    "rank": 12
+   }
+  },
+  {
+   "group": "g16",
+   "geometry": {
+    "input_shape": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "input_stride": [
+     65536,
+     256,
+     16,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     256,
+     256,
+     3,
+     3
+    ],
+    "weight_stride": [
+     2304,
+     9,
+     3,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     1,
+     1
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer3.1.conv2",
+   "count": 5,
+   "layer_names": [
+    "backbone.layer3.1.conv2",
+    "backbone.layer3.2.conv2",
+    "backbone.layer3.3.conv2",
+    "backbone.layer3.4.conv2",
+    "backbone.layer3.5.conv2"
+   ],
+   "matrix": {
+    "M": 256,
+    "K": 2304,
+    "OC": 256,
+    "output_spatial": [
+     16,
+     16
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      256,
+      16,
+      16
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 27106.68,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 17.9995,
+      "vendor_ms": 482.661
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 20.6841,
+      "vendor_ms": 385.1511
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 18.5078,
+      "vendor_ms": 481.3741
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 33.07,
+      "vendor_ms": 384.6117
+     }
+    ],
+    "native_ms": [
+     17.9995,
+     20.6841,
+     18.5078,
+     33.07
+    ],
+    "vendor_ms": [
+     482.661,
+     385.1511,
+     481.3741,
+     384.6117
+    ],
+    "native_median_ms": 19.596,
+    "vendor_median_ms": 433.2626,
+    "vendor_minus_native_ms": 413.6666,
+    "vendor_over_native_ratio": 22.1098,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 8.58306884765625e-06,
+     "mean_abs_err": 3.8578809835598804e-07,
+     "native_abs_max": 16.395158767700195,
+     "max_abs_over_native_abs_max": 5.235123959010143e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      256,
+      16,
+      16
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 8.58306884765625e-06,
+    "mean_abs_err": 3.8578809835598804e-07,
+    "native_abs_max": 16.395158767700195,
+    "max_abs_over_native_abs_max": 5.235123959010143e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     256,
+     16,
+     16
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g16",
+    "representative_layer": "backbone.layer3.1.conv2",
+    "count": 5,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 19.596,
+    "vendor_median_ms": 433.2626,
+    "vendor_minus_native_ms": 413.6666,
+    "weighted_native_ms": 97.98,
+    "weighted_vendor_ms": 2166.313,
+    "weighted_vendor_minus_native_ms": 2068.333,
+    "rank": 1
+   }
+  },
+  {
+   "group": "g17",
+   "geometry": {
+    "input_shape": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "input_stride": [
+     262144,
+     256,
+     16,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     512,
+     1024,
+     1,
+     1
+    ],
+    "weight_stride": [
+     1024,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer4.0.conv1",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer4.0.conv1"
+   ],
+   "matrix": {
+    "M": 256,
+    "K": 1024,
+    "OC": 512,
+    "output_spatial": [
+     16,
+     16
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      512,
+      16,
+      16
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 409.833,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 41.7562,
+      "vendor_ms": 214.2508
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 41.8375,
+      "vendor_ms": 111.8216
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 39.4345,
+      "vendor_ms": 210.269
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 48.4198,
+      "vendor_ms": 111.4271
+     }
+    ],
+    "native_ms": [
+     41.7562,
+     41.8375,
+     39.4345,
+     48.4198
+    ],
+    "vendor_ms": [
+     214.2508,
+     111.8216,
+     210.269,
+     111.4271
+    ],
+    "native_median_ms": 41.7968,
+    "vendor_median_ms": 161.0453,
+    "vendor_minus_native_ms": 119.2485,
+    "vendor_over_native_ratio": 3.853,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 3.814697265625e-06,
+     "mean_abs_err": 2.592939267742622e-07,
+     "native_abs_max": 16.606672286987305,
+     "max_abs_over_native_abs_max": 2.2970870983069436e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      512,
+      16,
+      16
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 3.814697265625e-06,
+    "mean_abs_err": 2.592939267742622e-07,
+    "native_abs_max": 16.606672286987305,
+    "max_abs_over_native_abs_max": 2.2970870983069436e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     512,
+     16,
+     16
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g17",
+    "representative_layer": "backbone.layer4.0.conv1",
+    "count": 1,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 41.7968,
+    "vendor_median_ms": 161.0453,
+    "vendor_minus_native_ms": 119.2485,
+    "weighted_native_ms": 41.7968,
+    "weighted_vendor_ms": 161.0453,
+    "weighted_vendor_minus_native_ms": 119.2485,
+    "rank": 21
+   }
+  },
+  {
+   "group": "g18",
+   "geometry": {
+    "input_shape": [
+     1,
+     512,
+     16,
+     16
+    ],
+    "input_stride": [
+     131072,
+     256,
+     16,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     512,
+     512,
+     3,
+     3
+    ],
+    "weight_stride": [
+     4608,
+     9,
+     3,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     2,
+     2
+    ],
+    "conv_padding": [
+     1,
+     1
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer4.0.conv2",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer4.0.conv2"
+   ],
+   "matrix": {
+    "M": 64,
+    "K": 4608,
+    "OC": 512,
+    "output_spatial": [
+     8,
+     8
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      512,
+      8,
+      8
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 27835.37,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 34.4739,
+      "vendor_ms": 493.5006
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 40.82,
+      "vendor_ms": 398.2833
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 33.0787,
+      "vendor_ms": 497.0352
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 21.6662,
+      "vendor_ms": 394.8626
+     }
+    ],
+    "native_ms": [
+     34.4739,
+     40.82,
+     33.0787,
+     21.6662
+    ],
+    "vendor_ms": [
+     493.5006,
+     398.2833,
+     497.0352,
+     394.8626
+    ],
+    "native_median_ms": 33.7763,
+    "vendor_median_ms": 445.892,
+    "vendor_minus_native_ms": 412.1157,
+    "vendor_over_native_ratio": 13.2013,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 8.58306884765625e-06,
+     "mean_abs_err": 4.295396820452879e-07,
+     "native_abs_max": 14.68627643585205,
+     "max_abs_over_native_abs_max": 5.844278422203271e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      512,
+      8,
+      8
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 8.58306884765625e-06,
+    "mean_abs_err": 4.295396820452879e-07,
+    "native_abs_max": 14.68627643585205,
+    "max_abs_over_native_abs_max": 5.844278422203271e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g18",
+    "representative_layer": "backbone.layer4.0.conv2",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 33.7763,
+    "vendor_median_ms": 445.892,
+    "vendor_minus_native_ms": 412.1157,
+    "weighted_native_ms": 33.7763,
+    "weighted_vendor_ms": 445.892,
+    "weighted_vendor_minus_native_ms": 412.1157,
+    "rank": 10
+   }
+  },
+  {
+   "group": "g19",
+   "geometry": {
+    "input_shape": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "input_stride": [
+     32768,
+     64,
+     8,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     2048,
+     512,
+     1,
+     1
+    ],
+    "weight_stride": [
+     512,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer4.0.conv3",
+   "count": 3,
+   "layer_names": [
+    "backbone.layer4.0.conv3",
+    "backbone.layer4.1.conv3",
+    "backbone.layer4.2.conv3"
+   ],
+   "matrix": {
+    "M": 64,
+    "K": 512,
+    "OC": 2048,
+    "output_spatial": [
+     8,
+     8
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      2048,
+      8,
+      8
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 271.262,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 25.042,
+      "vendor_ms": 114.2992
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 18.1574,
+      "vendor_ms": 93.4325
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 14.2101,
+      "vendor_ms": 110.1736
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 14.4856,
+      "vendor_ms": 100.0145
+     }
+    ],
+    "native_ms": [
+     25.042,
+     18.1574,
+     14.2101,
+     14.4856
+    ],
+    "vendor_ms": [
+     114.2992,
+     93.4325,
+     110.1736,
+     100.0145
+    ],
+    "native_median_ms": 16.3215,
+    "vendor_median_ms": 105.094,
+    "vendor_minus_native_ms": 88.7725,
+    "vendor_over_native_ratio": 6.439,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 2.384185791015625e-06,
+     "mean_abs_err": 1.3761555806013348e-07,
+     "native_abs_max": 8.309423446655273,
+     "max_abs_over_native_abs_max": 2.8692553777305844e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      2048,
+      8,
+      8
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 2.384185791015625e-06,
+    "mean_abs_err": 1.3761555806013348e-07,
+    "native_abs_max": 8.309423446655273,
+    "max_abs_over_native_abs_max": 2.8692553777305844e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g19",
+    "representative_layer": "backbone.layer4.0.conv3",
+    "count": 3,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 16.3215,
+    "vendor_median_ms": 105.094,
+    "vendor_minus_native_ms": 88.7725,
+    "weighted_native_ms": 48.9645,
+    "weighted_vendor_ms": 315.282,
+    "weighted_vendor_minus_native_ms": 266.3175,
+    "rank": 14
+   }
+  },
+  {
+   "group": "g20",
+   "geometry": {
+    "input_shape": [
+     1,
+     1024,
+     16,
+     16
+    ],
+    "input_stride": [
+     262144,
+     256,
+     16,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     2048,
+     1024,
+     1,
+     1
+    ],
+    "weight_stride": [
+     1024,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     2,
+     2
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer4.0.downsample.0",
+   "count": 1,
+   "layer_names": [
+    "backbone.layer4.0.downsample.0"
+   ],
+   "matrix": {
+    "M": 64,
+    "K": 1024,
+    "OC": 2048,
+    "output_spatial": [
+     8,
+     8
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      2048,
+      8,
+      8
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 24226.577,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 43.3071,
+      "vendor_ms": 397.9937
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 46.9918,
+      "vendor_ms": 306.9344
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 43.5231,
+      "vendor_ms": 403.1808
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 87.2473,
+      "vendor_ms": 307.1808
+     }
+    ],
+    "native_ms": [
+     43.3071,
+     46.9918,
+     43.5231,
+     87.2473
+    ],
+    "vendor_ms": [
+     397.9937,
+     306.9344,
+     403.1808,
+     307.1808
+    ],
+    "native_median_ms": 45.2574,
+    "vendor_median_ms": 352.5872,
+    "vendor_minus_native_ms": 307.3298,
+    "vendor_over_native_ratio": 7.7907,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 3.0994415283203125e-06,
+     "mean_abs_err": 1.8327746431623382e-07,
+     "native_abs_max": 10.689901351928711,
+     "max_abs_over_native_abs_max": 2.8994107862006603e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      2048,
+      8,
+      8
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 3.0994415283203125e-06,
+    "mean_abs_err": 1.8327746431623382e-07,
+    "native_abs_max": 10.689901351928711,
+    "max_abs_over_native_abs_max": 2.8994107862006603e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g20",
+    "representative_layer": "backbone.layer4.0.downsample.0",
+    "count": 1,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 45.2574,
+    "vendor_median_ms": 352.5872,
+    "vendor_minus_native_ms": 307.3298,
+    "weighted_native_ms": 45.2574,
+    "weighted_vendor_ms": 352.5872,
+    "weighted_vendor_minus_native_ms": 307.3298,
+    "rank": 13
+   }
+  },
+  {
+   "group": "g21",
+   "geometry": {
+    "input_shape": [
+     1,
+     2048,
+     8,
+     8
+    ],
+    "input_stride": [
+     131072,
+     64,
+     8,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     512,
+     2048,
+     1,
+     1
+    ],
+    "weight_stride": [
+     2048,
+     1,
+     1,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     0,
+     0
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer4.1.conv1",
+   "count": 2,
+   "layer_names": [
+    "backbone.layer4.1.conv1",
+    "backbone.layer4.2.conv1"
+   ],
+   "matrix": {
+    "M": 64,
+    "K": 2048,
+    "OC": 512,
+    "output_spatial": [
+     8,
+     8
+    ]
+   },
+   "route": {
+    "expected": "bmm_kernel",
+    "evidence": "bmm_kernel",
+    "traced": "bmm_kernel",
+    "final": "bmm_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "bmm_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "hot": {
+      "conv2d_kernel": 0,
+      "bmm_kernel": 1
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      512,
+      8,
+      8
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 245.582,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 14.7307,
+      "vendor_ms": 114.0187
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 15.1972,
+      "vendor_ms": 99.8791
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 14.4796,
+      "vendor_ms": 112.1399
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 15.1492,
+      "vendor_ms": 101.4435
+     }
+    ],
+    "native_ms": [
+     14.7307,
+     15.1972,
+     14.4796,
+     15.1492
+    ],
+    "vendor_ms": [
+     114.0187,
+     99.8791,
+     112.1399,
+     101.4435
+    ],
+    "native_median_ms": 14.94,
+    "vendor_median_ms": 106.7917,
+    "vendor_minus_native_ms": 91.8517,
+    "vendor_over_native_ratio": 7.1481,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 3.814697265625e-06,
+     "mean_abs_err": 2.705011752368591e-07,
+     "native_abs_max": 25.405702590942383,
+     "max_abs_over_native_abs_max": 1.5015122104849847e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      512,
+      8,
+      8
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 3.814697265625e-06,
+    "mean_abs_err": 2.705011752368591e-07,
+    "native_abs_max": 25.405702590942383,
+    "max_abs_over_native_abs_max": 1.5015122104849847e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g21",
+    "representative_layer": "backbone.layer4.1.conv1",
+    "count": 2,
+    "route": "bmm_kernel",
+    "route_label": "1x1 BMM (bmm_kernel)",
+    "native_median_ms": 14.94,
+    "vendor_median_ms": 106.7917,
+    "vendor_minus_native_ms": 91.8517,
+    "weighted_native_ms": 29.88,
+    "weighted_vendor_ms": 213.5834,
+    "weighted_vendor_minus_native_ms": 183.7034,
+    "rank": 17
+   }
+  },
+  {
+   "group": "g22",
+   "geometry": {
+    "input_shape": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "input_stride": [
+     32768,
+     64,
+     8,
+     1
+    ],
+    "input_dtype": "torch.float32",
+    "input_contiguous": true,
+    "weight_shape": [
+     512,
+     512,
+     3,
+     3
+    ],
+    "weight_stride": [
+     4608,
+     9,
+     3,
+     1
+    ],
+    "weight_dtype": "torch.float32",
+    "weight_contiguous": true,
+    "bias": false,
+    "bias_shape": null,
+    "conv_stride": [
+     1,
+     1
+    ],
+    "conv_padding": [
+     1,
+     1
+    ],
+    "conv_dilation": [
+     1,
+     1
+    ],
+    "groups": 1,
+    "padding_mode": "zeros"
+   },
+   "representative_layer": "backbone.layer4.1.conv2",
+   "count": 2,
+   "layer_names": [
+    "backbone.layer4.1.conv2",
+    "backbone.layer4.2.conv2"
+   ],
+   "matrix": {
+    "M": 64,
+    "K": 4608,
+    "OC": 512,
+    "output_spatial": [
+     8,
+     8
+    ]
+   },
+   "route": {
+    "expected": "conv2d_kernel",
+    "evidence": "conv2d_kernel",
+    "traced": "conv2d_kernel",
+    "final": "conv2d_kernel",
+    "source": "model_evidence",
+    "matches_expected": true,
+    "evidence_matches_traced": true,
+    "trace": {
+     "route": "conv2d_kernel",
+     "source": "compiled_kernel",
+     "logical": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "hot": {
+      "conv2d_kernel": 1,
+      "bmm_kernel": 0
+     },
+     "general_conv2d_fallback": 0,
+     "ambiguous": false,
+     "finite": true,
+     "output_shape": [
+      1,
+      512,
+      8,
+      8
+     ]
+    }
+   },
+   "timing": {
+    "warmup": 2,
+    "pairs": 4,
+    "setup_ms_untimed": 27464.241,
+    "samples": [
+     {
+      "pair": 0,
+      "order": "native_first",
+      "native_ms": 34.2944,
+      "vendor_ms": 482.625
+     },
+     {
+      "pair": 1,
+      "order": "vendor_first",
+      "native_ms": 38.3079,
+      "vendor_ms": 389.5265
+     },
+     {
+      "pair": 2,
+      "order": "native_first",
+      "native_ms": 37.5143,
+      "vendor_ms": 504.891
+     },
+     {
+      "pair": 3,
+      "order": "vendor_first",
+      "native_ms": 36.2307,
+      "vendor_ms": 390.0855
+     }
+    ],
+    "native_ms": [
+     34.2944,
+     38.3079,
+     37.5143,
+     36.2307
+    ],
+    "vendor_ms": [
+     482.625,
+     389.5265,
+     504.891,
+     390.0855
+    ],
+    "native_median_ms": 36.8725,
+    "vendor_median_ms": 436.3552,
+    "vendor_minus_native_ms": 399.4827,
+    "vendor_over_native_ratio": 11.8342,
+    "numerics": {
+     "finite_native": true,
+     "finite_vendor": true,
+     "max_abs_err": 5.245208740234375e-06,
+     "mean_abs_err": 3.2692611284801387e-07,
+     "native_abs_max": 10.05036735534668,
+     "max_abs_over_native_abs_max": 5.218922408287877e-07,
+     "allclose": true,
+     "atol": 0.002,
+     "rtol": 0.002,
+     "output_shape": [
+      1,
+      512,
+      8,
+      8
+     ],
+     "output_dtype": "torch.float32"
+    }
+   },
+   "numerics": {
+    "finite_native": true,
+    "finite_vendor": true,
+    "max_abs_err": 5.245208740234375e-06,
+    "mean_abs_err": 3.2692611284801387e-07,
+    "native_abs_max": 10.05036735534668,
+    "max_abs_over_native_abs_max": 5.218922408287877e-07,
+    "allclose": true,
+    "atol": 0.002,
+    "rtol": 0.002,
+    "output_shape": [
+     1,
+     512,
+     8,
+     8
+    ],
+    "output_dtype": "torch.float32"
+   },
+   "contribution": {
+    "group": "g22",
+    "representative_layer": "backbone.layer4.1.conv2",
+    "count": 2,
+    "route": "conv2d_kernel",
+    "route_label": "implicit GEMM (conv2d_kernel)",
+    "native_median_ms": 36.8725,
+    "vendor_median_ms": 436.3552,
+    "vendor_minus_native_ms": 399.4827,
+    "weighted_native_ms": 73.745,
+    "weighted_vendor_ms": 872.7104,
+    "weighted_vendor_minus_native_ms": 798.9654,
+    "rank": 5
+   }
+  }
+ ],
+ "trace": {
+  "observed_groups": 23,
+  "total_groups": 23,
+  "errors": [],
+  "mismatches_with_evidence": []
+ },
+ "passed": true
+}
